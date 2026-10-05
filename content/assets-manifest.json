@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/images/bar-detail.jpg",
+    "source": "client-upload-2026-10-05",
+    "originalPath": "codex-clipboard-dbf8b543-27ea-4882-8fcd-23b0c9ff318c.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 169998,
+    "sha256": "AA79A3E84C76733DFCC79C6F28288E354149554BBC45C7F004F34CA51CC53163",
+    "rightsStatus": "client-demo-approved"
+  },
+  {
+    "path": "/images/kueche.jpg",
+    "source": "client-upload-2026-10-05",
+    "originalPath": "codex-clipboard-35e6a780-880d-44c9-82c2-718c5fe08368.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 136186,
+    "sha256": "D6D5FA78E6A0DF33205E15874FEE04D14515BCE8B9D0354AF662186A549B6D77",
+    "rightsStatus": "client-demo-approved"
+  },
+  {
+    "path": "/images/barraum.jpg",
+    "source": "client-upload-2026-10-05",
+    "originalPath": "codex-clipboard-3f068db9-05eb-4909-a69a-184df526b2de.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 204418,
+    "sha256": "ED956CD643E960FC14774990BAD7E789B9CEB988C7BA777FBA8A14298C370B07",
+    "rightsStatus": "client-demo-approved"
+  },
+  {
+    "path": "/images/seminarraum-tafel.jpg",
+    "source": "client-upload-2026-10-05",
+    "originalPath": "codex-clipboard-87310e88-3150-4832-a144-970f390ab40f.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 167363,
+    "sha256": "0D264B2A769B0AEAC24B4A5E55DA74CF33AD03A6253433DE533E30A15B2EE8BD",
+    "rightsStatus": "client-demo-approved"
+  },
+  {
+    "path": "/images/seminarraum-leinwand.jpg",
+    "source": "client-upload-2026-10-05",
+    "originalPath": "codex-clipboard-6c7b042e-b884-4060-9201-e2bee8c486ce.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 176776,
+    "sha256": "51512482521DEE7F108D023B84647512561ECF1849A4EF46FE1608FF71657981",
+    "rightsStatus": "client-demo-approved"
+  },
+  {
+    "path": "/images/hofbereich.jpg",
+    "source": "client-upload-2026-10-05",
+    "originalPath": "codex-clipboard-188a013b-5d6f-4985-9f82-f25a48634539.jpg",
+    "width": 1280,
+    "height": 960,
+    "bytes": 244939,
+    "sha256": "E95E66EEFEFCB510C82AD01177DC717DE5A2E761FFBA6B26815F1C422CE46CEA",
+    "rightsStatus": "client-demo-approved"
+  }
+]

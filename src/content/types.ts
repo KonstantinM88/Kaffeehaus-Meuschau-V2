@@ -1,0 +1,52 @@
+export type ContentStatus = "confirmed" | "concept" | "draft";
+
+export interface NavigationItem {
+  href: string;
+  label: string;
+}
+
+export interface EditorialSection {
+  eyebrow?: string;
+  title: string;
+  body: string[];
+  bullets?: string[];
+  image?: string;
+  imageAlt?: string;
+  status?: ContentStatus;
+}
+
+export interface EditorialPage {
+  slug: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  description: string;
+  heroImage: string;
+  heroAlt: string;
+  facts?: Array<{ label: string; value: string }>;
+  sections: EditorialSection[];
+  ctaTitle?: string;
+  ctaText?: string;
+}
+
+export interface MenuCategory {
+  id: string;
+  title: string;
+  kicker: string;
+  description: string;
+  ideas: string[];
+}
+
+export interface GalleryImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+  status: ContentStatus;
+}

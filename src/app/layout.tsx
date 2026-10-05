@@ -1,0 +1,51 @@
+import type { Metadata, Viewport } from "next";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { WebsiteJsonLd } from "@/components/seo/structured-data";
+import { siteConfig } from "@/content/site";
+import "./globals.css";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteConfig.name} | ${siteConfig.claim}`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  robots: { index: false, follow: true, noarchive: true },
+  openGraph: {
+    type: "website",
+    locale: "de_DE",
+    siteName: siteConfig.name,
+    title: `${siteConfig.name} | ${siteConfig.claim}`,
+    description: siteConfig.description,
+    images: [
+      {
+        url: "/images/seminarraum-leinwand.jpg",
+        width: 1280,
+        height: 960,
+        alt: "Kaffeehaus Meuschau",
+      },
+    ],
+  },
+};
+
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#f3eee3" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="de">
+      <body>
+        <WebsiteJsonLd />
+        <a className="skip-link" href="#main">
+          Zum Inhalt springen
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

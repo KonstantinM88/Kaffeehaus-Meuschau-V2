@@ -1,0 +1,26 @@
+import type { NavigationItem } from "@/content/types";
+
+export const siteConfig = {
+  name: "Kaffeehaus Meuschau",
+  claim: "Seminare. Feiern. Genuss.",
+  description:
+    "Kaffeehaus Meuschau – geplante Seminar- und Eventlocation für Schulungen, Workshops, private Feiern und besondere Begegnungen.",
+  email: "info@kaffeehaus-meuschau.de",
+  plannedOpening: "Frühjahr 2027",
+  capacity: "60–75 Personen",
+  region: "Merseburg-Meuschau",
+} as const;
+
+export const mainNavigation: NavigationItem[] = [
+  { href: "/seminare-tagungen", label: "Seminare" },
+  { href: "/feiern-events", label: "Feiern" },
+  { href: "/raeume-ausstattung", label: "Räume" },
+  { href: "/wochenendcafe", label: "Café" },
+  { href: "/galerie", label: "Galerie" },
+];
+
+export const footerNavigation: NavigationItem[] = [
+  ...mainNavigation,
+  { href: "/preise-pakete", label: "Preise & Pakete" },
+  { href: "/faq", label: "FAQ" },
+];
