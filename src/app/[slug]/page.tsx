@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     wochenendcafe: {
       title: "Wochenendcafé",
       description:
-        "Geplantes Wochenendcafé mit Frühstück, Kaffee und Kuchen im Kaffeehaus Meuschau.",
+        "Geplantes Wochenendcafé in Merseburg-Meuschau mit Frühstück, Brunch, Kaffee und Kuchen.",
     },
     galerie: {
       title: "Galerie",
@@ -86,8 +86,8 @@ export default async function DynamicPage({ params }: PageProps) {
         <BreadcrumbJsonLd name="Wochenendcafé" path="/wochenendcafe" />
         <PageHero
           eyebrow="Am Wochenende"
-          title="Zeit für Kaffee, Kuchen und Frühstück."
-          lead="Das Café ergänzt die Seminar- und Eventlocation an ausgewählten Wochenendtagen. Das konkrete Angebot entsteht derzeit."
+          title="Zeit für Frühstück, Kaffee und Begegnung."
+          lead="Das Café ergänzt die Seminar- und Eventlocation am Wochenende – als entspannter Treffpunkt für Menschen aus der Umgebung, Ausflügler und Radfahrer."
           image="/images/bar-detail.jpg"
           imageAlt="Barbereich im Kaffeehaus Meuschau"
           facts={[
@@ -108,8 +108,9 @@ export default async function DynamicPage({ params }: PageProps) {
                 </h2>
               </div>
               <p>
-                Die Darstellung zeigt, wie das spätere Angebot gepflegt werden kann. Sie enthält
-                bewusst keine erfundenen Speisen oder Preise.
+                Die Darstellung ordnet die geplanten Angebotsbereiche. Sie enthält bewusst keine
+                erfundenen Speisen, Öffnungszeiten oder Preise und wird vor der Eröffnung durch die
+                tatsächliche Karte ersetzt.
               </p>
             </div>
             <MenuShowcase categories={menu} />
@@ -117,7 +118,7 @@ export default async function DynamicPage({ params }: PageProps) {
         </section>
         <ContactBand
           title="Fragen zum Wochenendcafé?"
-          text="Öffnungszeiten und das konkrete Angebot werden vor der Eröffnung veröffentlicht."
+          text="Geplante Eröffnung, Öffnungszeiten und das konkrete Angebot werden nach der finalen Abstimmung veröffentlicht."
         />
       </>
     );
@@ -141,8 +142,9 @@ export default async function DynamicPage({ params }: PageProps) {
               <span className="eyebrow">FAQ</span>
               <h2>Klarheit vor dem persönlichen Gespräch.</h2>
               <p>
-                Weitere Fragen zu Technik, Catering, Preisen und Regeln ergänzen wir nach der
-                Abstimmung mit dem Betreiber.
+                Wo Leistungen noch nicht feststehen, benennen wir den offenen Punkt. Technik,
+                Catering, Preise, Zugang und Veranstaltungsregeln werden nach der Abstimmung mit dem
+                Betreiber verbindlich ergänzt.
               </p>
             </div>
             <div className="faq-list">

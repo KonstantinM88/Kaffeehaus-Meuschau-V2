@@ -13,21 +13,21 @@ const paths = [
     number: "01",
     label: "Tagsüber",
     title: "Seminare & Schulungen",
-    text: "Konzentrierter Rahmen für Workshops, Meetings und gemeinsames Arbeiten.",
+    text: "Persönlich geplanter Rahmen für Schulungen, Workshops, Meetings und gemeinsames Arbeiten.",
     href: "/seminare-tagungen",
   },
   {
     number: "02",
     label: "Abends",
     title: "Feiern & Events",
-    text: "Persönliche Anlässe und kleinere Firmenveranstaltungen mit eigenem Charakter.",
+    text: "Familienfeste, persönliche Anlässe und kleinere Firmenveranstaltungen mit eigenem Charakter.",
     href: "/feiern-events",
   },
   {
     number: "03",
     label: "Am Wochenende",
     title: "Kaffee & Genuss",
-    text: "Geplant sind Frühstück, Kaffee und Kuchen – bewusst als ergänzendes Angebot.",
+    text: "Geplant sind Frühstück, Brunch, Kaffee und Kuchen – bewusst als ergänzendes Wochenendangebot.",
     href: "/wochenendcafe",
   },
 ];
@@ -54,8 +54,8 @@ export default function HomePage() {
             <em>besondere Begegnungen.</em>
           </h1>
           <p className="home-hero__lead">
-            Seminare, Workshops, Feiern und Genuss – in einer vielseitigen Location für bis zu 60–75
-            Personen plus Hofbereich.
+            Seminar- und Eventlocation in Merseburg-Meuschau für Schulungen, Workshops, Feiern und
+            Begegnungen – mit 60–75 Plätzen im Innenbereich plus Hof.
           </p>
           <div className="home-hero__actions">
             <Link className="button button--accent" href="/anfrage">
@@ -84,12 +84,13 @@ export default function HomePage() {
           </div>
           <div>
             <p>
-              Das Kaffeehaus Meuschau entsteht als Seminar- und Eventlocation mit einem ergänzenden
-              Caféangebot am Wochenende.
+              Das Kaffeehaus Meuschau entsteht als eigenständige Seminar- und Eventlocation für
+              Unternehmen, Vereine, Bildungsträger, Familien und private Gastgeber. Das Café ergänzt
+              dieses Angebot am Wochenende.
             </p>
             <p>
-              Der traditionsreiche Name bleibt, die Nutzung wird neu gedacht: konzentriert am Tag,
-              persönlich am Abend und genussvoll am Wochenende.
+              Das Nutzungskonzept folgt dem Tageslauf: konzentriert arbeiten und lernen am Tag,
+              persönlich feiern am Abend und entspannt zusammenkommen am Wochenende.
             </p>
           </div>
         </div>
@@ -131,7 +132,8 @@ export default function HomePage() {
               Persönlich geplant.
             </h2>
             <p>
-              Ob Schulung, Workshop oder Familienfeier: Die Raumaufteilung wird passend zum Anlass
+              Ob Schulung, Workshop, Firmenabend oder Familienfeier: Anlass, Gruppengröße,
+              Tischordnung und Ablauf werden vor einer verbindlichen Vereinbarung persönlich
               besprochen.
             </p>
             <dl>

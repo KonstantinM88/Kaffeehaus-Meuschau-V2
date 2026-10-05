@@ -18,7 +18,7 @@ export default function InquiryPage() {
       <PageHero
         eyebrow="Unverbindlich kennenlernen"
         title="Erzählen Sie uns von Ihrem Anlass."
-        lead="Mit wenigen Eckdaten bereiten wir das persönliche Gespräch und eine mögliche Besichtigung vor."
+        lead="Mit Anlass, Wunschtermin, Gästezahl und besonderen Anforderungen schaffen Sie die Grundlage für ein persönliches Gespräch und eine mögliche Besichtigung."
         image="/images/hofbereich.jpg"
         imageAlt="Hofbereich des Kaffeehaus Meuschau"
       />
@@ -28,8 +28,9 @@ export default function InquiryPage() {
             <span className="eyebrow">Ihre Anfrage</span>
             <h2>Der erste Schritt ist persönlich.</h2>
             <p>
-              Der Kalender mit belegten Terminen folgt in einer späteren Ausbaustufe. Aktuell dient
-              der Wunschtermin als Grundlage für die Abstimmung.
+              Nach Ihrer Anfrage werden Verfügbarkeit, Raumnutzung und offene Anforderungen
+              persönlich geklärt. Der Kalender mit bereits reservierten Terminen folgt in einer
+              späteren Ausbaustufe; aktuell dient der Wunschtermin als Grundlage für die Abstimmung.
             </p>
             <div className="contact-card">
               <span>Direkter Kontakt</span>

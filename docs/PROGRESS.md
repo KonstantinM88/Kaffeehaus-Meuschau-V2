@@ -26,3 +26,13 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Из формы и схемы удалён неподтверждённый верхний предел `250` гостей.
 - Добавлены безопасные JSON-LD `WebSite`, навигация и `BreadcrumbList`; неподтверждённые business-данные не добавлены.
 - В mobile navigation добавлен `aria-current` для текущей страницы.
+
+## 2026-10-06 — content enrichment
+
+- Полностью сопоставлены текущие тексты с клиентским Grundkonzept от 25.09.2026 и перепиской от 02.10.2026.
+- Расширен немецкий контент главной, страниц семинаров, мероприятий, помещений, цен, Wochenendcafé, FAQ и заявки.
+- Добавлены целевые группы, сценарии использования, этапы запроса и вопросы планирования; формулировки усилены для локального поиска по Merseburg-Meuschau без keyword stuffing.
+- Неподтверждённые техника, catering, использование кухни и двора, цены, доступность, парковка, часы и правила не превращены в обещания. Концепты Brunch, Kochabende и Weinverkostungen обозначены как находящиеся в разработке.
+- Реестр источников дополнен картой происхождения публичного контента; обнаруженное расхождение `Saalehaus` / `Kaffeehaus` внесено в открытые вопросы.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 7 unit/component tests, 10 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Обновлённые главная, Seminare, Feiern, Räume, Wochenendcafé, FAQ и Anfrage просмотрены во встроенном браузере; горизонтального overflow нет. Lighthouse mobile для главной: Performance 93, Accessibility 100, Best Practices 100, SEO 69, FCP 1,1 s, LCP 2,7 s, CLS 0. SEO остаётся ожидаемо сниженным из-за обязательного `noindex` демо. Deployment, push и production publication не выполнялись.

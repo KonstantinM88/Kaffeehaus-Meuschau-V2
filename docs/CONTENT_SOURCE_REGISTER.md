@@ -28,3 +28,16 @@
 - use of supplied photographs for demo allowed — S-01/S-04, `client-demo-approved`.
 
 Address, history, exact equipment, opening hours, packages, prices, catering and availability remain unconfirmed and must not enter structured data.
+
+## Content mapping for the presentation demo
+
+| Public content area                                                                                                  | Source and status                                 | Editorial boundary                                                                    |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Seminars, training, workshops and meetings                                                                           | S-01/S-02, `confirmed-request` / `client-concept` | Presented as the primary positioning; individual setup and equipment remain open      |
+| Handwerksbetriebe, Versicherungen, Immobilienmakler, Steuerberater, Vereine, Volkshochschule, Yoga-/Gesundheitskurse | S-02, `client-concept`                            | Used as intended audiences, not as existing customers or references                   |
+| Birthdays, Jugendweihe, Einschulung, Klassentreffen, Trauerkaffee and company events                                 | S-02, `client-concept`                            | Used as planned event types, not as completed bookings                                |
+| Cooking evenings and wine tastings                                                                                   | S-02, `client-concept`                            | Explicitly labelled as a possible future format                                       |
+| Weekend breakfast/brunch, coffee, cake and events                                                                    | S-01/S-02, `confirmed-request` / `client-concept` | No dishes, suppliers, prices or opening hours are invented                            |
+| Cyclists as a weekend audience                                                                                       | S-02, `client-concept`                            | Described generically; no unconfirmed claim such as `direkt an der Saale` is used     |
+| Saal, bar, kitchen area and courtyard                                                                                | S-04, `client-demo-approved`                      | Only visually observable areas are named; use rights and operating rules remain open  |
+| Inquiry and personal viewing flow                                                                                    | S-03 plus SaaleWeb editorial proposal, `draft`    | Presented as the intended conversion path; live processing is not implied in the demo |
