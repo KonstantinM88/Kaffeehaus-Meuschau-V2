@@ -5,6 +5,10 @@ test("home presents the event-first positioning without overflow", async ({ page
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("besondere Begegnungen");
   await expect(page.getByText("60–75 Personen", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".home-hero__facts > div")).toHaveCount(3);
+  await expect(page.locator(".home-hero__facts").getByText("Frühjahr 2027")).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Mehr als ein Café/ })).toBeVisible();
+  await expect(page.locator(".path-card")).toHaveCount(3);
   await expect(page.getByRole("heading", { name: /In drei Schritten/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /wichtigsten Fragen/ })).toBeVisible();
   await expect(page.locator(".home-faq details")).toHaveCount(4);

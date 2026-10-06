@@ -92,3 +92,31 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Высота хедера и hero-offset синхронизированы через `--header-height`: 92 px на desktop и 76 px на mobile.
 
 Проверено локально: Prettier, TypeScript, ESLint, 8 unit/component tests, 12 Playwright tests desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены desktop 1440×900 и mobile 390×844, включая раскрытое меню: navigation/CTA видимы, фон стабилен, горизонтального overflow нет. Lighthouse mobile в двух прогонах: Performance 88–92 (финальный 92), Accessibility 100, Best Practices 100, SEO 69, FCP 1,0 s, LCP 3,0 s, CLS 0. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — homepage hero hierarchy
+
+- Переход от тёмного хедера к hero усилен общей чёрно-латунной палитрой и более спокойным градиентом поверх реальной фотографии помещения.
+- Kicker теперь сразу называет продукт и место: `Seminar- & Eventlocation · Merseburg · Meuschau`.
+- Lead сокращён до позиционирования и подтверждённых целевых групп; потенциально неоднозначная формулировка `Plätze im Innenbereich` удалена.
+- Подтверждённые направление, вместимость и старт мероприятий вынесены в отдельную fact bar; CTA согласованы с новым хедером по шрифту и цвету.
+- На mobile fact bar становится частью потока и перестраивается в компактную сетку без перекрытия контента.
+
+Проверено локально: Prettier, TypeScript, ESLint, 8 unit/component tests, 12 Playwright tests desktop/mobile, axe без serious/critical нарушений и production build. Визуально проверены 1440×900, 390×844 и 320×800: основной CTA, вторичная ссылка и все факты видимы, горизонтального overflow нет. Lighthouse mobile: Performance 90, Accessibility 100, Best Practices 100, SEO 69, FCP 1,1 s, LCP 3,0 s, CLS 0; SEO остаётся ожидаемо сниженным из-за обязательного `noindex`. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — homepage introduction and three paths
+
+- Intro после hero получил светлый ivory-gradient, латунную типографическую строку и усиленный lead с вертикальным акцентом.
+- Заголовок разделён на фактическую и эмоциональную части: `Mehr als ein Café` / `Ein Raum für Menschen`.
+- Три сценария переработаны в крупные editorial cards с нумерацией, единым CTA-ритмом и адаптивной компоновкой.
+- Основной сценарий `Seminare & Schulungen` выделен тёплым кофейно-ореховым, а не чёрным фоном; две дополнительные карточки остаются светлыми и получают тёмно-оливковое состояние только при hover.
+- В коротком описании Wochenendcafé сохранены Frühstück и Brunch как согласованное редакционное направление будущего компактного меню; конкретные блюда и цены пока не заявляются.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 8 unit/component tests, 12 Playwright tests desktop/mobile, axe без serious/critical нарушений и production build. Визуально проверены desktop 1440×900 и mobile 390×844: intro, карточки и их переходы читаются последовательно, горизонтального overflow нет. Светлые поверхности остаются доминирующими, тёмные используются только как функциональные акценты. Lighthouse mobile для главной: Performance 92, Accessibility 100, Best Practices 100, SEO 69; снижение SEO ожидаемо для закрытого от индексации demo. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — menu direction clarification
+
+- Frühstück и Brunch возвращены в короткое описание Wochenendcafé на главной как часть будущего предложения выходного дня.
+- Зафиксировано разделение: небольшая карта выходного кафе и отдельные предложения фуршетов/питания для семинаров и мероприятий.
+- До согласования меню не публикуются вымышленные блюда, цены, граммовки или условия обслуживания.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, production build и отображение обновлённого текста на локальном сервере. Deployment, push и production publication не выполнялись.

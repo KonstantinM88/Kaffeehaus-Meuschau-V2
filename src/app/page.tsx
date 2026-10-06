@@ -28,7 +28,7 @@ const paths = [
     number: "03",
     label: "Am Wochenende",
     title: "Kaffee & Genuss",
-    text: "Frühstück, Brunch, Kaffee und Kuchen ergänzen das Veranstaltungsangebot am Wochenende.",
+    text: "Am Wochenende ergänzt das Café die Location mit Frühstück, Brunch, Kaffee und Kuchen – für einen entspannten Start in den Tag und gemeinsame Zeit.",
     href: "/wochenendcafe",
   },
 ];
@@ -69,14 +69,18 @@ export default function HomePage() {
         <div className="home-hero__shade" />
         <div className="home-hero__grid" aria-hidden="true" />
         <div className="shell home-hero__content">
-          <p className="home-hero__location">Merseburg · Meuschau</p>
+          <p className="home-hero__location">
+            <span>Seminar- &amp; Eventlocation</span>
+            <span aria-hidden="true">·</span>
+            <span>Merseburg · Meuschau</span>
+          </p>
           <h1>
             <span>Raum für</span>
             <em>besondere Begegnungen.</em>
           </h1>
           <p className="home-hero__lead">
-            Seminar- und Eventlocation in Merseburg-Meuschau für Schulungen, Workshops, Feiern und
-            Begegnungen – mit 60–75 Plätzen im Innenbereich plus Hof.
+            Eine eigenständige Location für Unternehmen, Vereine, Bildungsträger, Familien und
+            private Gastgeber – persönlich geplant für den jeweiligen Anlass.
           </p>
           <div className="home-hero__actions">
             <Link className="button button--accent" href="/anfrage">
@@ -86,10 +90,23 @@ export default function HomePage() {
               Räume entdecken <ArrowUpRight />
             </Link>
           </div>
-          <div className="home-hero__meta">
-            <span>Veranstaltungen ab</span>
-            <strong>{siteConfig.plannedOpening}</strong>
-          </div>
+          <dl className="home-hero__facts" aria-label="Die wichtigsten Angaben">
+            <div>
+              <dt>Ausrichtung</dt>
+              <dd>Seminare &amp; Events</dd>
+            </div>
+            <div>
+              <dt>Kapazität</dt>
+              <dd>
+                <strong>60–75 Personen</strong>
+                <span> + Hofbereich</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Veranstaltungen ab</dt>
+              <dd>{siteConfig.plannedOpening}</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -100,11 +117,11 @@ export default function HomePage() {
             <h2>
               Mehr als ein Café.
               <br />
-              Ein Raum für Menschen.
+              <em>Ein Raum für Menschen.</em>
             </h2>
           </div>
-          <div>
-            <p>
+          <div className="intro-section__copy">
+            <p className="intro-section__lead">
               Das Kaffeehaus Meuschau ist eine eigenständige Seminar- und Eventlocation für
               Unternehmen, Vereine, Bildungsträger, Familien und private Gastgeber. Am Wochenende
               ergänzt das Café dieses Angebot.
@@ -120,7 +137,12 @@ export default function HomePage() {
       <section className="path-section section-pad section-pad--topless">
         <div className="shell path-grid">
           {paths.map((path) => (
-            <Link className="path-card" href={path.href} key={path.number}>
+            <Link
+              className="path-card"
+              data-number={path.number}
+              href={path.href}
+              key={path.number}
+            >
               <div>
                 <span className="path-card__number">{path.number}</span>
                 <span className="eyebrow">{path.label}</span>

@@ -20,6 +20,7 @@
 | S-06 | SaaleWeb editorial direction dated 06.10.2026                 | product-ready public voice; events available from spring 2027            |
 | S-07 | Client-supplied KM brand mark dated 06.10.2026                | responsive website logo and cross-device application icons               |
 | S-08 | Client-supplied future header logo dated 06.10.2026           | corrected `Meuschau` wordmark and prepared future header assets          |
+| S-09 | SaaleWeb menu direction dated 06.10.2026                      | compact weekend menu and separate buffet/event catering concept          |
 
 ## Confirmed facts
 
@@ -43,6 +44,7 @@ Address, history, exact equipment, opening hours, packages, prices, catering and
 | Birthdays, Jugendweihe, Einschulung, Klassentreffen, Trauerkaffee and company events                                 | S-02, `client-concept`                               | Used as planned event types, not as completed bookings                                |
 | Cooking evenings and wine tastings                                                                                   | S-02, `client-concept`                               | Explicitly labelled as a possible future format                                       |
 | Weekend breakfast/brunch, coffee, cake and events                                                                    | S-01/S-02, `confirmed-request` / `client-concept`    | No dishes, suppliers, prices or opening hours are invented                            |
+| Buffets and food options for seminars/events                                                                         | S-09, `draft`                                        | Direction for later menu work; no concrete package or availability is promised        |
 | Cyclists as a weekend audience                                                                                       | S-02, `client-concept`                               | Described generically; no unconfirmed claim such as `direkt an der Saale` is used     |
 | Saal, bar, kitchen area and courtyard                                                                                | S-04, `client-demo-approved`                         | Only visually observable areas are named; use rights and operating rules remain open  |
 | Inquiry and personal viewing flow                                                                                    | S-03 plus SaaleWeb editorial proposal, `draft`       | Presented as the intended conversion path; live processing is not implied in the demo |
