@@ -11,7 +11,7 @@ export function MenuShowcase({ categories }: { categories: MenuCategory[] }) {
 
   return (
     <div className="menu-showcase">
-      <div className="menu-showcase__tabs" role="tablist" aria-label="Geplante Angebotsbereiche">
+      <div className="menu-showcase__tabs" role="tablist" aria-label="Angebotsbereiche">
         {categories.map((category, index) => (
           <button
             key={category.id}
@@ -40,8 +40,8 @@ export function MenuShowcase({ categories }: { categories: MenuCategory[] }) {
           ))}
         </ul>
         <div className="menu-showcase__notice">
-          <strong>Noch keine veröffentlichte Speisekarte</strong>
-          <span>Das konkrete Angebot wird vor der Eröffnung ergänzt.</span>
+          <strong>Aktuelles Angebot zum Start</strong>
+          <span>Speisen, Preise und Öffnungszeiten veröffentlichen wir zum Betriebsbeginn.</span>
         </div>
       </section>
     </div>

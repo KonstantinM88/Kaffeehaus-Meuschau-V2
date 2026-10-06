@@ -47,6 +47,7 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({
     ok: true,
-    message: "Die Angaben sind vollständig. Im Demo-Modus wurde nichts versendet oder gespeichert.",
+    message:
+      "Ihre Angaben sind vollständig. Öffnen Sie jetzt Ihr E-Mail-Programm, um die Anfrage verbindlich abzusenden.",
   });
 }

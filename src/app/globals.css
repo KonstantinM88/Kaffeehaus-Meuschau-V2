@@ -607,6 +607,46 @@ a {
   object-fit: cover;
 }
 
+.planning-section {
+  background: var(--forest);
+  color: white;
+}
+.planning-section .section-heading--split p {
+  color: rgba(255, 255, 255, 0.68);
+}
+.planning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0;
+  list-style: none;
+}
+.planning-grid li {
+  min-height: 330px;
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: clamp(28px, 4vw, 48px);
+}
+.planning-grid li > span {
+  color: var(--brass-light);
+  font-family: var(--display);
+  font-size: 1rem;
+}
+.planning-grid h3 {
+  margin: 96px 0 20px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.planning-grid p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+}
+
 .gallery-teaser {
   background: #e9e1d2;
 }
@@ -643,6 +683,30 @@ a {
   background: linear-gradient(transparent, rgba(15, 18, 14, 0.78));
   color: white;
   font-size: 0.76rem;
+}
+
+.home-faq__grid {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(50px, 9vw, 130px);
+  align-items: start;
+}
+.home-faq__intro {
+  position: sticky;
+  top: 120px;
+}
+.home-faq h2 {
+  margin: 20px 0 26px;
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 4.5vw, 5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+.home-faq__intro p {
+  margin: 0 0 30px;
+  color: var(--muted);
+  line-height: 1.75;
 }
 
 .opening-section__inner {
@@ -1124,7 +1188,7 @@ a {
   padding: clamp(28px, 5vw, 58px);
   background: rgba(255, 255, 255, 0.36);
 }
-.demo-notice {
+.form-notice {
   display: grid;
   gap: 4px;
   margin-bottom: 34px;
@@ -1132,12 +1196,12 @@ a {
   padding: 17px;
   background: rgba(216, 189, 132, 0.16);
 }
-.demo-notice strong {
+.form-notice strong {
   font-size: 0.77rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.demo-notice span {
+.form-notice span {
   color: var(--muted);
   font-size: 0.8rem;
 }
@@ -1156,7 +1220,7 @@ a {
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
-.form-grid input,
+.form-grid input:not([type="checkbox"]),
 .form-grid select,
 .form-grid textarea {
   width: 100%;
@@ -1165,7 +1229,7 @@ a {
   color: var(--ink);
   padding: 14px 15px;
 }
-.form-grid input,
+.form-grid input:not([type="checkbox"]),
 .form-grid select {
   min-height: 52px;
 }
@@ -1174,6 +1238,44 @@ a {
 }
 .form-field--wide {
   grid-column: 1 / -1;
+}
+.form-options {
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.form-options legend {
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.form-options > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+.form-grid .form-choice {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 9px;
+  align-items: start;
+  cursor: pointer;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.form-choice input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--forest);
+}
+.form-options small {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.72rem;
 }
 .honeypot {
   position: absolute !important;
@@ -1212,6 +1314,13 @@ a {
   padding: 14px 18px;
   background: rgba(39, 51, 39, 0.1);
   line-height: 1.5;
+}
+.form-status p {
+  margin: 0;
+}
+.form-status .button {
+  width: fit-content;
+  margin-top: 16px;
 }
 .form-status--error {
   border-color: #9b3129;
@@ -1422,6 +1531,15 @@ a {
   .audience-card--image {
     min-height: 430px !important;
   }
+  .planning-grid {
+    grid-template-columns: 1fr;
+  }
+  .planning-grid li {
+    min-height: 280px;
+  }
+  .planning-grid h3 {
+    margin-top: 64px;
+  }
   .gallery-teaser__grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1433,6 +1551,12 @@ a {
     grid-row: auto;
     grid-column: auto;
     min-height: 300px;
+  }
+  .home-faq__grid {
+    grid-template-columns: 1fr;
+  }
+  .home-faq__intro {
+    position: static;
   }
   .opening-section__inner {
     gap: 40px;
@@ -1520,6 +1644,9 @@ a {
     position: static;
   }
   .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-options > div {
     grid-template-columns: 1fr;
   }
   .form-field--wide {

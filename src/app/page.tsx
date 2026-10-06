@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CheckIcon } from "@/components/ui/icons";
 import { ContactBand } from "@/components/ui/contact-band";
+import { faqItems } from "@/content/faq";
 import { galleryImages } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
 
@@ -27,10 +28,30 @@ const paths = [
     number: "03",
     label: "Am Wochenende",
     title: "Kaffee & Genuss",
-    text: "Geplant sind Frühstück, Brunch, Kaffee und Kuchen – bewusst als ergänzendes Wochenendangebot.",
+    text: "Frühstück, Brunch, Kaffee und Kuchen ergänzen das Veranstaltungsangebot am Wochenende.",
     href: "/wochenendcafe",
   },
 ];
+
+const planningSteps = [
+  {
+    number: "01",
+    title: "Eckdaten senden",
+    text: "Anlass, Wunschtermin, Gästezahl und besondere Anforderungen bilden die Grundlage für das erste Gespräch.",
+  },
+  {
+    number: "02",
+    title: "Rahmen abstimmen",
+    text: "Gemeinsam klären wir Verfügbarkeit, Raumnutzung und alle Punkte, die für Ihre Veranstaltung wichtig sind.",
+  },
+  {
+    number: "03",
+    title: "Räume kennenlernen",
+    text: "Bei einer Besichtigung lassen sich Tischordnung, Wege und Ablauf realistisch planen, bevor etwas verbindlich wird.",
+  },
+];
+
+const homeFaqItems = faqItems.filter((item) => item.status === "confirmed").slice(0, 4);
 
 export default function HomePage() {
   return (
@@ -66,7 +87,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="home-hero__meta">
-            <span>Geplante Eröffnung</span>
+            <span>Veranstaltungen ab</span>
             <strong>{siteConfig.plannedOpening}</strong>
           </div>
         </div>
@@ -84,9 +105,9 @@ export default function HomePage() {
           </div>
           <div>
             <p>
-              Das Kaffeehaus Meuschau entsteht als eigenständige Seminar- und Eventlocation für
-              Unternehmen, Vereine, Bildungsträger, Familien und private Gastgeber. Das Café ergänzt
-              dieses Angebot am Wochenende.
+              Das Kaffeehaus Meuschau ist eine eigenständige Seminar- und Eventlocation für
+              Unternehmen, Vereine, Bildungsträger, Familien und private Gastgeber. Am Wochenende
+              ergänzt das Café dieses Angebot.
             </p>
             <p>
               Das Nutzungskonzept folgt dem Tageslauf: konzentriert arbeiten und lernen am Tag,
@@ -220,6 +241,39 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="planning-section section-pad">
+        <div className="shell">
+          <div className="section-heading section-heading--split">
+            <div>
+              <span className="eyebrow eyebrow--light">Persönlich geplant</span>
+              <h2>
+                In drei Schritten
+                <br />
+                zur passenden Lösung.
+              </h2>
+            </div>
+            <div>
+              <p>
+                Keine anonyme Sofortbuchung: Zuerst prüfen wir gemeinsam, ob Raum, Termin und
+                Rahmenbedingungen zu Ihrem Vorhaben passen.
+              </p>
+              <Link className="text-link text-link--light" href="/anfrage">
+                Anfrage vorbereiten <ArrowUpRight />
+              </Link>
+            </div>
+          </div>
+          <ol className="planning-grid">
+            {planningSteps.map((step) => (
+              <li key={step.number}>
+                <span>{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       <section className="gallery-teaser section-pad">
         <div className="shell">
           <div className="section-heading section-heading--split">
@@ -257,19 +311,46 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="home-faq section-pad">
+        <div className="shell home-faq__grid">
+          <div className="home-faq__intro">
+            <span className="eyebrow">Gut zu wissen</span>
+            <h2>Die wichtigsten Fragen vor Ihrer Anfrage.</h2>
+            <p>
+              Wir beantworten, was bereits feststeht. Offene Angaben zu Technik, Bewirtung, Preisen
+              und Zugänglichkeit kennzeichnen wir transparent auf der vollständigen FAQ-Seite.
+            </p>
+            <Link className="text-link" href="/faq">
+              Alle Fragen ansehen <ArrowUpRight />
+            </Link>
+          </div>
+          <div className="faq-list">
+            {homeFaqItems.map((item) => (
+              <details key={item.question}>
+                <summary>
+                  {item.question}
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="opening-section section-pad">
         <div className="shell opening-section__inner">
           <span className="opening-section__year">27</span>
           <div>
-            <span className="eyebrow">In Vorbereitung</span>
+            <span className="eyebrow">Jetzt anfragen</span>
             <h2>
-              Geplante Eröffnung
-              <br />
-              im Frühjahr 2027.
+              Veranstaltungen ab
+              <br /> Frühjahr 2027.
             </h2>
             <p>
-              Das Konzept, die Angebote und die betrieblichen Details werden derzeit vorbereitet.
-              Konkrete Termine und Öffnungszeiten folgen nach der finalen Abstimmung.
+              Für Seminare, Firmenveranstaltungen und private Feiern ab Frühjahr 2027 können Sie uns
+              bereits jetzt Ihren Wunschtermin und die wichtigsten Eckdaten senden. Verfügbarkeit
+              und Rahmenbedingungen stimmen wir anschließend persönlich mit Ihnen ab.
             </p>
           </div>
         </div>

@@ -17,6 +17,7 @@
 | S-03 | Original KLOTZ/Kaffeehaus Lastenheft                          | information architecture, conversion and quality requirements            |
 | S-04 | Six client-supplied JPEG photographs                          | real venue presentation; demo use approved                               |
 | S-05 | `D:\projects\Waldschlösschen`                                 | read-only UX/code reference for menu behavior, not a content source      |
+| S-06 | SaaleWeb editorial direction dated 06.10.2026                 | product-ready public voice; events available from spring 2027            |
 
 ## Confirmed facts
 
@@ -31,13 +32,14 @@ Address, history, exact equipment, opening hours, packages, prices, catering and
 
 ## Content mapping for the presentation demo
 
-| Public content area                                                                                                  | Source and status                                 | Editorial boundary                                                                    |
-| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Seminars, training, workshops and meetings                                                                           | S-01/S-02, `confirmed-request` / `client-concept` | Presented as the primary positioning; individual setup and equipment remain open      |
-| Handwerksbetriebe, Versicherungen, Immobilienmakler, Steuerberater, Vereine, Volkshochschule, Yoga-/Gesundheitskurse | S-02, `client-concept`                            | Used as intended audiences, not as existing customers or references                   |
-| Birthdays, Jugendweihe, Einschulung, Klassentreffen, Trauerkaffee and company events                                 | S-02, `client-concept`                            | Used as planned event types, not as completed bookings                                |
-| Cooking evenings and wine tastings                                                                                   | S-02, `client-concept`                            | Explicitly labelled as a possible future format                                       |
-| Weekend breakfast/brunch, coffee, cake and events                                                                    | S-01/S-02, `confirmed-request` / `client-concept` | No dishes, suppliers, prices or opening hours are invented                            |
-| Cyclists as a weekend audience                                                                                       | S-02, `client-concept`                            | Described generically; no unconfirmed claim such as `direkt an der Saale` is used     |
-| Saal, bar, kitchen area and courtyard                                                                                | S-04, `client-demo-approved`                      | Only visually observable areas are named; use rights and operating rules remain open  |
-| Inquiry and personal viewing flow                                                                                    | S-03 plus SaaleWeb editorial proposal, `draft`    | Presented as the intended conversion path; live processing is not implied in the demo |
+| Public content area                                                                                                  | Source and status                                    | Editorial boundary                                                                    |
+| -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Seminars, training, workshops and meetings                                                                           | S-01/S-02, `confirmed-request` / `client-concept`    | Presented as the primary positioning; individual setup and equipment remain open      |
+| Handwerksbetriebe, Versicherungen, Immobilienmakler, Steuerberater, Vereine, Volkshochschule, Yoga-/Gesundheitskurse | S-02, `client-concept`                               | Used as intended audiences, not as existing customers or references                   |
+| Birthdays, Jugendweihe, Einschulung, Klassentreffen, Trauerkaffee and company events                                 | S-02, `client-concept`                               | Used as planned event types, not as completed bookings                                |
+| Cooking evenings and wine tastings                                                                                   | S-02, `client-concept`                               | Explicitly labelled as a possible future format                                       |
+| Weekend breakfast/brunch, coffee, cake and events                                                                    | S-01/S-02, `confirmed-request` / `client-concept`    | No dishes, suppliers, prices or opening hours are invented                            |
+| Cyclists as a weekend audience                                                                                       | S-02, `client-concept`                               | Described generically; no unconfirmed claim such as `direkt an der Saale` is used     |
+| Saal, bar, kitchen area and courtyard                                                                                | S-04, `client-demo-approved`                         | Only visually observable areas are named; use rights and operating rules remain open  |
+| Inquiry and personal viewing flow                                                                                    | S-03 plus SaaleWeb editorial proposal, `draft`       | Presented as the intended conversion path; live processing is not implied in the demo |
+| Public product voice and spring 2027 availability                                                                    | S-01/S-06, `confirmed-request` / editorial direction | Venue presented as an established offer while retaining the spring 2027 boundary      |

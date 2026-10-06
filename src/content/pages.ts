@@ -13,7 +13,7 @@ export const editorialPages: EditorialPage[] = [
     facts: [
       { label: "Kapazität", value: "60–75 Personen" },
       { label: "Format", value: "Seminar · Workshop · Meeting" },
-      { label: "Start", value: "geplant ab Frühjahr 2027" },
+      { label: "Buchbar", value: "ab Frühjahr 2027" },
     ],
     sections: [
       {
@@ -37,8 +37,8 @@ export const editorialPages: EditorialPage[] = [
         eyebrow: "Formate im Raum",
         title: "Vom Vortrag bis zur gemeinsamen Arbeitsrunde.",
         body: [
-          "Die vorhandenen Räume bieten eine Grundlage für unterschiedliche Arbeitsformen. Reihen, Tafeln oder offene Tischgruppen sind als mögliche Szenarien vorgesehen; die verbindlichen Bestuhlungsvarianten werden noch festgelegt.",
-          "Auch die technische Ausstattung wird nicht pauschal versprochen. Teilen Sie uns mit, ob Sie Präsentationstechnik, WLAN, Ton oder besondere Flächen benötigen – diese Punkte werden im persönlichen Gespräch geprüft.",
+          "Die Räume lassen unterschiedliche Arbeitsformen zu. Reihen, Tafeln oder offene Tischgruppen stimmen wir passend zu Teilnehmerzahl und Ablauf mit Ihnen ab.",
+          "Teilen Sie uns mit, ob Sie Präsentationstechnik, WLAN, Ton oder besondere Flächen benötigen. Wir prüfen Ihren Bedarf und stimmen die passende Ausstattung im persönlichen Gespräch mit Ihnen ab.",
         ],
         bullets: [
           "Anlass und Ziel der Veranstaltung",
@@ -53,7 +53,7 @@ export const editorialPages: EditorialPage[] = [
         title: "Persönlich planen statt anonym buchen.",
         body: [
           "Sie senden zunächst die wichtigsten Eckdaten. Anschließend werden Verfügbarkeit, Raumnutzung und offene Anforderungen persönlich besprochen.",
-          "Eine Besichtigung hilft dabei, Tischordnung, Wege und Ablauf realistisch zu planen. Die öffentliche Anzeige freier und bereits reservierter Termine ist für eine spätere Ausbaustufe vorgesehen.",
+          "Eine Besichtigung hilft dabei, Tischordnung, Wege und Ablauf realistisch zu planen. Freie und bereits reservierte Termine werden zusätzlich in einem digitalen Veranstaltungskalender sichtbar sein.",
         ],
         image: "/images/seminarraum-leinwand.jpg",
         imageAlt: "Großer Seminarraum mit Projektionsfläche",
@@ -82,7 +82,7 @@ export const editorialPages: EditorialPage[] = [
         title: "Vom Geburtstag bis zum Wiedersehen mit der Schulklasse.",
         body: [
           "Vorgesehen sind Geburtstage, Jugendweihen, Einschulungen, Familienfeiern, Klassentreffen, Jubiläen und Trauerkaffee.",
-          "Der Saal, der markante Barbereich und der ergänzende Hof schaffen unterschiedliche Zonen für gemeinsames Essen, Gespräche und Begegnungen. Welche Bereiche für einen Termin verbindlich zur Verfügung stehen, wird individuell abgestimmt.",
+          "Der Saal, der markante Barbereich und der ergänzende Hof schaffen unterschiedliche Zonen für gemeinsames Essen, Gespräche und Begegnungen. Welche Bereiche zu Ihrem Termin passen, stimmen wir individuell mit Ihnen ab.",
         ],
         bullets: [
           "Geburtstage und Jubiläen",
@@ -97,18 +97,18 @@ export const editorialPages: EditorialPage[] = [
         eyebrow: "Geschäftliche Anlässe",
         title: "Auch nach dem Arbeitstag gemeinsam zusammenkommen.",
         body: [
-          "Neben Seminaren und Schulungen ist das Kaffeehaus für kleinere Firmenveranstaltungen vorgesehen – etwa als gemeinsamer Jahresabschluss, Teamabend oder Anlass für Kunden und Partner.",
-          "Die Planung beginnt mit Termin, Gästezahl und gewünschter Atmosphäre. Leistungen, Bewirtung und zeitlicher Rahmen werden erst nach Abstimmung verbindlich angeboten.",
+          "Neben Seminaren und Schulungen eignet sich das Kaffeehaus für kleinere Firmenveranstaltungen – etwa als gemeinsamer Jahresabschluss, Teamabend oder Anlass für Kunden und Partner.",
+          "Die Planung beginnt mit Termin, Gästezahl und gewünschter Atmosphäre. Leistungen, Bewirtung und zeitlicher Rahmen fassen wir anschließend in einem individuellen Angebot zusammen.",
         ],
         image: "/images/barraum.jpg",
         imageAlt: "Barbereich als Treffpunkt für Veranstaltungen",
       },
       {
         eyebrow: "Abendformate",
-        title: "Kochabende und Verkostungen als mögliche Ergänzung.",
+        title: "Kochabende und Verkostungen als besondere Formate.",
         body: [
-          "Das Grundkonzept nennt Kochabende und Weinverkostungen als mögliche Veranstaltungsformate. Sie sind Ideen für die weitere Entwicklung und noch kein buchbares Leistungsversprechen.",
-          "Durchführung, Partner, Termine und Konditionen werden vor einer Veröffentlichung geprüft und konkretisiert.",
+          "Kochabende und Weinverkostungen können das Veranstaltungsprogramm ergänzen und schaffen einen genussvollen Rahmen für Gruppen.",
+          "Aktuelle Formate, Termine und Konditionen erhalten Sie auf Anfrage.",
         ],
         status: "concept",
       },
@@ -136,7 +136,7 @@ export const editorialPages: EditorialPage[] = [
         title: "Von konzentriert bis gesellig.",
         body: [
           "Der große Raum lässt unterschiedliche Tischanordnungen für Schulung, Workshop, gemeinsames Essen oder Feier erkennen. Der feste Barbereich bildet einen zweiten atmosphärischen Mittelpunkt für Empfang, Pause und Austausch.",
-          "Der bestätigte Orientierungsrahmen liegt bei 60 bis 75 Personen im Innenbereich. Die genaue Kapazität hängt von Bestuhlung und Veranstaltungsart ab und wird vor der Buchung abgestimmt.",
+          "Im Innenbereich finden je nach Bestuhlung und Veranstaltungsart 60 bis 75 Personen Platz. Die passende Aufteilung stimmen wir vor der Buchung mit Ihnen ab.",
         ],
         bullets: [
           "Großer, zusammenhängender Veranstaltungsraum",
@@ -161,8 +161,8 @@ export const editorialPages: EditorialPage[] = [
         eyebrow: "Ausstattung",
         title: "Was Sie benötigen, klären wir vorab.",
         body: [
-          "Für eine seriöse Veranstaltungsplanung werden Bestuhlung, Präsentationstechnik, WLAN, Ton, Beleuchtung und Barrierefreiheit einzeln geprüft. Diese Ausstattung ist auf dem aktuellen Projektstand noch nicht vollständig bestätigt.",
-          "Nennen Sie die Anforderungen bereits in Ihrer Anfrage. So kann im nächsten Schritt klar beantwortet werden, was vorhanden ist und welche Ergänzungen organisiert werden müssten.",
+          "Bestuhlung, Präsentationstechnik, WLAN, Ton, Beleuchtung und Anforderungen an die Zugänglichkeit stimmen wir passend zu Ihrer Veranstaltung ab.",
+          "Nennen Sie Ihren Bedarf bereits in der Anfrage. So können wir frühzeitig klären, was vor Ort bereitsteht und welche Ergänzungen organisiert werden.",
         ],
         status: "draft",
       },
@@ -173,34 +173,34 @@ export const editorialPages: EditorialPage[] = [
   },
   {
     slug: "preise-pakete",
-    eyebrow: "Transparent vorbereitet",
+    eyebrow: "Transparent angeboten",
     title: "Ein passendes Angebot statt unklarer Pauschalen.",
-    lead: "Mietpreise und Leistungsbausteine werden derzeit entwickelt. Bis alle Rahmenbedingungen feststehen, entsteht das Angebot aus dem tatsächlichen Bedarf Ihrer Veranstaltung.",
-    description: "Geplante Preis- und Paketstruktur für das Kaffeehaus Meuschau.",
+    lead: "Jede Veranstaltung hat einen eigenen Rahmen. Deshalb erhalten Sie ein nachvollziehbares Angebot, das Räume, Dauer, Personenzahl und gewünschte Leistungen berücksichtigt.",
+    description: "Individuelle Angebote und Leistungsbausteine des Kaffeehaus Meuschau.",
     heroImage: "/images/bar-detail.jpg",
     heroAlt: "Detail des Barbereichs im Kaffeehaus Meuschau",
     sections: [
       {
-        eyebrow: "Künftige Bausteine",
+        eyebrow: "Leistungsbausteine",
         title: "Klar vergleichen, individuell kombinieren.",
         body: [
-          "Eine spätere Paketstruktur soll Raum, Dauer, Personenzahl und bestätigte Zusatzleistungen nachvollziehbar zusammenführen. So wird sichtbar, welche Leistungen enthalten sind und welche Optionen zusätzlich gewählt werden können.",
+          "Ihr Angebot führt Raum, Dauer, Personenzahl und abgestimmte Zusatzleistungen nachvollziehbar zusammen. So sehen Sie, welche Leistungen enthalten sind und welche Optionen ergänzt werden können.",
         ],
         bullets: [
           "Nutzungsbereich und Veranstaltungsdauer",
           "Personenzahl und gewünschte Tischordnung",
           "Aufbau, Abbau und mögliche Zusatzzeiten",
-          "Getränke und Catering nach finaler Freigabe",
-          "Reinigung und weitere bestätigte Leistungen",
+          "Abgestimmte Getränke- und Verpflegungsleistungen",
+          "Reinigung und weitere vereinbarte Leistungen",
         ],
         status: "draft",
       },
       {
-        eyebrow: "Heute",
-        title: "Noch keine veröffentlichten Preise.",
+        eyebrow: "Individuelles Angebot",
+        title: "Der Preis folgt dem tatsächlichen Bedarf.",
         body: [
-          "Bis Leistungen, Verantwortlichkeiten und Betriebsabläufe geklärt sind, werden bewusst keine Beispielpreise veröffentlicht. Ein zu früher Betrag wäre weder belastbar noch fair vergleichbar.",
-          "Für eine erste Einschätzung helfen Wunschtermin, Anlass, Gästezahl, Dauer und besondere Anforderungen. Auf dieser Grundlage kann später ein transparentes Angebot erstellt werden.",
+          "Statt pauschaler Beispielpreise erhalten Sie eine Kalkulation, die zu Ihrem Anlass und dem gewünschten Leistungsumfang passt.",
+          "Für eine erste Einschätzung benötigen wir Wunschtermin, Anlass, Gästezahl, Dauer und besondere Anforderungen. Auf dieser Grundlage erstellen wir ein transparentes Angebot.",
         ],
       },
       {

@@ -5,6 +5,9 @@ test("home presents the event-first positioning without overflow", async ({ page
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("besondere Begegnungen");
   await expect(page.getByText("60–75 Personen", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: /In drei Schritten/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /wichtigsten Fragen/ })).toBeVisible();
+  await expect(page.locator(".home-faq details")).toHaveCount(4);
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   );
@@ -13,23 +16,32 @@ test("home presents the event-first positioning without overflow", async ({ page
 
 test("menu is transparent about unavailable details", async ({ page }) => {
   await page.goto("/wochenendcafe");
-  await expect(page.getByText("Noch keine veröffentlichte Speisekarte")).toBeVisible();
+  await expect(page.getByText("Aktuelles Angebot zum Start")).toBeVisible();
   await page.getByRole("tab", { name: /Kuchen & Süßes/ }).click();
   await expect(page.getByRole("heading", { name: "Kuchen & Süßes" })).toBeVisible();
 });
 
-test("demo inquiry validates and confirms that nothing is sent", async ({ page }) => {
+test("inquiry collects the event requirements and prepares an e-mail", async ({ page }) => {
   await page.goto("/anfrage");
   await page.getByLabel("Anlass *").selectOption({ label: "Seminar / Schulung" });
+  await page.getByLabel("Wunschtermin").fill("2027-05-12");
+  await page.getByLabel("Gewünschte Dauer *").selectOption({ label: "Ganzer Tag" });
   await page.getByLabel("Personenzahl *").fill("35");
+  await page.getByLabel("WLAN").check();
+  await page
+    .getByLabel("Verpflegungswunsch *")
+    .selectOption({ label: "Getränke / Pausenverpflegung" });
+  await page.getByLabel("Hofbereich *").selectOption({ label: "Noch offen / wetterabhängig" });
   await page.getByLabel("Name *").fill("Max Beispiel");
   await page.getByLabel("E-Mail *").fill("max@example.test");
   await page.getByLabel(/Was dürfen wir/).fill("Wir planen eine interne Schulung im Frühjahr.");
-  await page.getByLabel(/Ich habe verstanden/).check();
-  await page.getByRole("button", { name: /Demo-Anfrage prüfen/ }).click();
-  await expect(page.getByRole("status")).toContainText("nichts versendet oder gespeichert", {
-    timeout: 20_000,
-  });
+  await page.getByLabel(/Ich stimme zu/).check();
+  await page.getByRole("button", { name: /Anfrage vorbereiten/ }).click();
+  await expect(page.getByRole("status")).toContainText("E-Mail-Programm", { timeout: 20_000 });
+  await expect(page.getByRole("link", { name: /E-Mail-Programm öffnen/ })).toHaveAttribute(
+    "href",
+    /^mailto:/
+  );
 });
 
 test("representative pages have no serious accessibility violations", async ({ page }) => {

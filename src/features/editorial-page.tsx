@@ -41,7 +41,7 @@ export function EditorialPage({ page }: { page: EditorialPageData }) {
                   </ul>
                 ) : null}
                 {section.status && section.status !== "confirmed" ? (
-                  <span className="draft-label">Konzept · noch abzustimmen</span>
+                  <span className="draft-label">Details stimmen wir individuell mit Ihnen ab</span>
                 ) : null}
               </div>
               {section.image ? (

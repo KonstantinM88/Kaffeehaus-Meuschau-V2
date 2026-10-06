@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Kaffeehaus Meuschau",
     short_name: "Kaffeehaus",
-    description: "Präsentationsdemo der geplanten Seminar- und Eventlocation.",
+    description: "Seminar- und Eventlocation in Merseburg-Meuschau ab Frühjahr 2027.",
     start_url: "/",
     display: "standalone",
     background_color: "#f3eee3",

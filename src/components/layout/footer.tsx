@@ -10,7 +10,7 @@ export function Footer() {
         <div>
           <BrandMark inverse />
           <p className="site-footer__claim">{siteConfig.claim}</p>
-          <p className="site-footer__note">Geplante Eröffnung: {siteConfig.plannedOpening}</p>
+          <p className="site-footer__note">{siteConfig.eventStart}</p>
         </div>
         <nav className="footer-nav" aria-label="Navigation im Fußbereich">
           {footerNavigation.map((item) => (
@@ -31,7 +31,7 @@ export function Footer() {
         </div>
       </div>
       <div className="shell site-footer__bottom">
-        <span>© 2026 Kaffeehaus Meuschau · Präsentationsentwurf</span>
+        <span>© 2026 Kaffeehaus Meuschau</span>
         <div>
           <Link href="/impressum">Impressum</Link>
           <Link href="/datenschutz">Datenschutz</Link>

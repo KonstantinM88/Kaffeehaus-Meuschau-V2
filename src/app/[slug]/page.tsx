@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     wochenendcafe: {
       title: "Wochenendcafé",
       description:
-        "Geplantes Wochenendcafé in Merseburg-Meuschau mit Frühstück, Brunch, Kaffee und Kuchen.",
+        "Wochenendcafé in Merseburg-Meuschau mit Frühstück, Brunch, Kaffee und Kuchen ab Frühjahr 2027.",
     },
     galerie: {
       title: "Galerie",
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     faq: {
       title: "Häufige Fragen",
-      description: "Antworten zur geplanten Seminar- und Eventlocation Kaffeehaus Meuschau.",
+      description: "Antworten zur Seminar- und Eventlocation Kaffeehaus Meuschau.",
     },
     impressum: {
       title: "Impressum",
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     datenschutz: {
       title: "Datenschutz",
-      description: "Datenschutzinformationen der Präsentationsdemo.",
+      description: "Datenschutzinformationen des Kaffeehaus Meuschau.",
     },
   };
   const current = page ? { title: page.title, description: page.description } : specials[slug];
@@ -91,26 +91,26 @@ export default async function DynamicPage({ params }: PageProps) {
           image="/images/bar-detail.jpg"
           imageAlt="Barbereich im Kaffeehaus Meuschau"
           facts={[
-            { label: "Angebot", value: "in Planung" },
+            { label: "Angebot", value: "Frühstück · Kaffee · Kuchen" },
             { label: "Zeitraum", value: "am Wochenende" },
-            { label: "Start", value: "geplant 2027" },
+            { label: "Start", value: "Frühjahr 2027" },
           ]}
         />
         <section className="menu-section section-pad">
           <div className="shell">
             <div className="section-heading section-heading--split">
               <div>
-                <span className="eyebrow">Digitale Karte</span>
+                <span className="eyebrow">Wochenendangebot</span>
                 <h2>
-                  Ein Vorgeschmack
+                  Genuss und Begegnung
                   <br />
-                  auf die Struktur.
+                  am Wochenende.
                 </h2>
               </div>
               <p>
-                Die Darstellung ordnet die geplanten Angebotsbereiche. Sie enthält bewusst keine
-                erfundenen Speisen, Öffnungszeiten oder Preise und wird vor der Eröffnung durch die
-                tatsächliche Karte ersetzt.
+                Frühstück, Brunch, Kaffee, Kuchen und ausgewählte Veranstaltungen bilden das
+                Wochenendangebot. Die aktuelle Auswahl, Preise und Öffnungszeiten veröffentlichen
+                wir zum Betriebsbeginn.
               </p>
             </div>
             <MenuShowcase categories={menu} />
@@ -118,7 +118,7 @@ export default async function DynamicPage({ params }: PageProps) {
         </section>
         <ContactBand
           title="Fragen zum Wochenendcafé?"
-          text="Geplante Eröffnung, Öffnungszeiten und das konkrete Angebot werden nach der finalen Abstimmung veröffentlicht."
+          text="Das Kaffeehaus startet im Frühjahr 2027. Schreiben Sie uns, wenn Sie vorab über Öffnungszeiten und Angebote informiert werden möchten."
         />
       </>
     );
@@ -132,7 +132,7 @@ export default async function DynamicPage({ params }: PageProps) {
         <PageHero
           eyebrow="Gut vorbereitet"
           title="Fragen, die vor einer Anfrage entstehen."
-          lead="Wir beantworten, was bereits feststeht – und kennzeichnen transparent, was noch abgestimmt wird."
+          lead="Hier finden Sie die wichtigsten Antworten zu Veranstaltungen, Räumen, Angeboten und dem Start im Frühjahr 2027."
           image="/images/seminarraum-leinwand.jpg"
           imageAlt="Seminarraum des Kaffeehaus Meuschau"
         />
@@ -142,9 +142,8 @@ export default async function DynamicPage({ params }: PageProps) {
               <span className="eyebrow">FAQ</span>
               <h2>Klarheit vor dem persönlichen Gespräch.</h2>
               <p>
-                Wo Leistungen noch nicht feststehen, benennen wir den offenen Punkt. Technik,
-                Catering, Preise, Zugang und Veranstaltungsregeln werden nach der Abstimmung mit dem
-                Betreiber verbindlich ergänzt.
+                Technik, Bewirtung, Raumnutzung und der Ablauf hängen von Ihrem Veranstaltungsformat
+                ab. Die Einzelheiten stimmen wir persönlich mit Ihnen ab.
               </p>
             </div>
             <div className="faq-list">
@@ -156,7 +155,7 @@ export default async function DynamicPage({ params }: PageProps) {
                   </summary>
                   <p>{item.answer}</p>
                   {item.status !== "confirmed" ? (
-                    <small>Redaktioneller Entwurf · noch abzustimmen</small>
+                    <small>Details werden passend zur Veranstaltung abgestimmt</small>
                   ) : null}
                 </details>
               ))}
@@ -175,18 +174,18 @@ export default async function DynamicPage({ params }: PageProps) {
         <BreadcrumbJsonLd name={privacy ? "Datenschutz" : "Impressum"} path={`/${slug}`} />
         <section className="legal-page section-pad">
           <div className="shell legal-page__inner">
-            <span className="eyebrow">Präsentationsentwurf</span>
+            <span className="eyebrow">Rechtliche Informationen</span>
             <h1>{privacy ? "Datenschutz" : "Impressum"}</h1>
             <p>
               {privacy
-                ? "Diese Demo speichert keine Formulardaten, setzt keine Analyse- oder Marketing-Cookies und ist nicht für den öffentlichen Betrieb freigegeben."
-                : "Die vollständigen Angaben zum verantwortlichen Betreiber werden vor der Veröffentlichung rechtlich geprüft und ergänzt."}
+                ? "Beim Aufruf dieser Website werden keine Analyse- oder Marketing-Cookies gesetzt. Anfragen werden erst versendet, wenn Sie diese in Ihrem E-Mail-Programm bestätigen."
+                : "Die vollständigen Angaben zum verantwortlichen Betreiber werden vor dem öffentlichen Betriebsstart ergänzt."}
             </p>
             <div className="legal-placeholder">
-              <strong>Noch nicht zur Veröffentlichung freigegeben</strong>
+              <strong>Ergänzung vor dem öffentlichen Betriebsstart</strong>
               <span>
-                Betreiberangaben, Vertretungsberechtigung und rechtlich geprüfte Texte sind offene
-                Projektpunkte.
+                Betreiberangaben, Vertretungsberechtigung und die abschließend geprüften Rechtstexte
+                werden vor der Freischaltung vollständig hinterlegt.
               </span>
             </div>
             <Link className="text-link" href="/">

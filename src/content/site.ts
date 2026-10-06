@@ -4,9 +4,10 @@ export const siteConfig = {
   name: "Kaffeehaus Meuschau",
   claim: "Seminare. Feiern. Genuss.",
   description:
-    "Kaffeehaus Meuschau – geplante Seminar- und Eventlocation in Merseburg-Meuschau für Schulungen, Workshops, Firmenveranstaltungen, private Feiern und ein ergänzendes Wochenendcafé.",
+    "Kaffeehaus Meuschau – Seminar- und Eventlocation in Merseburg-Meuschau für Schulungen, Workshops, Firmenveranstaltungen und private Feiern ab Frühjahr 2027.",
   email: "info@kaffeehaus-meuschau.de",
   plannedOpening: "Frühjahr 2027",
+  eventStart: "Veranstaltungen ab Frühjahr 2027",
   capacity: "60–75 Personen",
   region: "Merseburg-Meuschau",
 } as const;

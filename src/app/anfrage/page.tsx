@@ -7,7 +7,7 @@ import { siteConfig } from "@/content/site";
 export const metadata: Metadata = {
   title: "Besichtigung & Termin anfragen",
   description:
-    "Unverbindliche Demo-Anfrage für eine Besichtigung oder Veranstaltung im Kaffeehaus Meuschau.",
+    "Unverbindliche Anfrage für eine Besichtigung oder Veranstaltung ab Frühjahr 2027 im Kaffeehaus Meuschau.",
   alternates: { canonical: "/anfrage" },
 };
 
@@ -18,7 +18,7 @@ export default function InquiryPage() {
       <PageHero
         eyebrow="Unverbindlich kennenlernen"
         title="Erzählen Sie uns von Ihrem Anlass."
-        lead="Mit Anlass, Wunschtermin, Gästezahl und besonderen Anforderungen schaffen Sie die Grundlage für ein persönliches Gespräch und eine mögliche Besichtigung."
+        lead="Fragen Sie Veranstaltungen ab Frühjahr 2027 an. Mit Anlass, Wunschtermin, Dauer, Gästezahl und besonderen Anforderungen bereiten wir das persönliche Gespräch vor."
         image="/images/hofbereich.jpg"
         imageAlt="Hofbereich des Kaffeehaus Meuschau"
       />
@@ -28,14 +28,14 @@ export default function InquiryPage() {
             <span className="eyebrow">Ihre Anfrage</span>
             <h2>Der erste Schritt ist persönlich.</h2>
             <p>
-              Nach Ihrer Anfrage werden Verfügbarkeit, Raumnutzung und offene Anforderungen
-              persönlich geklärt. Der Kalender mit bereits reservierten Terminen folgt in einer
-              späteren Ausbaustufe; aktuell dient der Wunschtermin als Grundlage für die Abstimmung.
+              Wir prüfen Ihren Wunschtermin und stimmen Raumnutzung, Ausstattung, Bewirtung und
+              weitere Anforderungen persönlich mit Ihnen ab. Eine Anfrage ist unverbindlich und wird
+              erst mit einer individuellen Bestätigung zur Reservierung.
             </p>
             <div className="contact-card">
               <span>Direkter Kontakt</span>
               <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-              <small>Keine Telefonnummer vorgesehen</small>
+              <small>Kontakt ausschließlich per E-Mail</small>
             </div>
           </div>
           <InquiryForm />

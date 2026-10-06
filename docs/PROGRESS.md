@@ -36,3 +36,22 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Реестр источников дополнен картой происхождения публичного контента; обнаруженное расхождение `Saalehaus` / `Kaffeehaus` внесено в открытые вопросы.
 
 Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 7 unit/component tests, 10 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Обновлённые главная, Seminare, Feiern, Räume, Wochenendcafé, FAQ и Anfrage просмотрены во встроенном браузере; горизонтального overflow нет. Lighthouse mobile для главной: Performance 93, Accessibility 100, Best Practices 100, SEO 69, FCP 1,1 s, LCP 2,7 s, CLS 0. SEO остаётся ожидаемо сниженным из-за обязательного `noindex` демо. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — homepage conversion path
+
+- На главной добавлен самостоятельный блок из трёх шагов: передача исходных данных, личное согласование рамок и знакомство с помещениями.
+- Добавлено FAQ-превью из четырёх подтверждённых ответов со ссылкой на полную FAQ-страницу; неподтверждённые ответы в превью не попадают.
+- Текст подчёркивает квалифицированную персональную заявку и не создаёт ложного впечатления автоматической резервации или гарантированной доступности даты.
+- Для новых блоков добавлены самостоятельные responsive-стили и e2e-проверки их присутствия на главной.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 7 unit/component tests, 10 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены композиция обоих блоков, отсутствие горизонтального overflow и раскрытие FAQ. Lighthouse mobile для обновлённой главной: Performance 95, Accessibility 100, Best Practices 100, SEO 69, FCP 1,0 s, LCP 2,5 s, CLS 0. SEO остаётся ожидаемо сниженным из-за обязательного `noindex` демо. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — product voice and qualified inquiry
+
+- Публичные тексты переведены с языка demo/концепции на язык практически готовой площадки; единая честная граница — мероприятия с весны 2027 года.
+- Обновлены главная, editorial pages, Wochenendcafé, FAQ, Anfrage, footer, manifest, legal placeholders и 404; слова `Demo`, `Präsentationsmodus` и `Präsentationsentwurf` удалены из публичного UI.
+- Форма расширена полями типа и даты мероприятия, продолжительности, количества гостей, техники, питания, использования двора, контакта и сообщения.
+- Введены общие типизированные списки допустимых значений для UI и Zod-валидации; неизвестные значения отклоняются.
+- После проверки создаётся заполненное письмо для `info@kaffeehaus-meuschau.de`. Отправка происходит только после подтверждения пользователем в почтовой программе; база данных и серверная почта не подключались.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 8 unit/component tests, 10 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены отсутствие публичных demo-формулировок, адаптивная компоновка новых полей, полный сценарий валидации и содержимое `mailto:` со сроком, техникой, питанием и двором. Lighthouse mobile для главной: Performance 93, Accessibility 100, Best Practices 100, SEO 69, FCP 1,1 s, LCP 2,7 s, CLS 0. SEO остаётся ожидаемо сниженным из-за обязательного `noindex` демо. Deployment, push и production publication не выполнялись.

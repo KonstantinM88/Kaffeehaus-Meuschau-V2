@@ -32,7 +32,7 @@ export const galleryImages: GalleryImage[] = [
   {
     src: "/images/kueche.jpg",
     alt: "Gewerblich ausgestatteter Küchenraum",
-    caption: "Vorhandene Küchenfläche – Nutzung und Leistungsumfang werden abgestimmt.",
+    caption: "Küchenfläche – Nutzung und Leistungsumfang stimmen wir passend zum Anlass ab.",
     width: 1280,
     height: 960,
   },

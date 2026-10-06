@@ -32,7 +32,7 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - The concept artwork is a moodboard, not a photograph of the real venue. Never present its depicted building as factual.
 - AI imagery must not be represented as the actual building, rooms, food, guests or events.
 - Waldschlösschen may be used only as a UX/code reference for menu behavior. Do not copy its dishes, prices, images, brand copy or database assumptions.
-- Unconfirmed content is omitted or visibly marked `Demo / noch abzustimmen`; it must not enter structured data.
+- Unconfirmed content is omitted or described in neutral customer-facing language as subject to individual coordination. Internal labels such as `Demo` or `noch abzustimmen` must not appear in the public product voice, and unconfirmed facts must not enter structured data.
 - Do not promise rankings in Google or visibility in AI systems.
 
 ## Engineering rules
@@ -45,7 +45,18 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - Keep boundaries: `app` composes routes; `features` owns business capabilities; `components` owns neutral UI/layout; `content` owns demo data; `lib` owns shared infrastructure.
 - Prefer CSS and browser APIs over new UI or animation dependencies.
 - Demo indexing stays disabled until a separate production-readiness decision.
-- Forms must clearly say that demo data is not sent or stored.
+- The inquiry flow may validate data through the local API and prepare a `mailto:` draft, but the application must not send or store the inquiry. Public copy must state accurately that transmission happens only after the user confirms it in their own e-mail client.
+
+## Implemented presentation state — 2026-10-06
+
+- The public UI presents Kaffeehaus Meuschau as a seminar and event location with events available from spring 2027. It no longer calls the public experience a demo, presentation mode or draft; the repository and internal documentation still treat it as a non-production presentation demo.
+- The homepage includes the three-step planning path `Eckdaten senden → Rahmen abstimmen → Räume kennenlernen` and a four-item FAQ preview. Only FAQ entries with status `confirmed` may appear in that preview.
+- Public copy was aligned across the homepage, editorial routes, Wochenendcafé, FAQ, inquiry page, footer, manifest, legal placeholders and not-found page. Unknown prices, hours, equipment, catering rules, accessibility and parking details remain unconfirmed and are phrased as individual coordination rather than established facts.
+- The inquiry form collects occasion, optional preferred date, duration, guest count, technology needs, catering preference, courtyard preference, name, e-mail, message and consent. Shared option lists live in `src/content/inquiry.ts`; the Zod schema must reject values outside those lists.
+- `POST /api/inquiries` performs same-origin, payload-size, rate-limit, honeypot and schema checks only. After successful validation the browser creates a prefilled e-mail to `info@kaffeehaus-meuschau.de`; there is no database persistence or server-side mail delivery.
+- Responsive styles cover the planning steps, FAQ preview and expanded inquiry form. End-to-end coverage checks these homepage blocks, transparent menu wording, the qualified inquiry-to-mailto flow, noindex behavior and representative axe scans on desktop and mobile.
+- Content provenance for the product-ready public voice is recorded as `S-06` in `docs/CONTENT_SOURCE_REGISTER.md`; decisions D-010 through D-012 document the homepage conversion path, public voice and mailto inquiry boundary.
+- Demo indexing remains disabled. Removing public demo wording does not authorize deployment, production publication, analytics, DNS, a database, a CRM or server-side e-mail delivery.
 
 ## Documentation and quality
 
