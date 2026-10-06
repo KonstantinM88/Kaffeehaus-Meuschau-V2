@@ -55,3 +55,40 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - После проверки создаётся заполненное письмо для `info@kaffeehaus-meuschau.de`. Отправка происходит только после подтверждения пользователем в почтовой программе; база данных и серверная почта не подключались.
 
 Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 8 unit/component tests, 10 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены отсутствие публичных demo-формулировок, адаптивная компоновка новых полей, полный сценарий валидации и содержимое `mailto:` со сроком, техникой, питанием и двором. Lighthouse mobile для главной: Performance 93, Accessibility 100, Best Practices 100, SEO 69, FCP 1,1 s, LCP 2,7 s, CLS 0. SEO остаётся ожидаемо сниженным из-за обязательного `noindex` демо. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — responsive KM brand mark and device icons
+
+- Клиентский KM-знак обрезан по фактическому содержимому и конвертирован в WebP 480×304, 768×486 и 1200×760 с чёрным фоном.
+- Все текстовые `KM` placeholders в editorial-блоках заменены responsive `<picture>` с lazy loading.
+- Созданы favicon 32×32, Apple Touch Icon 180×180, PWA 192×192/512×512 и отдельная maskable 512×512 версия.
+- Иконки подключены через Next.js metadata и web manifest; старый временный SVG удалён.
+- Добавлен воспроизводимый скрипт `scripts/process-brand-logo.mjs`; все производные файлы зарегистрированы в asset manifest с SHA-256.
+
+Проверено локально: decoding и точные размеры всех производных assets, Prettier, `git diff --check`, TypeScript, ESLint без предупреждений, 8 unit/component tests, 12 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. E2E отдельно подтверждает выбор WebP 1200 px на desktop и 480 px на mobile, ответы всех icon routes и maskable icon в manifest. Во встроенном браузере при ширине 740 px фактически загружен вариант 768×486, старых `KM` placeholders нет, горизонтального overflow нет; metadata содержит favicon 32/192/512 и Apple Touch Icon. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — corrected future header logo
+
+- В переданном широком логотипе исправлено написание названия на `Meuschau` с сохранением чёрно-золотого орнаментального направления и панорамы.
+- Сохранены PNG-мастер 3840×1280 и оптимизированная WebP-версия 2400×800; оба файла зарегистрированы в asset manifest с SHA-256.
+- Добавлен воспроизводимый скрипт `scripts/prepare-header-logo.mjs` для подготовки производных файлов из утверждённого исходника.
+- Логотип подготовлен для будущей замены хедера, но в текущий интерфейс на этом этапе не подключался.
+
+Проверено локально: визуальная читаемость точного написания `KAFFEEHAUS Meuschau`, decoding, форматы и размеры обоих файлов. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — responsive header logo integration
+
+- Текстовый логотип в хедере заменён исправленным чёрно-золотым знаком `Kaffeehaus Meuschau`.
+- Подготовлены WebP 480×160, 960×320 и 2400×800; браузер выбирает подходящий размер через `srcset`/`sizes` для mobile, tablet, desktop и экранов с высокой плотностью пикселей.
+- Зарезервировано корректное соотношение сторон, добавлены доступное название ссылки и alt-текст; высота хедера согласована с новым знаком без изменения footer-логотипа.
+- E2E-проверка расширена: контролирует загрузку header logo и доступность всех WebP-маршрутов.
+
+Проверено локально: decoding и точные размеры PNG/WebP, Prettier, `git diff --check`, TypeScript, ESLint, 8 unit/component tests, 12 Playwright tests desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены ширины 390, 740 и 1440 px: responsive WebP загружается, desktop/mobile navigation сохраняется и горизонтального overflow нет. Lighthouse mobile для главной: Performance 90, Accessibility 100, Best Practices 100, SEO 69, FCP 1,1 s, LCP 2,7 s, CLS 0; SEO остаётся ожидаемо сниженным из-за обязательного `noindex`. Deployment, push и production publication не выполнялись.
+
+## 2026-10-06 — unified dark header styling
+
+- Хедер переведён на единый чёрно-графитовый фон, визуально продолжающий фон логотипа; отдельная прямоугольная плашка больше не читается.
+- Навигация получила компактный uppercase sans-serif, латунные active/hover-состояния и согласованный ритм; CTA оформлена в латунной палитре с тёмным контрастным текстом.
+- Mobile menu button и раскрывающаяся панель приведены к той же тёмной системе; крупная serif-навигация сохранена как editorial-акцент.
+- Высота хедера и hero-offset синхронизированы через `--header-height`: 92 px на desktop и 76 px на mobile.
+
+Проверено локально: Prettier, TypeScript, ESLint, 8 unit/component tests, 12 Playwright tests desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены desktop 1440×900 и mobile 390×844, включая раскрытое меню: navigation/CTA видимы, фон стабилен, горизонтального overflow нет. Lighthouse mobile в двух прогонах: Performance 88–92 (финальный 92), Accessibility 100, Best Practices 100, SEO 69, FCP 1,0 s, LCP 3,0 s, CLS 0. Deployment, push и production publication не выполнялись.

@@ -13,6 +13,7 @@
   --sans:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --shell: min(1240px, calc(100vw - 48px));
+  --header-height: 92px;
 }
 
 * {
@@ -166,16 +167,28 @@ a {
   position: sticky;
   z-index: 100;
   top: 0;
-  border-bottom: 1px solid rgba(32, 35, 30, 0.12);
-  background: color-mix(in srgb, var(--paper) 93%, transparent);
-  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(216, 189, 132, 0.3);
+  background: linear-gradient(90deg, #000 0 55%, rgba(15, 13, 9, 0.98) 100%);
+  box-shadow: 0 12px 30px rgba(9, 8, 5, 0.16);
+  backdrop-filter: blur(18px);
 }
 .site-header__inner {
   display: grid;
-  min-height: 78px;
+  min-height: var(--header-height);
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 32px;
+  gap: clamp(24px, 2.4vw, 38px);
+}
+.header-brand {
+  display: block;
+  width: clamp(190px, 16vw, 232px);
+  flex: none;
+}
+.header-brand picture,
+.header-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .brand-mark {
   position: relative;
@@ -213,9 +226,13 @@ a {
 .desktop-nav a {
   position: relative;
   padding-block: 28px;
-  color: #4e5149;
-  font-size: 0.77rem;
-  font-weight: 600;
+  color: rgba(255, 250, 240, 0.78);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.25s;
 }
 .desktop-nav a::after {
   position: absolute;
@@ -223,7 +240,7 @@ a {
   bottom: 20px;
   left: 0;
   height: 1px;
-  background: var(--walnut);
+  background: var(--brass-light);
   content: "";
   transform: scaleX(0);
   transition: transform 0.25s;
@@ -232,22 +249,59 @@ a {
 .desktop-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="page"] {
+  color: var(--brass-light);
+}
+.header-cta {
+  border-color: #c8a665;
+  background: linear-gradient(135deg, #dec78f, #b8873d);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  color: #17130c;
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.header-cta:hover {
+  border-color: #ead7aa;
+  background: #ead7aa;
+  color: #17130c;
+}
+.header-cta svg {
+  transition: transform 0.25s;
+}
+.header-cta:hover svg {
+  transform: translate(2px, -2px);
+}
 .mobile-menu-button {
   display: none;
   width: 44px;
   height: 44px;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
+  border: 1px solid rgba(216, 189, 132, 0.46);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--brass-light);
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.mobile-menu-button:hover {
+  border-color: var(--brass-light);
+  background: rgba(216, 189, 132, 0.1);
 }
 .mobile-menu-button svg {
   width: 23px;
 }
 .mobile-panel {
-  border-top: 1px solid var(--line);
-  background: var(--paper);
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(216, 189, 132, 0.22);
+  background: #0d0c09;
+  color: var(--paper-strong);
+  isolation: isolate;
 }
 .mobile-nav {
   display: grid;
@@ -257,24 +311,27 @@ a {
 .mobile-nav > a:not(.button) {
   display: grid;
   grid-template-columns: 48px 1fr;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(216, 189, 132, 0.18);
   padding: 18px 0;
   font-family: var(--display);
   font-size: 1.6rem;
 }
 .mobile-nav > a span {
-  color: var(--walnut);
+  color: var(--brass-light);
   font-family: var(--sans);
   font-size: 0.65rem;
   letter-spacing: 0.14em;
 }
 .mobile-nav .button {
   margin-top: 24px;
+  border-color: #c8a665;
+  background: linear-gradient(135deg, #dec78f, #b8873d);
+  color: #17130c;
 }
 
 .home-hero {
   position: relative;
-  min-height: calc(100svh - 78px);
+  min-height: calc(100svh - var(--header-height));
   overflow: hidden;
   background: #182019;
   color: white;
@@ -312,7 +369,7 @@ a {
   position: relative;
   z-index: 1;
   display: flex;
-  min-height: calc(100svh - 78px);
+  min-height: calc(100svh - var(--header-height));
   flex-direction: column;
   justify-content: center;
   padding-block: 100px 90px;
@@ -920,18 +977,22 @@ a {
 .editorial-section__media img {
   object-fit: cover;
 }
-.editorial-section__line-art {
+.editorial-section__brand-art {
   display: grid;
   min-height: 500px;
   place-items: center;
-  border: 1px solid var(--line);
-  background: radial-gradient(circle, rgba(176, 138, 73, 0.14), transparent 55%);
+  overflow: hidden;
+  border: 1px solid rgba(216, 189, 132, 0.24);
+  background: #000;
 }
-.editorial-section__line-art span {
-  color: transparent;
-  font-family: var(--display);
-  font-size: 12rem;
-  -webkit-text-stroke: 1px rgba(106, 63, 41, 0.32);
+.editorial-section__brand-art picture,
+.editorial-section__brand-art img {
+  display: block;
+  width: 100%;
+}
+.editorial-section__brand-art img {
+  height: auto;
+  object-fit: contain;
 }
 .check-list {
   display: grid;
@@ -1392,6 +1453,9 @@ a {
   .site-header__inner {
     grid-template-columns: 1fr auto;
   }
+  .header-brand {
+    width: 210px;
+  }
   .mobile-menu-button {
     display: inline-flex;
   }
@@ -1438,12 +1502,16 @@ a {
 @media (max-width: 760px) {
   :root {
     --shell: min(100% - 32px, 1240px);
+    --header-height: 76px;
   }
   .section-pad {
     padding-block: 72px;
   }
   .site-header__inner {
-    min-height: 68px;
+    min-height: var(--header-height);
+  }
+  .header-brand {
+    width: 184px;
   }
   .brand-mark {
     min-width: 148px;
@@ -1457,7 +1525,7 @@ a {
   }
   .home-hero,
   .home-hero__content {
-    min-height: calc(100svh - 68px);
+    min-height: calc(100svh - var(--header-height));
   }
   .home-hero__content {
     justify-content: flex-end;
@@ -1606,11 +1674,8 @@ a {
   .editorial-section__media {
     min-height: 390px;
   }
-  .editorial-section__line-art {
+  .editorial-section__brand-art {
     min-height: 330px;
-  }
-  .editorial-section__line-art span {
-    font-size: 8rem;
   }
   .gallery-grid {
     display: grid;

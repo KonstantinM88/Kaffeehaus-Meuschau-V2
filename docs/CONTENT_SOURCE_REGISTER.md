@@ -18,6 +18,8 @@
 | S-04 | Six client-supplied JPEG photographs                          | real venue presentation; demo use approved                               |
 | S-05 | `D:\projects\Waldschlösschen`                                 | read-only UX/code reference for menu behavior, not a content source      |
 | S-06 | SaaleWeb editorial direction dated 06.10.2026                 | product-ready public voice; events available from spring 2027            |
+| S-07 | Client-supplied KM brand mark dated 06.10.2026                | responsive website logo and cross-device application icons               |
+| S-08 | Client-supplied future header logo dated 06.10.2026           | corrected `Meuschau` wordmark and prepared future header assets          |
 
 ## Confirmed facts
 
@@ -27,6 +29,8 @@
 - public contact only `info@kaffeehaus-meuschau.de` — S-01, `confirmed-request`;
 - German only — S-01, `confirmed-request`;
 - use of supplied photographs for demo allowed — S-01/S-04, `client-demo-approved`.
+- use of the supplied KM brand mark for website blocks and device icons — S-07, `user-project-approved`.
+- use of the supplied header logo as the basis for a corrected future header asset — S-08, `user-project-approved`.
 
 Address, history, exact equipment, opening hours, packages, prices, catering and availability remain unconfirmed and must not enter structured data.
 

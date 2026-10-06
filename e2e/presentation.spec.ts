@@ -21,6 +21,58 @@ test("menu is transparent about unavailable details", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Kuchen & Süßes" })).toBeVisible();
 });
 
+test("responsive KM branding and device icons are available", async ({ page, request }) => {
+  await page.goto("/seminare-tagungen");
+  const headerLogo = page.locator(".header-brand img");
+  await expect(headerLogo).toBeVisible();
+  await expect(headerLogo).toHaveAttribute("alt", "Kaffeehaus Meuschau");
+  await expect
+    .poll(() =>
+      headerLogo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)
+    )
+    .toBe(true);
+  expect(await headerLogo.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain(
+    "/images/brand/kaffeehaus-meuschau-header-logo-"
+  );
+
+  const logo = page.locator(".editorial-section__brand-art img").first();
+  await expect(logo).toBeVisible();
+  await expect
+    .poll(() =>
+      logo.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)
+    )
+    .toBe(true);
+  const viewportWidth = page.viewportSize()?.width ?? 1200;
+  const expectedWidth = viewportWidth <= 520 ? 480 : viewportWidth <= 900 ? 768 : 1200;
+  expect(await logo.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain(
+    `/images/brand/km-logo-${expectedWidth}.webp`
+  );
+
+  for (const path of [
+    "/icons/favicon-32.png",
+    "/icons/icon-192.png",
+    "/icons/icon-512.png",
+    "/icons/icon-maskable-512.png",
+  ]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("image/png");
+  }
+
+  for (const path of [
+    "/images/brand/kaffeehaus-meuschau-header-logo-480.webp",
+    "/images/brand/kaffeehaus-meuschau-header-logo-960.webp",
+    "/images/brand/kaffeehaus-meuschau-header-logo-2400.webp",
+  ]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("image/webp");
+  }
+
+  const manifest = await request.get("/manifest.webmanifest");
+  expect(await manifest.text()).toContain("icon-maskable-512.png");
+});
+
 test("inquiry collects the event requirements and prepares an e-mail", async ({ page }) => {
   await page.goto("/anfrage");
   await page.getByLabel("Anlass *").selectOption({ label: "Seminar / Schulung" });

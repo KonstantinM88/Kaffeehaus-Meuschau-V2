@@ -54,8 +54,20 @@ export function EditorialPage({ page }: { page: EditorialPageData }) {
                   />
                 </div>
               ) : (
-                <div className="editorial-section__line-art" aria-hidden="true">
-                  <span>KM</span>
+                <div className="editorial-section__brand-art" aria-hidden="true">
+                  <picture>
+                    <source media="(max-width: 520px)" srcSet="/images/brand/km-logo-480.webp" />
+                    <source media="(max-width: 900px)" srcSet="/images/brand/km-logo-768.webp" />
+                    {/* The three checked WebP variants are intentionally served without runtime transformation. */}
+                    <img
+                      src="/images/brand/km-logo-1200.webp"
+                      alt=""
+                      width="1200"
+                      height="760"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
               )}
             </div>

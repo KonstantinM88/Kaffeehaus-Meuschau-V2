@@ -58,5 +58,135 @@
     "bytes": 244939,
     "sha256": "E95E66EEFEFCB510C82AD01177DC717DE5A2E761FFBA6B26815F1C422CE46CEA",
     "rightsStatus": "client-demo-approved"
+  },
+  {
+    "path": "/images/brand/km-logo-480.webp",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 480,
+    "height": 304,
+    "bytes": 36666,
+    "sha256": "BE2441069CD3CA031956631D32019C3074093453460F4F314166454D93CFB04E",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/images/brand/km-logo-768.webp",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 768,
+    "height": 486,
+    "bytes": 76194,
+    "sha256": "90CCEA7DD1F4C4C5FE4A730164FF0FF02912FBED68286B9DCB32AADC8F5D5CD3",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/images/brand/km-logo-1200.webp",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 1200,
+    "height": 760,
+    "bytes": 148052,
+    "sha256": "8BA056F5E3875C18027728D1B00DFE292F752F2754C4423D8D3E412A8396229E",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/icons/favicon-32.png",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 32,
+    "height": 32,
+    "bytes": 1406,
+    "sha256": "E0B7763F65654032E5BF22EF92D0CCB0F26B94056EBBE4DFB10D26A6159B9C4F",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/icons/icon-192.png",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 192,
+    "height": 192,
+    "bytes": 28541,
+    "sha256": "8C9DB17B1685EAB5749FC08CCB0B1ED886115FB2BED2A1A7DA2BEB8F64E6A392",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/icons/icon-512.png",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 512,
+    "height": 512,
+    "bytes": 167009,
+    "sha256": "8D05C33858AED59F43EE2642B9B52D51A585620B883969ABDDD7B0218A7856B6",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/icons/icon-maskable-512.png",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 512,
+    "height": 512,
+    "bytes": 115125,
+    "sha256": "0534856165D1CA34862CF4F4D373D13B427D6A785E8923A9859AD54A958BCB50",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/icon.png",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 512,
+    "height": 512,
+    "bytes": 167009,
+    "sha256": "8D05C33858AED59F43EE2642B9B52D51A585620B883969ABDDD7B0218A7856B6",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/apple-icon.png",
+    "source": "user-upload-2026-10-06",
+    "originalPath": "codex-clipboard-1e25abe2-6010-47af-aa49-1c1303a6523e.jpg",
+    "width": 180,
+    "height": 180,
+    "bytes": 25585,
+    "sha256": "068D5833E31DF9B9BA515CA97266699C7D9731E9BB932C264850B5FF6122FF8A",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/images/brand/kaffeehaus-meuschau-header-logo-master.png",
+    "source": "user-upload-imagegen-edit-2026-10-06",
+    "originalPath": "codex-clipboard-4fdcf78f-0ddd-49f9-9a96-61afacee5ddc.jpg",
+    "width": 3840,
+    "height": 1280,
+    "bytes": 4231007,
+    "sha256": "BD801D35B1176FF4BADCD873D7F49381EE826C65574828776FC40705C07A834A",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/images/brand/kaffeehaus-meuschau-header-logo-480.webp",
+    "source": "user-upload-imagegen-edit-2026-10-06",
+    "originalPath": "codex-clipboard-4fdcf78f-0ddd-49f9-9a96-61afacee5ddc.jpg",
+    "width": 480,
+    "height": 160,
+    "bytes": 28222,
+    "sha256": "6AA03C867AEC9AE16620B87ECC2516FE61BA95B07F51A4A2A5D844D9C7D7B37A",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/images/brand/kaffeehaus-meuschau-header-logo-960.webp",
+    "source": "user-upload-imagegen-edit-2026-10-06",
+    "originalPath": "codex-clipboard-4fdcf78f-0ddd-49f9-9a96-61afacee5ddc.jpg",
+    "width": 960,
+    "height": 320,
+    "bytes": 89708,
+    "sha256": "F0183872CC807359E1FC8DA3C8D35674E2EA3CAD100C809BA444E41956E2D051",
+    "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/images/brand/kaffeehaus-meuschau-header-logo-2400.webp",
+    "source": "user-upload-imagegen-edit-2026-10-06",
+    "originalPath": "codex-clipboard-4fdcf78f-0ddd-49f9-9a96-61afacee5ddc.jpg",
+    "width": 2400,
+    "height": 800,
+    "bytes": 366468,
+    "sha256": "0031027BDF62011B459F50F241689E8ACE60FA6B4F619D4DCEECB8B1CB2E0E99",
+    "rightsStatus": "user-project-approved"
   }
 ]
