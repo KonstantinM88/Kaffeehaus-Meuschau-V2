@@ -17,6 +17,7 @@ export const mainNavigation: NavigationItem[] = [
   { href: "/feiern-events", label: "Feiern" },
   { href: "/raeume-ausstattung", label: "Räume" },
   { href: "/wochenendcafe", label: "Café" },
+  { href: "/speisekarte", label: "Menü" },
   { href: "/galerie", label: "Galerie" },
 ];
 

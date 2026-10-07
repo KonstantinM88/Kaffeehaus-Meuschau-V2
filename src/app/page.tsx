@@ -6,6 +6,8 @@ import { ContactBand } from "@/components/ui/contact-band";
 import { faqItems } from "@/content/faq";
 import { galleryImages } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
+import { HomeMenuPreview } from "@/features/menu/home-menu-preview";
+import { localContentRepository } from "@/lib/local-content-repository";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -53,7 +55,15 @@ const planningSteps = [
 
 const homeFaqItems = faqItems.filter((item) => item.status === "confirmed").slice(0, 4);
 
-export default function HomePage() {
+const homeMenuItemIds = ["bauernfruehstueck", "brezelknusper-obazda", "herzhaftes-genussbrett"];
+
+export default async function HomePage() {
+  const menu = await localContentRepository.getCafeMenu();
+  const homeMenuItems = homeMenuItemIds.flatMap((id) => {
+    const item = menu.items.find((candidate) => candidate.id === id);
+    return item ? [item] : [];
+  });
+
   return (
     <>
       <section className="home-hero">
@@ -265,6 +275,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <HomeMenuPreview items={homeMenuItems} />
 
       <section className="planning-section section-pad">
         <div className="shell">

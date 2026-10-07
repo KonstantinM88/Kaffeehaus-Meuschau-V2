@@ -1,4 +1,4 @@
-import type { EditorialPage, FaqItem, GalleryImage, MenuCategory } from "@/content/types";
+import type { CafeMenu, EditorialPage, FaqItem, GalleryImage, MenuCategory } from "@/content/types";
 
 export interface ContentRepository {
   getPage(slug: string): Promise<EditorialPage | null>;
@@ -6,4 +6,5 @@ export interface ContentRepository {
   getFaq(): Promise<FaqItem[]>;
   getGallery(): Promise<GalleryImage[]>;
   getMenu(): Promise<MenuCategory[]>;
+  getCafeMenu(): Promise<CafeMenu>;
 }

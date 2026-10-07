@@ -37,6 +37,30 @@ export interface MenuCategory {
   ideas: string[];
 }
 
+export interface CafeMenuCategory {
+  id: string;
+  label: string;
+  description: string;
+}
+
+export interface CafeMenuItem {
+  id: string;
+  categoryId: string;
+  tag: string;
+  name: string;
+  description: string;
+  price: string;
+  imageDesktop: string;
+  imageMobile: string;
+  video: string;
+}
+
+export interface CafeMenu {
+  categories: CafeMenuCategory[];
+  items: CafeMenuItem[];
+  priceNote: string;
+}
+
 export interface GalleryImage {
   src: string;
   alt: string;

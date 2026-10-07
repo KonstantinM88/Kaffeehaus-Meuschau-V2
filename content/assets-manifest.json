@@ -194,5 +194,191 @@
     "bytes": 366468,
     "sha256": "0031027BDF62011B459F50F241689E8ACE60FA6B4F619D4DCEECB8B1CB2E0E99",
     "rightsStatus": "user-project-approved"
+  },
+  {
+    "path": "/menu-media/bauernfruehstueck-1024.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/bauernfruehstueck-1024.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 188430,
+    "sha256": "DAF32875A97C2C26162478C4C4A360CCF089C44BF1E1B4593893C844B17C7DF7",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/bauernfruehstueck-640.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/bauernfruehstueck-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 80624,
+    "sha256": "B9DA1CD2FE67B0F09A81B3F9092A49E04884A6D8C93E91881983E6CCA31612BC",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/bauernfruehstueck.webm",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/bauernfruehstueck.webm",
+    "bytes": 3129127,
+    "sha256": "240FC136EC0E368C22AACD891C2F3A1FC163AAE2DB939C44FFD2B69DA4E1E942",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/strammer-max-1024.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/strammer-max-1024.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 168978,
+    "sha256": "1A66435CE398DA49BAEA477BD47E10B6697B06DD516FD16B40BFD297A221E72E",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/strammer-max-640.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/strammer-max-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 72090,
+    "sha256": "861D72204AFB45CE1A4CCBBBF8B03A1F90901F73303933E918FDB048CC1DD570",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/strammer-max.webm",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/strammer-max.webm",
+    "bytes": 1250047,
+    "sha256": "42516D4346892472321FF93157B3D44239C4A9C9E4A3556C889DC33F82036111",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/soljanka-1024.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/soljanka-1024.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 75564,
+    "sha256": "E843EEFDC1657F027348F15070BD6A7184A5D1E44249372A138ABBCECDE0159C",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/soljanka-640.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/soljanka-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 64578,
+    "sha256": "6F7BA0E3DBF71FE08985A14868C395B8391D208473777B60319B5EEE8F00F053",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/soljanka.webm",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/soljanka.webm",
+    "bytes": 1719243,
+    "sha256": "3A69386431834B389ACF35388CE9638A0DAA739265522E008AEDF0DC3EA12D56",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/brezelknusper-obazda-1024.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/brezelknusper-obazda-1024.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 212208,
+    "sha256": "A23045EDA5DB6CBA5924D1BE9CF33D64DE387055FDC87B0EC74549A922FBFF70",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/brezelknusper-obazda-640.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/brezelknusper-obazda-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 91864,
+    "sha256": "5EE0AE9427D8DFC44CEC3ED1A1F4ED26BD49B0C02A1AE06E6275F061B98B8513",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/brezelknusper-obazda.webm",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/brezelknusper-obazda.webm",
+    "bytes": 1958788,
+    "sha256": "2292549A1060F2153684BB30ED56E2BDABE931675789A14F64E3C7DE231EAEEE",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/paprika-kartoffelecken-1024.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/paprika-kartoffelecken-1024.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 167738,
+    "sha256": "A1DF42FD4D7DCEBA2CF74268C49831AE122FE2F28CDD87776F411F94D86D156A",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/paprika-kartoffelecken-640.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/paprika-kartoffelecken-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 72014,
+    "sha256": "2601FD4CAF23A61947C62AE74BB2188F75F50B36E782A7DCF5610169C104AD69",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/paprika-kartoffelecken.webm",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/paprika-kartoffelecken.webm",
+    "bytes": 1110934,
+    "sha256": "7CAE4D0D9E13F759B961662970D6AC705D6FD97C63BB25B201A7CD42152D08D0",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/bierbrett-neue-liebe-1024.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/bierbrett-neue-liebe-1024.webp",
+    "width": 1024,
+    "height": 1024,
+    "bytes": 165522,
+    "sha256": "A42E6F9B006A98ABC577CC9604FD67540FF8ACBDA2409140008228296E82BB29",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/bierbrett-neue-liebe-640.webp",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/bierbrett-neue-liebe-640.webp",
+    "width": 640,
+    "height": 640,
+    "bytes": 75074,
+    "sha256": "DA1F6083650C1A0E30AF764437042905969DF9958ECC94454A90685CDE642AF0",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/menu-media/bierbrett-neue-liebe.webm",
+    "source": "neue-liebe-v2-menu-media-2026-10-08",
+    "originalPath": "public/menu-media/bierbrett-neue-liebe.webm",
+    "bytes": 1258272,
+    "sha256": "A8A4BFDF7F6CD667F785328C96754448281D96E29D7E5356F62EEDBA4CEDF183",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "illustrative-menu-media"
   }
 ]

@@ -130,3 +130,26 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - После проверки загрузки всех шести замен удалены прежние JPEG и папка `public/uploads/temp` с временными PNG.
 
 Проверено локально: decoding, размеры и SHA-256 всех WebP, отсутствие ссылок на прежние JPEG, Prettier, `git diff --check`, TypeScript, ESLint, 8 unit/component tests, 14 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены `/galerie` при 1440×900 и 390×844: все изображения загружаются, disclosure видим, responsive-источники выбираются и горизонтального overflow нет. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — provisional Speisekarte with opt-in food videos
+
+- Добавлен самостоятельный маршрут `/speisekarte` и пункт `Menü` в desktop/mobile/footer navigation; со страницы Wochenendcafé добавлена прямая ссылка на новую карту.
+- Из пользовательского проекта `D:\projects\neue-liebe-v2\neue-liebe-v2` по явному разрешению перенесены шесть подходящих блюд, референсные цены и 18 WebP/WebM-файлов. Runtime, API, БД, админка, бренд и зависимости Neue Liebe не переносились.
+- Контент оформлен через типизированный `CafeMenu` и `ContentRepository.getCafeMenu()`, поэтому будущая БД сможет заменить локальный источник без переписывания страницы.
+- Реализованы фильтры `Alle / Frühstück & Brunch / Kleine Gerichte / Zum Teilen`, адаптивная editorial-сетка, responsive WebP и запуск WebM только по явному нажатию. Одновременно активно только одно видео.
+- Страница использует преимущественно светлые ivory/cream поверхности; глубокий olive применяется локально для активных фильтров и элементов управления.
+- Ассортимент и цены маркированы как `Vorläufige Auswahl`, каждое food-изображение — `Beispielabbildung`; Menu/Product JSON-LD намеренно не добавлялся до подтверждения клиента.
+- Отдельный блок описывает направления питания мероприятий: Kaffeepause, herzhafter Empfang и individuelles Buffet без вымышленных фиксированных пакетов или цен.
+- Источник, права, размеры, байты и SHA-256 каждого перенесённого media asset зарегистрированы в manifest; открытые вопросы дополнены финальным меню, аллергенами, production-правами на медиа и условиями buffet/catering.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 9 unit/component tests, 16 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Responsive preview создан для `/speisekarte` при 1440×1000 и 390×844; фильтры, видео, навигация и отсутствие horizontal overflow проверены. Lighthouse mobile для `/speisekarte`: Performance 92, Accessibility 100, Best Practices 100, SEO 69, FCP 1,0 s, LCP 3,3 s, CLS 0; SEO ожидаемо снижен из-за обязательного `noindex`. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — interactive menu preview on the homepage
+
+- Перед блоком планирования добавлено светлое превью из трёх позиций: Bauernfrühstück, Brezelknusper mit Obazda и Herzhaftes Genussbrett. Оно показывает Frühstück, небольшое блюдо и формат для общего стола, не заменяя полную Speisekarte.
+- Контент выбирается из `ContentRepository.getCafeMenu()`; отдельные дублирующие menu-данные или новые зависимости не добавлялись.
+- Каждая карточка сохраняет `Beispielabbildung`, весь блок — `Vorläufige Auswahl`, пояснение о предварительных ценах и ссылки на `/speisekarte`.
+- WebM не присутствует в DOM и не загружается до нажатия. После действия видео воспроизводится без звука и inline; запуск другой карточки останавливает предыдущую.
+- Desktop использует одну крупную и две компактные карточки, mobile — последовательную светлую колонку. После визуальной проверки цена в узких карточках вынесена на отдельную строку, чтобы не пересекаться с длинным названием.
+
+Проверено локально под Node.js 24.19.0: Prettier, `git diff --check`, TypeScript, ESLint, 9 unit/component tests, production build и 16 Playwright tests на desktop/mobile; axe не обнаружил serious/critical нарушений. Отдельно проверены запуск видео, остановка предыдущего ролика, отсутствие horizontal overflow и композиция при desktop и 390×844. Lighthouse mobile для обновлённой главной: Performance 90, Accessibility 100, Best Practices 100, SEO 69, FCP 1,3 s, LCP 3,1 s, CLS 0; SEO ожидаемо снижен из-за обязательного `noindex`. Deployment, commit, push и production publication не выполнялись.

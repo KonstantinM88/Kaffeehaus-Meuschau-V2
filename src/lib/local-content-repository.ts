@@ -1,3 +1,4 @@
+import { cafeMenu } from "@/content/cafe-menu";
 import { editorialPages } from "@/content/pages";
 import { faqItems } from "@/content/faq";
 import { galleryImages } from "@/content/gallery";
@@ -19,5 +20,8 @@ export const localContentRepository: ContentRepository = {
   },
   async getMenu() {
     return menuCategories;
+  },
+  async getCafeMenu() {
+    return cafeMenu;
   },
 };

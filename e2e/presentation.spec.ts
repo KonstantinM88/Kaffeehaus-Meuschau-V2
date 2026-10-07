@@ -9,6 +9,26 @@ test("home presents the event-first positioning without overflow", async ({ page
   await expect(page.locator(".home-hero__facts").getByText("Frühjahr 2027")).toBeVisible();
   await expect(page.getByRole("heading", { name: /Mehr als ein Café/ })).toBeVisible();
   await expect(page.locator(".path-card")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: /Kleine Gerichte/ })).toBeVisible();
+  await expect(page.locator(".home-menu-preview__card")).toHaveCount(3);
+  await expect(page.getByText("Vorläufige Auswahl", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Alle Gerichte entdecken/ })).toHaveAttribute(
+    "href",
+    "/speisekarte"
+  );
+
+  await expect(page.locator(".home-menu-preview video")).toHaveCount(0);
+  await page.getByRole("button", { name: /Video zu Bauernfrühstück ansehen/ }).click();
+  await expect(page.locator(".home-menu-preview video")).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: /Video zu Bauernfrühstück anhalten/ })
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: /Video zu Brezelknusper.*ansehen/ }).click();
+  await expect(page.locator(".home-menu-preview video")).toHaveCount(1);
+  await expect(
+    page.getByRole("button", { name: /Video zu Brezelknusper.*anhalten/ })
+  ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: /In drei Schritten/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /wichtigsten Fragen/ })).toBeVisible();
   await expect(page.locator(".home-faq details")).toHaveCount(4);
@@ -23,6 +43,46 @@ test("menu is transparent about unavailable details", async ({ page }) => {
   await expect(page.getByText("Aktuelles Angebot zum Start")).toBeVisible();
   await page.getByRole("tab", { name: /Kuchen & Süßes/ }).click();
   await expect(page.getByRole("heading", { name: "Kuchen & Süßes" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Speisekarte ansehen/ })).toHaveAttribute(
+    "href",
+    "/speisekarte"
+  );
+});
+
+test("provisional café menu filters dishes and plays media on demand", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/speisekarte");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Eine kleine Karte");
+  await expect(page.locator(".cafe-menu-card")).toHaveCount(6);
+  await expect(page.getByText("Vorläufige Auswahl", { exact: true })).toBeVisible();
+
+  await page.getByRole("tab", { name: "Kleine Gerichte" }).click();
+  await expect(page.locator(".cafe-menu-card")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "Soljanka nach Art des Hauses" })).toBeVisible();
+
+  const videoButton = page.getByRole("button", { name: /Video zu Soljanka.*ansehen/ });
+  await videoButton.click();
+  await expect(page.locator(".cafe-menu-card video")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Video zu Soljanka.*anhalten/ })).toHaveAttribute(
+    "aria-pressed",
+    "true"
+  );
+
+  for (const path of [
+    "/menu-media/bauernfruehstueck-640.webp",
+    "/menu-media/bauernfruehstueck-1024.webp",
+    "/menu-media/bauernfruehstueck.webm",
+  ]) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+  }
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth
+  );
+  expect(overflow).toBe(false);
 });
 
 test("responsive KM branding and device icons are available", async ({ page, request }) => {
@@ -139,7 +199,7 @@ test("inquiry collects the event requirements and prepares an e-mail", async ({ 
 });
 
 test("representative pages have no serious accessibility violations", async ({ page }) => {
-  for (const path of ["/", "/seminare-tagungen", "/wochenendcafe", "/anfrage"]) {
+  for (const path of ["/", "/seminare-tagungen", "/wochenendcafe", "/speisekarte", "/anfrage"]) {
     await page.goto(path);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag22aa"])

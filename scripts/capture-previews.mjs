@@ -15,6 +15,8 @@ for (const target of [
   { name: "home-desktop", path: "/", width: 1440, height: 1000, fullPage: true },
   { name: "home-mobile", path: "/", width: 390, height: 844, fullPage: true },
   { name: "cafe-desktop", path: "/wochenendcafe", width: 1440, height: 1000, fullPage: true },
+  { name: "speisekarte-desktop", path: "/speisekarte", width: 1440, height: 1000, fullPage: true },
+  { name: "speisekarte-mobile", path: "/speisekarte", width: 390, height: 844, fullPage: true },
   { name: "anfrage-mobile", path: "/anfrage", width: 390, height: 844, fullPage: true },
 ]) {
   const page = await browser.newPage({ viewport: { width: target.width, height: target.height } });
@@ -34,4 +36,4 @@ await browser.close();
 if (errors.length) {
   throw new Error(errors.join("\n"));
 }
-console.log("Captured 4 previews in artifacts/previews");
+console.log("Captured 6 previews in artifacts/previews");

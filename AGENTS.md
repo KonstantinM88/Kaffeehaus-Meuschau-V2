@@ -65,6 +65,14 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - Venue imagery continues to use `next/image` with truthful `sizes` values so Next.js supplies responsive candidates. Any new venue-image surface must include the visualization disclosure and be checked on desktop and mobile.
 - Do not restore references to the replaced `.jpg` files. Temporary source uploads may be deleted only after all six WebP files decode correctly, every reference resolves, responsive output is verified and the production build passes.
 
+## Provisional café menu — 2026-10-08
+
+- `/speisekarte` is a dedicated light editorial menu route. It reads typed local data through `ContentRepository.getCafeMenu()` and does not connect to a database or the Neue Liebe runtime.
+- The homepage contains a compact three-item menu preview before the planning section. It must keep the venue-first hierarchy, link to `/speisekarte` and retain the same provisional/media disclosures as the full menu.
+- Six provisional dishes, their reference prices and 18 WebP/WebM assets were copied from the user-owned `D:\projects\neue-liebe-v2\neue-liebe-v2` project by explicit user request. Exact provenance and hashes are recorded in `content/assets-manifest.json`.
+- The public page must retain `Vorläufige Auswahl` for the selection and `Beispielabbildung` on food images. These dishes, prices and visuals are not confirmed Kaffeehaus production facts and must not enter menu/product structured data before client approval.
+- Videos remain muted, inline and opt-in on both menu surfaces. They must not preload or autoplay before an explicit visitor action, and only one menu video may be active within each surface at a time.
+
 ## Documentation and quality
 
 After a completed stage, update `docs/PROGRESS.md`, non-trivial decisions, open questions and content provenance. Before handing over a completed implementation run formatting, `git diff --check`, typecheck, ESLint, unit/component tests, Playwright desktop/mobile, production build, metadata/robots/sitemap checks, axe and representative visual review.

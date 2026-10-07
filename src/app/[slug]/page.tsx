@@ -115,6 +115,11 @@ export default async function DynamicPage({ params }: PageProps) {
               </p>
             </div>
             <MenuShowcase categories={menu} />
+            <div className="menu-section__link">
+              <Link className="text-link text-link--light" href="/speisekarte">
+                Vorläufige Speisekarte ansehen <ArrowUpRight />
+              </Link>
+            </div>
           </div>
         </section>
         <ContactBand

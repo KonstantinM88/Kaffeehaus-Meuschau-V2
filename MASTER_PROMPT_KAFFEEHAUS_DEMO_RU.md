@@ -55,6 +55,7 @@ Baseline: 5 октября 2026 года
 - `/feiern-events`
 - `/raeume-ausstattung`
 - `/wochenendcafe`
+- `/speisekarte`
 - `/preise-pakete`
 - `/galerie`
 - `/faq`
@@ -62,7 +63,7 @@ Baseline: 5 октября 2026 года
 - `/impressum`
 - `/datenschutz`
 
-Главная содержит реальный photo hero, Business/Private paths, Tageszeiten-Konzept, вместимость, помещения, галерею, Wochenendcafé, Preise/Pakete teaser, FAQ teaser, процесс запроса и e-mail CTA.
+Главная содержит реальный photo hero, Business/Private paths, Tageszeiten-Konzept, вместимость, помещения, галерею, компактное превью Wochenendcafé/Speisekarte, Preise/Pakete teaser, FAQ teaser, процесс запроса и e-mail CTA. Превью Speisekarte показывает только три позиции, сохраняет приоритет Eventlocation и ведёт на полную `/speisekarte`.
 
 ## 6. Out of scope
 
@@ -83,9 +84,11 @@ Concept artwork используется только как moodboard. Изоб
 
 ## 8. Меню
 
-Перенести идею responsive category navigation и карточек из Waldschlösschen, но реализовать заново в стилистике Kaffeehaus и без его данных/медиа/зависимостей. Категории демо: `Frühstück`, `Kaffee & Heißgetränke`, `Kuchen & Süßes`. Не выдумывать блюда и цены. Показывать честное сообщение, что конкретное предложение готовится к открытию.
+Перенести идею responsive category navigation и карточек из Waldschlösschen, но реализовать заново в стилистике Kaffeehaus и без его данных/медиа/зависимостей. Для отдельной страницы `/speisekarte` пользователь 08.10.2026 разрешил взять ограниченную подборку контента, изображений, цен и видео из собственного проекта `D:\projects\neue-liebe-v2\neue-liebe-v2`. Эти позиции остаются предварительной концепцией для Kaffeehaus, явно маркируются как `Vorläufige Auswahl`, а изображения — как `Beispielabbildung`; они не подтверждают финальный ассортимент или цены заказчика.
 
 Будущая модель допускает optional price, variants, allergens, image/video, season, publication status и sort order, но демо хранит данные локально.
+
+На главной разрешено использовать три позиции из той же предварительной подборки. Изображения маркируются как `Beispielabbildung`, подборка как `Vorläufige Auswahl`; видео запускается только после нажатия, без autoplay и предварительной загрузки.
 
 ## 9. Формы и Eventplaner
 
