@@ -52,6 +52,7 @@ export function EditorialPage({ page }: { page: EditorialPageData }) {
                     fill
                     sizes="(max-width: 900px) 100vw, 50vw"
                   />
+                  <span className="visualization-label">Visualisierung</span>
                 </div>
               ) : (
                 <div className="editorial-section__brand-art" aria-hidden="true">

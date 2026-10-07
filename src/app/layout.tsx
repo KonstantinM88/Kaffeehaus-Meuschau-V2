@@ -32,10 +32,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/seminarraum-leinwand.jpg",
-        width: 1280,
-        height: 960,
-        alt: "Kaffeehaus Meuschau",
+        url: "/images/seminarraum-leinwand.webp",
+        width: 1448,
+        height: 1086,
+        alt: "Visualisierte Ansicht des Kaffeehaus Meuschau",
       },
     ],
   },

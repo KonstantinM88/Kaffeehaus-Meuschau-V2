@@ -120,3 +120,13 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - До согласования меню не публикуются вымышленные блюда, цены, граммовки или условия обслуживания.
 
 Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, production build и отображение обновлённого текста на локальном сервере. Deployment, push и production publication не выполнялись.
+
+## 2026-10-08 — responsive enhanced venue imagery
+
+- Шесть улучшенных PNG сопоставлены с прежними фотографиями помещений и двора и конвертированы в WebP 1448×1086 с удалёнными метаданными.
+- Все runtime-ссылки переведены на новые WebP; `next/image` формирует адаптивные `srcset` и `sizes` для desktop и mobile.
+- Поскольку обработка заметно меняет отделку, свет и обстановку, изображения честно обозначены как `Visualisierung`; alt-тексты, метаданные и сопровождающие тексты не представляют их как текущее фактическое состояние площадки.
+- Источник, статус представления, исходные имена и SHA-256 зафиксированы в asset manifest и content source register.
+- После проверки загрузки всех шести замен удалены прежние JPEG и папка `public/uploads/temp` с временными PNG.
+
+Проверено локально: decoding, размеры и SHA-256 всех WebP, отсутствие ссылок на прежние JPEG, Prettier, `git diff --check`, TypeScript, ESLint, 8 unit/component tests, 14 Playwright tests на desktop/mobile, axe без serious/critical нарушений и production build. Во встроенном браузере проверены `/galerie` при 1440×900 и 390×844: все изображения загружаются, disclosure видим, responsive-источники выбираются и горизонтального overflow нет. Deployment, commit, push и production publication не выполнялись.

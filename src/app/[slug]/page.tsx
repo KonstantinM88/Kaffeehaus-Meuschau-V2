@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     galerie: {
       title: "Galerie",
-      description: "Reale Einblicke in Räume, Bar, Küche und Hofbereich des Kaffeehaus Meuschau.",
+      description:
+        "Bearbeitete Visualisierungen der Räume, Bar, Küche und des Hofbereichs im Kaffeehaus Meuschau.",
     },
     faq: {
       title: "Häufige Fragen",
@@ -63,11 +64,11 @@ export default async function DynamicPage({ params }: PageProps) {
       <>
         <BreadcrumbJsonLd name="Galerie" path="/galerie" />
         <PageHero
-          eyebrow="Echte Einblicke"
+          eyebrow="Visualisierte Einblicke"
           title="Räume mit Charakter."
-          lead="Die Galerie zeigt die realen Innenräume und den Hof im aktuellen Zustand – ohne Stockmotive oder erfundene Veranstaltungen."
-          image="/images/barraum.jpg"
-          imageAlt="Barbereich des Kaffeehaus Meuschau"
+          lead="Die Galerie zeigt bearbeitete Visualisierungen auf Grundlage der ursprünglichen Aufnahmen. Gestaltung und Details können vom späteren Erscheinungsbild abweichen."
+          image="/images/barraum.webp"
+          imageAlt="Visualisierte Ansicht des Barbereichs"
         />
         <section className="section-pad">
           <div className="shell">
@@ -88,8 +89,8 @@ export default async function DynamicPage({ params }: PageProps) {
           eyebrow="Am Wochenende"
           title="Zeit für Frühstück, Kaffee und Begegnung."
           lead="Das Café ergänzt die Seminar- und Eventlocation am Wochenende – als entspannter Treffpunkt für Menschen aus der Umgebung, Ausflügler und Radfahrer."
-          image="/images/bar-detail.jpg"
-          imageAlt="Barbereich im Kaffeehaus Meuschau"
+          image="/images/bar-detail.webp"
+          imageAlt="Visualisierte Ansicht des Barbereichs"
           facts={[
             { label: "Angebot", value: "Frühstück · Kaffee · Kuchen" },
             { label: "Zeitraum", value: "am Wochenende" },
@@ -133,8 +134,8 @@ export default async function DynamicPage({ params }: PageProps) {
           eyebrow="Gut vorbereitet"
           title="Fragen, die vor einer Anfrage entstehen."
           lead="Hier finden Sie die wichtigsten Antworten zu Veranstaltungen, Räumen, Angeboten und dem Start im Frühjahr 2027."
-          image="/images/seminarraum-leinwand.jpg"
-          imageAlt="Seminarraum des Kaffeehaus Meuschau"
+          image="/images/seminarraum-leinwand.webp"
+          imageAlt="Visualisierte Ansicht des Seminarraums"
         />
         <section className="faq-section section-pad">
           <div className="shell faq-layout">

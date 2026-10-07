@@ -22,6 +22,7 @@ export function PageHero({ eyebrow, title, lead, image, imageAlt, facts = [] }: 
         className="page-hero__image"
       />
       <div className="page-hero__shade" />
+      <span className="visualization-label">Visualisierung</span>
       <div className="shell page-hero__content">
         <span className="eyebrow eyebrow--light">{eyebrow}</span>
         <h1>{title}</h1>

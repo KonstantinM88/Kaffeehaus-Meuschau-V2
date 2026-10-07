@@ -886,6 +886,26 @@ a {
   font-size: 0.76rem;
 }
 
+.visualization-label,
+.audience-grid article > .visualization-label {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  width: auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(18, 22, 17, 0.72);
+  color: white;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
 .home-faq__grid {
   display: grid;
   grid-template-columns: 0.72fr 1.28fr;

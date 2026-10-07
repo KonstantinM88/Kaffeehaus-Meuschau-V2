@@ -77,6 +77,44 @@ test("responsive KM branding and device icons are available", async ({ page, req
   expect(await manifest.text()).toContain("icon-maskable-512.png");
 });
 
+test("venue visualizations use responsive WebP assets and visible disclosure", async ({
+  page,
+  request,
+}) => {
+  const venuePaths = [
+    "/images/bar-detail.webp",
+    "/images/barraum.webp",
+    "/images/hofbereich.webp",
+    "/images/kueche.webp",
+    "/images/seminarraum-leinwand.webp",
+    "/images/seminarraum-tafel.webp",
+  ];
+
+  for (const path of venuePaths) {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toContain("image/webp");
+  }
+
+  await page.goto("/galerie");
+  await expect(page.getByText("Visualisierte Einblicke")).toBeVisible();
+  await expect(page.getByText("Visualisierung", { exact: true })).toHaveCount(7);
+
+  const galleryImages = page.locator(".gallery-card img");
+  await expect(galleryImages).toHaveCount(6);
+  for (const image of await galleryImages.all()) {
+    await expect(image).toHaveAttribute("sizes", "(max-width: 760px) 100vw, 50vw");
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (element: HTMLImageElement) =>
+            element.complete && element.naturalWidth > 0 && element.currentSrc.includes(".webp")
+        )
+      )
+      .toBe(true);
+  }
+});
+
 test("inquiry collects the event requirements and prepares an e-mail", async ({ page }) => {
   await page.goto("/anfrage");
   await page.getByLabel("Anlass *").selectOption({ label: "Seminar / Schulung" });

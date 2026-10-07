@@ -58,6 +58,13 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - Content provenance for the product-ready public voice is recorded as `S-06` in `docs/CONTENT_SOURCE_REGISTER.md`; decisions D-010 through D-012 document the homepage conversion path, public voice and mailto inquiry boundary.
 - Demo indexing remains disabled. Removing public demo wording does not authorize deployment, production publication, analytics, DNS, a database, a CRM or server-side e-mail delivery.
 
+## Enhanced venue imagery — 2026-10-08
+
+- Six user-supplied enhanced images replace the original JPEG files in the public UI as WebP assets at 1448×1086. Their provenance and exact hashes are recorded in `content/assets-manifest.json` under `user-enhanced-visualization-2026-10-07`.
+- The enhanced images materially alter lighting, finish, furnishing and some architectural details. Every public rendering must therefore retain the visible label `Visualisierung`, and metadata/alt copy must not describe them as the factual current state.
+- Venue imagery continues to use `next/image` with truthful `sizes` values so Next.js supplies responsive candidates. Any new venue-image surface must include the visualization disclosure and be checked on desktop and mobile.
+- Do not restore references to the replaced `.jpg` files. Temporary source uploads may be deleted only after all six WebP files decode correctly, every reference resolves, responsive output is verified and the production build passes.
+
 ## Documentation and quality
 
 After a completed stage, update `docs/PROGRESS.md`, non-trivial decisions, open questions and content provenance. Before handing over a completed implementation run formatting, `git diff --check`, typecheck, ESLint, unit/component tests, Playwright desktop/mobile, production build, metadata/robots/sitemap checks, axe and representative visual review.

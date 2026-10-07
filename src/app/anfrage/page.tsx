@@ -19,8 +19,8 @@ export default function InquiryPage() {
         eyebrow="Unverbindlich kennenlernen"
         title="Erzählen Sie uns von Ihrem Anlass."
         lead="Fragen Sie Veranstaltungen ab Frühjahr 2027 an. Mit Anlass, Wunschtermin, Dauer, Gästezahl und besonderen Anforderungen bereiten wir das persönliche Gespräch vor."
-        image="/images/hofbereich.jpg"
-        imageAlt="Hofbereich des Kaffeehaus Meuschau"
+        image="/images/hofbereich.webp"
+        imageAlt="Visualisierte Ansicht des Hofbereichs"
       />
       <section className="inquiry-section section-pad">
         <div className="shell inquiry-section__grid">

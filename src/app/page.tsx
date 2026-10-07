@@ -58,14 +58,15 @@ export default function HomePage() {
     <>
       <section className="home-hero">
         <Image
-          src="/images/seminarraum-leinwand.jpg"
-          alt="Großer Seminar- und Veranstaltungsraum im Kaffeehaus Meuschau"
+          src="/images/seminarraum-leinwand.webp"
+          alt="Visualisierte Ansicht des Seminar- und Veranstaltungsraums"
           fill
           loading="eager"
           fetchPriority="high"
           sizes="100vw"
           className="home-hero__image"
         />
+        <span className="visualization-label">Visualisierung</span>
         <div className="home-hero__shade" />
         <div className="home-hero__grid" aria-hidden="true" />
         <div className="shell home-hero__content">
@@ -161,11 +162,12 @@ export default function HomePage() {
         <div className="shell feature-story__grid">
           <div className="feature-story__media">
             <Image
-              src="/images/seminarraum-tafel.jpg"
-              alt="Großer Raum mit langen Tafeln"
+              src="/images/seminarraum-tafel.webp"
+              alt="Visualisierte Ansicht des großen Raums mit langen Tafeln"
               fill
               sizes="(max-width: 900px) 100vw, 62vw"
             />
+            <span className="visualization-label">Visualisierung</span>
           </div>
           <div className="feature-story__copy">
             <span className="eyebrow eyebrow--light">Der große Raum</span>
@@ -231,11 +233,12 @@ export default function HomePage() {
             </article>
             <article className="audience-card--image">
               <Image
-                src="/images/barraum.jpg"
-                alt="Barbereich des Kaffeehaus Meuschau"
+                src="/images/barraum.webp"
+                alt="Visualisierte Ansicht des Barbereichs"
                 fill
                 sizes="(max-width: 800px) 100vw, 50vw"
               />
+              <span className="visualization-label">Visualisierung</span>
             </article>
             <article>
               <span>Privat</span>
@@ -300,17 +303,17 @@ export default function HomePage() {
         <div className="shell">
           <div className="section-heading section-heading--split">
             <div>
-              <span className="eyebrow">Echte Einblicke</span>
+              <span className="eyebrow">Visualisierte Einblicke</span>
               <h2>
                 Der Ort,
                 <br />
-                wie er heute ist.
+                wie er wirken kann.
               </h2>
             </div>
             <div>
               <p>
-                Keine austauschbaren Stockbilder: Die Galerie zeigt die realen Räume und den Hof im
-                aktuellen Zustand.
+                Die bearbeiteten Ansichten basieren auf den ursprünglichen Aufnahmen und zeigen eine
+                mögliche künftige Gestaltung von Räumen und Hof.
               </p>
               <Link className="text-link" href="/galerie">
                 Zur Galerie <ArrowUpRight />
@@ -326,6 +329,7 @@ export default function HomePage() {
                   fill
                   sizes="(max-width: 760px) 100vw, 40vw"
                 />
+                <span className="visualization-label">Visualisierung</span>
                 <figcaption>{image.caption}</figcaption>
               </figure>
             ))}

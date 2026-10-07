@@ -8,8 +8,8 @@ export const editorialPages: EditorialPage[] = [
     lead: "Ein vielseitiger Seminarraum in Merseburg-Meuschau für Schulungen, Workshops, Meetings und kleinere Firmenveranstaltungen mit persönlicher Planung.",
     description:
       "Seminar- und Tagungslocation in Merseburg-Meuschau für Schulungen, Workshops und Meetings mit bis zu 60–75 Personen.",
-    heroImage: "/images/seminarraum-leinwand.jpg",
-    heroAlt: "Seminarraum mit Tischreihen und Projektionsfläche",
+    heroImage: "/images/seminarraum-leinwand.webp",
+    heroAlt: "Visualisierte Ansicht des Seminarraums mit Tischreihen und Projektionsfläche",
     facts: [
       { label: "Kapazität", value: "60–75 Personen" },
       { label: "Format", value: "Seminar · Workshop · Meeting" },
@@ -30,8 +30,8 @@ export const editorialPages: EditorialPage[] = [
           "Vereins- und Verbandstreffen",
           "Yoga- und Gesundheitskurse",
         ],
-        image: "/images/seminarraum-tafel.jpg",
-        imageAlt: "Veranstaltungsraum mit flexibel angeordneten Tischen",
+        image: "/images/seminarraum-tafel.webp",
+        imageAlt: "Visualisierte Ansicht des Veranstaltungsraums mit langen Tafeln",
       },
       {
         eyebrow: "Formate im Raum",
@@ -55,8 +55,8 @@ export const editorialPages: EditorialPage[] = [
           "Sie senden zunächst die wichtigsten Eckdaten. Anschließend werden Verfügbarkeit, Raumnutzung und offene Anforderungen persönlich besprochen.",
           "Eine Besichtigung hilft dabei, Tischordnung, Wege und Ablauf realistisch zu planen. Freie und bereits reservierte Termine werden zusätzlich in einem digitalen Veranstaltungskalender sichtbar sein.",
         ],
-        image: "/images/seminarraum-leinwand.jpg",
-        imageAlt: "Großer Seminarraum mit Projektionsfläche",
+        image: "/images/seminarraum-leinwand.webp",
+        imageAlt: "Visualisierte Ansicht des großen Seminarraums mit Projektionsfläche",
       },
     ],
     ctaTitle: "Planen Sie ein Seminar oder einen Workshop?",
@@ -69,8 +69,8 @@ export const editorialPages: EditorialPage[] = [
     lead: "Eine Eventlocation in Merseburg-Meuschau für Familienfeste, Firmenfeiern und persönliche Anlässe, bei denen Atmosphäre und ein eigener Rahmen zählen.",
     description:
       "Eventlocation in Merseburg-Meuschau für private Feiern und kleinere Firmenveranstaltungen.",
-    heroImage: "/images/barraum.jpg",
-    heroAlt: "Warmer Barbereich im Kaffeehaus Meuschau",
+    heroImage: "/images/barraum.webp",
+    heroAlt: "Visualisierte Ansicht des warm gestalteten Barbereichs",
     facts: [
       { label: "Anlässe", value: "privat & geschäftlich" },
       { label: "Innen", value: "60–75 Personen" },
@@ -90,8 +90,8 @@ export const editorialPages: EditorialPage[] = [
           "Familienfeiern und Klassentreffen",
           "Trauerkaffee in persönlichem Rahmen",
         ],
-        image: "/images/seminarraum-tafel.jpg",
-        imageAlt: "Großer Raum mit langen Tafeln",
+        image: "/images/seminarraum-tafel.webp",
+        imageAlt: "Visualisierte Ansicht des großen Raums mit langen Tafeln",
       },
       {
         eyebrow: "Geschäftliche Anlässe",
@@ -100,8 +100,8 @@ export const editorialPages: EditorialPage[] = [
           "Neben Seminaren und Schulungen eignet sich das Kaffeehaus für kleinere Firmenveranstaltungen – etwa als gemeinsamer Jahresabschluss, Teamabend oder Anlass für Kunden und Partner.",
           "Die Planung beginnt mit Termin, Gästezahl und gewünschter Atmosphäre. Leistungen, Bewirtung und zeitlicher Rahmen fassen wir anschließend in einem individuellen Angebot zusammen.",
         ],
-        image: "/images/barraum.jpg",
-        imageAlt: "Barbereich als Treffpunkt für Veranstaltungen",
+        image: "/images/barraum.webp",
+        imageAlt: "Visualisierte Ansicht des Barbereichs als Treffpunkt",
       },
       {
         eyebrow: "Abendformate",
@@ -120,11 +120,11 @@ export const editorialPages: EditorialPage[] = [
     slug: "raeume-ausstattung",
     eyebrow: "Die Location",
     title: "Vielseitige Räume mit eigenem Charakter.",
-    lead: "Großer Veranstaltungsraum, markanter Barbereich, vorhandene Küchenfläche und ein ergänzender Hof – echte Einblicke in den heutigen Zustand der Location.",
+    lead: "Großer Veranstaltungsraum, markanter Barbereich, vorhandene Küchenfläche und ein ergänzender Hof – visualisierte Eindrücke einer möglichen künftigen Gestaltung.",
     description:
       "Räume des Kaffeehaus Meuschau: Veranstaltungsraum, Barbereich, Küchenfläche und Hof für Seminare und Feiern.",
-    heroImage: "/images/seminarraum-tafel.jpg",
-    heroAlt: "Veranstaltungsraum des Kaffeehaus Meuschau",
+    heroImage: "/images/seminarraum-tafel.webp",
+    heroAlt: "Visualisierte Ansicht des Veranstaltungsraums",
     facts: [
       { label: "Innenraum", value: "60–75 Personen" },
       { label: "Bereiche", value: "Saal · Bar · Küche" },
@@ -144,18 +144,18 @@ export const editorialPages: EditorialPage[] = [
           "Verschiedene Tischordnungen als Planungsoption",
           "Persönliche Besichtigung vor der Veranstaltung",
         ],
-        image: "/images/barraum.jpg",
-        imageAlt: "Barbereich mit Sitzplätzen",
+        image: "/images/barraum.webp",
+        imageAlt: "Visualisierte Ansicht des Barbereichs mit Sitzplätzen",
       },
       {
         eyebrow: "Küche & Hof",
         title: "Zusätzliche Bereiche erweitern die Möglichkeiten.",
         body: [
-          "Eine Küchenfläche und ein Hofbereich sind vorhanden und auf den aktuellen Fotografien nachvollziehbar. Der Hof kann Innen- und Außenbereich atmosphärisch verbinden; seine konkrete Nutzung und Kapazität werden noch festgelegt.",
+          "Eine Küchenfläche und ein Hofbereich sind auf den ursprünglichen Fotografien nachvollziehbar. Die bearbeiteten Visualisierungen zeigen eine mögliche künftige Gestaltung; konkrete Ausführung, Nutzung und Kapazität werden noch festgelegt.",
           "Ob Küche oder Bar durch Veranstalter, Caterer oder ausschließlich durch den Betrieb genutzt werden dürfen, ist noch offen. Deshalb verspricht die Website bewusst keine Selbstversorgung oder bestimmte Cateringform.",
         ],
-        image: "/images/hofbereich.jpg",
-        imageAlt: "Hofbereich mit Tischen und Sonnenschirm",
+        image: "/images/hofbereich.webp",
+        imageAlt: "Visualisierte Ansicht des Hofbereichs mit Tischen und Sonnenschirm",
       },
       {
         eyebrow: "Ausstattung",
@@ -177,8 +177,8 @@ export const editorialPages: EditorialPage[] = [
     title: "Ein passendes Angebot statt unklarer Pauschalen.",
     lead: "Jede Veranstaltung hat einen eigenen Rahmen. Deshalb erhalten Sie ein nachvollziehbares Angebot, das Räume, Dauer, Personenzahl und gewünschte Leistungen berücksichtigt.",
     description: "Individuelle Angebote und Leistungsbausteine des Kaffeehaus Meuschau.",
-    heroImage: "/images/bar-detail.jpg",
-    heroAlt: "Detail des Barbereichs im Kaffeehaus Meuschau",
+    heroImage: "/images/bar-detail.webp",
+    heroAlt: "Visualisierte Ansicht des Arbeitsbereichs hinter der Bar",
     sections: [
       {
         eyebrow: "Leistungsbausteine",
