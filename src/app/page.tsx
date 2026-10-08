@@ -336,7 +336,10 @@ export default async function HomePage() {
           </div>
           <div className="gallery-teaser__grid">
             {galleryImages.slice(2, 6).map((image, index) => (
-              <figure key={image.src} className={index === 0 ? "is-large" : ""}>
+              <figure
+                key={image.src}
+                className={`${index === 0 ? "is-large " : ""}${image.src === "/images/hofbereich.webp" ? "is-courtyard" : ""}`.trim()}
+              >
                 <Image
                   src={image.src}
                   alt={image.alt}

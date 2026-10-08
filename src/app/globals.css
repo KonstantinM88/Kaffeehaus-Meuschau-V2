@@ -1363,6 +1363,11 @@ a {
   object-fit: cover;
   transition: transform 0.7s;
 }
+@media (min-width: 761px) {
+  .gallery-teaser figure.is-courtyard img {
+    object-position: center bottom;
+  }
+}
 .gallery-teaser figure:hover img {
   transform: scale(1.035);
 }

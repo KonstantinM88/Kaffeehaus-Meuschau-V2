@@ -193,3 +193,11 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Production dependency audit чистый. Полный audit по-прежнему показывает 5 high только в ESLint dev-цепочке из-за `braces 3.0.3`; исправленного релиза нет, а `npm audit fix --force` предлагает несовместимый откат `eslint-config-next` до 14.2.35 и не применялся.
 
 Проверено локально под Node.js 24.21.0: Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build Next.js 16.4.0 с 20 маршрутами и 19 успешных Playwright tests desktop/mobile при одном намеренном skip viewport matrix. Axe не обнаружил serious/critical нарушений. Во встроенном браузере проверены главная на desktop и `/anfrage` при 390×844: интерфейс загружается, форма доступна и горизонтального overflow нет. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — desktop courtyard framing
+
+- Для широкой карточки Hofbereich на главной добавлен отдельный desktop-фокус по нижнему краю изображения: в кадре теперь видны столы, стулья и покрытие двора вместо преимущественно верхней части здания.
+- Правило действует только от 761 px; mobile сохраняет центральное кадрирование и прежнюю вертикальную композицию.
+- E2E главной закрепляет `object-position: 50% 100%` на desktop и `50% 50%` на mobile.
+
+Проверено локально под Node.js 24.21.0: Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build Next.js 16.4.0 и 19 успешных Playwright tests desktop/mobile при одном намеренном skip viewport matrix. Axe не обнаружил serious/critical нарушений. Во встроенном браузере при 1440×900 подтверждены видимые столы, стулья и пол, desktop `object-position: 50% 100%`, отсутствие horizontal overflow; при 390×844 сохранён mobile `50% 50%` без overflow. Deployment, commit, push и production publication не выполнялись.

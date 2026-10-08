@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("home presents the event-first positioning without overflow", async ({ page }) => {
+test("home presents the event-first positioning without overflow", async ({ page }, testInfo) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("besondere Begegnungen");
   await expect(page.getByText("60–75 Personen", { exact: true }).first()).toBeVisible();
@@ -32,6 +32,10 @@ test("home presents the event-first positioning without overflow", async ({ page
   await expect(page.getByRole("heading", { name: /In drei Schritten/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /wichtigsten Fragen/ })).toBeVisible();
   await expect(page.locator(".home-faq details")).toHaveCount(4);
+  const courtyardPosition = await page
+    .locator(".gallery-teaser figure.is-courtyard img")
+    .evaluate((element) => getComputedStyle(element).objectPosition);
+  expect(courtyardPosition).toBe(testInfo.project.name === "desktop" ? "50% 100%" : "50% 50%");
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > document.documentElement.clientWidth
   );
