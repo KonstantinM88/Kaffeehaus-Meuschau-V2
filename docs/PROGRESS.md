@@ -153,3 +153,23 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Desktop использует одну крупную и две компактные карточки, mobile — последовательную светлую колонку. После визуальной проверки цена в узких карточках вынесена на отдельную строку, чтобы не пересекаться с длинным названием.
 
 Проверено локально под Node.js 24.19.0: Prettier, `git diff --check`, TypeScript, ESLint, 9 unit/component tests, production build и 16 Playwright tests на desktop/mobile; axe не обнаружил serious/critical нарушений. Отдельно проверены запуск видео, остановка предыдущего ролика, отсутствие horizontal overflow и композиция при desktop и 390×844. Lighthouse mobile для обновлённой главной: Performance 90, Accessibility 100, Best Practices 100, SEO 69, FCP 1,3 s, LCP 3,1 s, CLS 0; SEO ожидаемо снижен из-за обязательного `noindex`. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — phase-one digital Eventplaner
+
+- На главной добавлен трёхэтапный Eventplaner: Anlass/Termin, Dauer/Personenzahl и Verpflegung/Hofbereich/Technik. Справа на desktop и последовательно на mobile обновляется живая сводка.
+- `Anfrage übernehmen` переносит только значения из общих типизированных allowlists в `/anfrage`; неизвестные или некорректные URL-параметры отбрасываются.
+- Форма заявки стала управляемой, инициализируется переданными параметрами и повторяет сводку перед контактными полями. Существующая локальная валидация и подтверждаемый пользователем `mailto:` сохранены без изменения API-контракта.
+- Интерфейс не обещает свободную дату и не называет планирование бронированием. Данные не сохраняются и не отправляются на этапе Eventplaner; реальный календарь, БД, CRM и server-side e-mail остаются вне текущего scope.
+- Новых runtime-зависимостей не добавлено. Мобильная и desktop-композиция проверены во встроенном браузере; горизонтального overflow при 390×844 нет.
+
+Проверено локально под Node.js 24.19.0: Prettier, `git diff --check`, TypeScript, ESLint, 11 unit/component tests, production build и 18 Playwright tests на desktop/mobile; axe не обнаружил serious/critical нарушений. Во встроенном браузере проверены заполненный Eventplaner и перенесённая заявка при desktop и 390×844, горизонтального overflow нет. Lighthouse mobile для обновлённой главной: Performance 90, Accessibility 100, Best Practices 100, SEO 69, FCP 1,4 s, LCP 3,2 s, CLS 0; SEO ожидаемо снижен из-за обязательного `noindex`. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — Eventplaner responsive presentation pass
+
+- Исправлен прямой переход на `#eventplaner`: блок учитывает высоту sticky-хедера и больше не скрывает верх заголовка, как на исходном скриншоте небольшого ноутбука.
+- Ограничен максимальный размер главного заголовка, увеличена читаемость подписей и значений сводки, уплотнены вертикальные интервалы на коротких desktop-экранах.
+- При ширине до 1180 px форма и сводка складываются последовательно; при 760 px поля и управление переходят в одну колонку; для 320–380 px предусмотрены отдельные компактные отступы и подписи шагов.
+- Поля каждого двухколоночного шага выровнены по верхней линии: поясняющий текст даты больше не растягивает соседний `select`, подписи совпадают по высоте, а оба элемента управления имеют одинаковую высоту 54 px.
+- Добавлен E2E responsive matrix для 320, 390, 768, 1024, 1180, 1181, 1366 и 1920 px. Она проверяет anchor-offset, отсутствие page-level horizontal overflow, правильное положение сводки и симметрию первых двух полей.
+
+Проверено локально под Node.js 24.19.0: Prettier, `git diff --check`, TypeScript, ESLint, 11 unit/component tests, production build и 19 успешных Playwright tests на desktop/mobile; один дублирующий mobile-запуск viewport matrix намеренно пропущен. Axe не обнаружил serious/critical нарушений. Во встроенном браузере визуально проверены 320×800, 768×900, 1366×768 и 1920×1000. Lighthouse mobile: Performance 92, Accessibility 100, Best Practices 100, SEO 69, FCP 1,2 s, LCP 3,1 s, CLS 0; SEO ожидаемо снижен обязательным `noindex`. Deployment, commit, push и production publication не выполнялись.

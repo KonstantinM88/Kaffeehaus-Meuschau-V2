@@ -6,6 +6,7 @@ import { ContactBand } from "@/components/ui/contact-band";
 import { faqItems } from "@/content/faq";
 import { galleryImages } from "@/content/gallery";
 import { siteConfig } from "@/content/site";
+import { HomeEventPlanner } from "@/features/event-planner/home-event-planner";
 import { HomeMenuPreview } from "@/features/menu/home-menu-preview";
 import { localContentRepository } from "@/lib/local-content-repository";
 
@@ -308,6 +309,7 @@ export default async function HomePage() {
               </li>
             ))}
           </ol>
+          <HomeEventPlanner />
         </div>
       </section>
 

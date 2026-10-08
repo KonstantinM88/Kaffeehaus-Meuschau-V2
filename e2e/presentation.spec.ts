@@ -38,6 +38,116 @@ test("home presents the event-first positioning without overflow", async ({ page
   expect(overflow).toBe(false);
 });
 
+test("event planner transfers qualified details into the inquiry", async ({ page }) => {
+  await page.goto("/");
+  const planner = page.locator(".home-event-planner");
+  await expect(planner.getByRole("heading", { name: /Veranstaltung nimmt Form an/ })).toBeVisible();
+
+  await planner.getByLabel("Anlass *").selectOption({ label: "Seminar / Schulung" });
+  await planner.getByLabel("Wunschtermin").fill("2027-05-12");
+  await planner.getByRole("button", { name: /Weiter/ }).click();
+
+  await planner.getByLabel("Gewünschte Dauer *").selectOption({ label: "Ganzer Tag" });
+  await planner.getByLabel("Personenzahl *").fill("35");
+  await planner.getByRole("button", { name: /Weiter/ }).click();
+
+  await planner.getByLabel("Verpflegung *").selectOption({ label: "Getränke / Pausenverpflegung" });
+  await planner.getByLabel("Hofbereich *").selectOption({ label: "Noch offen / wetterabhängig" });
+  await planner.getByLabel("WLAN").check();
+
+  const plannerSummary = planner.locator(".event-planner-summary");
+  await expect(plannerSummary).toContainText("Seminar / Schulung");
+  await expect(plannerSummary).toContainText("35 Personen");
+  await expect(plannerSummary).toContainText("WLAN");
+
+  await planner.getByRole("link", { name: /Anfrage übernehmen/ }).click();
+  await page.waitForURL(/\/anfrage\?.*source=eventplaner.*#anfrageformular/);
+
+  await expect(page.getByText("Ihre Planung wurde übernommen")).toBeVisible();
+  await expect(page.getByLabel("Anlass *")).toHaveValue("Seminar / Schulung");
+  await expect(page.getByLabel("Wunschtermin")).toHaveValue("2027-05-12");
+  await expect(page.getByLabel("Gewünschte Dauer *")).toHaveValue("Ganzer Tag");
+  await expect(page.getByLabel("Personenzahl *")).toHaveValue("35");
+  await expect(page.getByLabel("WLAN")).toBeChecked();
+  await expect(page.getByLabel("Verpflegungswunsch *")).toHaveValue("Getränke / Pausenverpflegung");
+  await expect(page.getByLabel("Hofbereich *")).toHaveValue("Noch offen / wetterabhängig");
+
+  const formSummary = page.locator(".inquiry-live-summary");
+  await expect(formSummary).toContainText("Seminar / Schulung");
+  await expect(formSummary).toContainText("12.05.2027");
+  await expect(formSummary).toContainText("35 Personen");
+});
+
+test("event planner keeps its hierarchy across responsive breakpoints", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "The viewport matrix runs once in Chromium.");
+
+  for (const width of [320, 390, 768, 1024, 1180, 1181, 1366, 1920]) {
+    await page.setViewportSize({ width, height: width === 1366 ? 768 : 900 });
+    await page.goto(`/?viewport=${width}#eventplaner`);
+    await page.waitForTimeout(400);
+
+    const layout = await page.evaluate(() => {
+      const header = document.querySelector<HTMLElement>(".site-header");
+      const plannerRoot = document.querySelector<HTMLElement>("#eventplaner");
+      const panel = document.querySelector<HTMLElement>(".event-planner-panel");
+      const summary = document.querySelector<HTMLElement>(".event-planner-summary");
+      const fieldControls = [
+        ...document.querySelectorAll<HTMLElement>(
+          ".event-planner-fields > label > input, .event-planner-fields > label > select"
+        ),
+      ]
+        .slice(0, 2)
+        .map((control) => control.getBoundingClientRect());
+
+      if (!header || !plannerRoot || !panel || !summary) {
+        throw new Error("Event planner layout nodes are missing.");
+      }
+
+      const plannerRect = plannerRoot.getBoundingClientRect();
+      const panelRect = panel.getBoundingClientRect();
+      const summaryRect = summary.getBoundingClientRect();
+
+      return {
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        headerHeight: header.getBoundingClientRect().height,
+        plannerTop: plannerRect.top,
+        plannerLeft: plannerRect.left,
+        plannerRight: plannerRect.right,
+        panelBottom: panelRect.bottom,
+        panelTop: panelRect.top,
+        summaryLeft: summaryRect.left,
+        summaryTop: summaryRect.top,
+        fieldControlTops: fieldControls.map((control) => control.top),
+        fieldControlHeights: fieldControls.map((control) => control.height),
+      };
+    });
+
+    expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.plannerLeft).toBeGreaterThanOrEqual(0);
+    expect(layout.plannerRight).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.plannerTop).toBeGreaterThanOrEqual(layout.headerHeight + 16);
+
+    if (width <= 1180) {
+      expect(layout.summaryTop).toBeGreaterThanOrEqual(layout.panelBottom - 1);
+    } else {
+      expect(Math.abs(layout.summaryTop - layout.panelTop)).toBeLessThanOrEqual(1);
+      expect(layout.summaryLeft).toBeGreaterThan(layout.plannerLeft);
+    }
+
+    if (width > 760) {
+      expect(Math.abs(layout.fieldControlTops[0] - layout.fieldControlTops[1])).toBeLessThanOrEqual(
+        1
+      );
+      expect(
+        Math.abs(layout.fieldControlHeights[0] - layout.fieldControlHeights[1])
+      ).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test("menu is transparent about unavailable details", async ({ page }) => {
   await page.goto("/wochenendcafe");
   await expect(page.getByText("Aktuelles Angebot zum Start")).toBeVisible();

@@ -1074,6 +1074,271 @@ a {
   line-height: 1.7;
 }
 
+.home-event-planner {
+  margin-top: clamp(54px, 8vw, 96px);
+  overflow: hidden;
+  scroll-margin-top: calc(var(--header-height) + 24px);
+  border: 1px solid rgba(216, 189, 132, 0.34);
+  background: linear-gradient(145deg, #fffaf0 0%, #f1e8da 100%);
+  color: var(--ink);
+  box-shadow: 0 34px 80px rgba(4, 7, 4, 0.22);
+}
+.home-event-planner__topline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(36px, 4.2vw, 56px);
+}
+.home-event-planner__topline .eyebrow {
+  color: var(--brass);
+}
+.home-event-planner__topline h3 {
+  max-width: 720px;
+  margin: 22px 0 0;
+  font-family: var(--display);
+  font-size: clamp(2.7rem, 4.2vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+.home-event-planner__topline p {
+  max-width: 460px;
+  justify-self: end;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.event-planner-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0;
+  list-style: none;
+}
+.event-planner-steps li + li {
+  border-left: 1px solid var(--line);
+}
+.event-planner-steps button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 74px;
+  align-items: center;
+  gap: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 16px clamp(18px, 3vw, 34px);
+  font-size: 0.74rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.event-planner-steps button > span {
+  color: var(--brass);
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: 0;
+}
+.event-planner-steps button[aria-current="step"] {
+  background: var(--forest);
+  color: white;
+}
+.event-planner-steps button[aria-current="step"] > span {
+  color: var(--brass-light);
+}
+.event-planner-steps button.is-complete:not([aria-current="step"])::after {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--brass);
+  content: "";
+}
+.event-planner-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  align-items: stretch;
+}
+.event-planner-panel {
+  display: flex;
+  min-width: 0;
+  min-height: 500px;
+  flex-direction: column;
+  padding: clamp(34px, 4vw, 54px);
+}
+.event-planner-panel > fieldset,
+.event-planner-technology {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.event-planner-panel > fieldset > legend {
+  margin-bottom: 36px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 1;
+}
+.event-planner-panel > fieldset > legend span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--brass);
+  font-family: var(--sans);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+.event-planner-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  align-items: start;
+}
+.event-planner-fields > label {
+  display: grid;
+  align-content: start;
+  gap: 9px;
+}
+.event-planner-fields > label > span,
+.event-planner-technology > legend {
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.event-planner-fields input:not([type="checkbox"]),
+.event-planner-fields select {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid var(--line);
+  background: var(--paper-strong);
+  color: var(--ink);
+  padding: 14px 15px;
+}
+.event-planner-fields small {
+  color: var(--muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+.event-planner-technology {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.event-planner-technology > legend {
+  margin-bottom: 16px;
+}
+.event-planner-technology > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+.event-planner-technology label {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 10px;
+  align-items: start;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.event-planner-technology input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--forest);
+}
+.event-planner-controls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+.event-planner-controls > button:not(.button) {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--walnut);
+  padding: 0;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.event-planner-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+.event-planner-summary {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(216, 189, 132, 0.17), transparent 36%), var(--walnut);
+  color: white;
+  padding: clamp(34px, 4vw, 52px);
+}
+.event-planner-summary > span {
+  color: var(--brass-light);
+  font-size: 0.62rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.event-planner-summary h4 {
+  margin: 22px 0 34px;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  font-weight: 400;
+  line-height: 0.98;
+}
+.event-planner-summary dl {
+  margin: 0;
+}
+.event-planner-summary dl > div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 15px 0;
+}
+.event-planner-summary dt {
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.event-planner-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.event-planner-summary > p {
+  margin: auto 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 22px;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
 .gallery-teaser {
   background: #e9e1d2;
 }
@@ -2024,6 +2289,80 @@ a {
   color: var(--muted);
   font-size: 0.8rem;
 }
+.form-transfer-note {
+  display: grid;
+  gap: 5px;
+  margin-bottom: 18px;
+  border-left: 3px solid var(--forest);
+  background: rgba(39, 51, 39, 0.09);
+  padding: 16px 18px;
+}
+.form-transfer-note strong {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.form-transfer-note span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.inquiry-live-summary {
+  margin-bottom: 34px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(216, 189, 132, 0.16), transparent 34%),
+    var(--forest-deep);
+  color: white;
+  padding: clamp(24px, 4vw, 36px);
+}
+.inquiry-live-summary > div > span {
+  color: var(--brass-light);
+  font-size: 0.6rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.inquiry-live-summary h3 {
+  margin: 13px 0 26px;
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1;
+}
+.inquiry-live-summary dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.inquiry-live-summary dl > div {
+  min-width: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 16px 14px 16px 0;
+}
+.inquiry-live-summary dl > div:nth-child(3n) {
+  border-right: 0;
+  padding-left: 14px;
+}
+.inquiry-live-summary dl > div:nth-child(3n + 2) {
+  padding-left: 14px;
+}
+.inquiry-live-summary dt {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.inquiry-live-summary dd {
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+.inquiry-form--loading {
+  min-height: 420px;
+  color: var(--muted);
+}
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2200,6 +2539,62 @@ a {
   }
   to {
     transform: scale(1);
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 800px) {
+  .home-event-planner__topline {
+    gap: 44px;
+    padding: 32px 48px;
+  }
+  .home-event-planner__topline h3 {
+    margin-top: 16px;
+    font-size: clamp(3.2rem, 4vw, 4.1rem);
+  }
+  .event-planner-panel {
+    min-height: 470px;
+    padding: 40px 48px;
+  }
+  .event-planner-panel > fieldset > legend {
+    margin-bottom: 28px;
+  }
+  .event-planner-summary {
+    padding: 40px;
+  }
+  .event-planner-summary h4 {
+    margin: 18px 0 26px;
+  }
+  .event-planner-summary dl > div {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 1180px) {
+  .home-event-planner__topline {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .home-event-planner__topline p {
+    max-width: 720px;
+    justify-self: start;
+  }
+  .event-planner-workspace {
+    grid-template-columns: 1fr;
+  }
+  .event-planner-panel {
+    min-height: 480px;
+  }
+  .event-planner-summary dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .event-planner-summary dl > div {
+    display: block;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 16px;
+  }
+  .event-planner-summary > p {
+    margin-top: 28px;
   }
 }
 
@@ -2476,6 +2871,71 @@ a {
   .home-menu-preview__footer .button {
     align-self: flex-start;
   }
+  .home-event-planner__topline {
+    gap: 20px;
+    padding: 30px 24px;
+  }
+  .home-event-planner__topline h3 {
+    margin-top: 18px;
+    font-size: clamp(2.5rem, 11vw, 3.65rem);
+    line-height: 0.98;
+  }
+  .home-event-planner__topline p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .event-planner-steps button {
+    min-height: 70px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 12px;
+    font-size: 0.6rem;
+    line-height: 1.35;
+  }
+  .event-planner-steps button.is-complete:not([aria-current="step"])::after {
+    position: absolute;
+    top: 16px;
+    right: 12px;
+    align-self: auto;
+    margin: 0;
+  }
+  .event-planner-panel {
+    min-height: 0;
+    padding: 30px 24px;
+  }
+  .event-planner-panel > fieldset > legend {
+    margin-bottom: 28px;
+    font-size: 2rem;
+  }
+  .event-planner-fields,
+  .event-planner-technology > div {
+    grid-template-columns: 1fr;
+  }
+  .event-planner-controls {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    margin-top: 40px;
+    padding-top: 24px;
+  }
+  .event-planner-controls .button,
+  .event-planner-controls > button:not(.button) {
+    width: 100%;
+  }
+  .event-planner-summary {
+    padding: 32px 24px;
+  }
+  .event-planner-summary h4 {
+    margin: 18px 0 26px;
+  }
+  .event-planner-summary dl {
+    grid-template-columns: 1fr;
+  }
+  .event-planner-summary dl > div {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    padding: 14px 0;
+  }
   .planning-grid {
     grid-template-columns: 1fr;
   }
@@ -2673,6 +3133,15 @@ a {
   .form-options > div {
     grid-template-columns: 1fr;
   }
+  .inquiry-live-summary dl {
+    grid-template-columns: 1fr;
+  }
+  .inquiry-live-summary dl > div,
+  .inquiry-live-summary dl > div:nth-child(3n),
+  .inquiry-live-summary dl > div:nth-child(3n + 2) {
+    border-right: 0;
+    padding: 14px 0;
+  }
   .form-field--wide {
     grid-column: auto;
   }
@@ -2682,6 +3151,36 @@ a {
   }
   .contact-card a {
     overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-event-planner__topline {
+    padding: 26px 20px;
+  }
+  .event-planner-steps button {
+    min-height: 68px;
+    gap: 4px;
+    padding: 12px 9px;
+    font-size: 0.56rem;
+    letter-spacing: 0.045em;
+  }
+  .event-planner-steps button > span {
+    font-size: 1rem;
+  }
+  .event-planner-steps button.is-complete:not([aria-current="step"])::after {
+    top: 13px;
+    right: 9px;
+  }
+  .event-planner-panel {
+    padding: 28px 20px;
+  }
+  .event-planner-summary {
+    padding: 28px 20px;
+  }
+  .event-planner-summary dl > div {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 10px;
   }
 }
 

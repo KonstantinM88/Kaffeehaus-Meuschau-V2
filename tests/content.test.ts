@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import type { InquiryPlanningSelection } from "@/content/inquiry";
+import { createInquiryHref, parseInquiryPlannerParams } from "@/lib/inquiry-planner";
 import { localContentRepository } from "@/lib/local-content-repository";
 
 describe("local content repository", () => {
@@ -26,5 +28,52 @@ describe("local content repository", () => {
     expect(menu.items.every((item) => item.price.endsWith("€"))).toBe(true);
     expect(menu.items.every((item) => item.video.endsWith(".webm"))).toBe(true);
     expect(menu.priceNote).toContain("Vorläufige Auswahl");
+  });
+});
+
+describe("event planner handoff", () => {
+  it("round-trips approved planning values through the inquiry URL", () => {
+    const selection: InquiryPlanningSelection = {
+      occasion: "Seminar / Schulung",
+      date: "2027-05-12",
+      duration: "Ganzer Tag",
+      guests: "35",
+      technology: ["WLAN", "Präsentation / Beamer"],
+      catering: "Getränke / Pausenverpflegung",
+      courtyard: "Noch offen / wetterabhängig",
+    };
+
+    const url = new URL(createInquiryHref(selection), "https://example.test");
+    const parsed = parseInquiryPlannerParams(url.searchParams);
+
+    expect(url.pathname).toBe("/anfrage");
+    expect(url.hash).toBe("#anfrageformular");
+    expect(parsed.fromEventPlanner).toBe(true);
+    expect(parsed.selection).toEqual(selection);
+  });
+
+  it("drops unknown or malformed values from planner parameters", () => {
+    const params = new URLSearchParams({
+      source: "eventplaner",
+      occasion: "Fiktiver Anlass",
+      date: "morgen",
+      duration: "Unbegrenzt",
+      guests: "0",
+      technology: "Unbekannte Technik",
+      catering: "Garantiertes Buffet",
+      courtyard: "Immer verfügbar",
+    });
+
+    const parsed = parseInquiryPlannerParams(params);
+
+    expect(parsed.selection).toEqual({
+      occasion: "",
+      date: "",
+      duration: "",
+      guests: "",
+      technology: [],
+      catering: "",
+      courtyard: "",
+    });
   });
 });

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { InquiryForm } from "@/features/forms/inquiry-form";
 import { PageHero } from "@/components/ui/page-hero";
 import { BreadcrumbJsonLd } from "@/components/seo/structured-data";
@@ -38,7 +39,15 @@ export default function InquiryPage() {
               <small>Kontakt ausschließlich per E-Mail</small>
             </div>
           </div>
-          <InquiryForm />
+          <Suspense
+            fallback={
+              <div className="inquiry-form inquiry-form--loading" aria-busy="true">
+                Anfrageformular wird vorbereitet …
+              </div>
+            }
+          >
+            <InquiryForm />
+          </Suspense>
         </div>
       </section>
     </>

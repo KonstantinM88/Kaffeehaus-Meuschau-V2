@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "@/components/ui/icons";
 import {
   cateringOptions,
@@ -8,19 +9,19 @@ import {
   durationOptions,
   occasionOptions,
   technologyOptions,
+  type CateringOption,
+  type CourtyardOption,
+  type DurationOption,
+  type InquiryPlanningSelection,
+  type OccasionOption,
+  type TechnologyOption,
 } from "@/content/inquiry";
 import { siteConfig } from "@/content/site";
+import { formatInquiryDate, parseInquiryPlannerParams } from "@/lib/inquiry-planner";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-interface InquiryDraft {
-  occasion: string;
-  date: string;
-  duration: string;
-  guests: string;
-  technology: string[];
-  catering: string;
-  courtyard: string;
+interface InquiryDraft extends InquiryPlanningSelection {
   name: string;
   email: string;
   message: string;
@@ -53,37 +54,48 @@ function createMailtoLink(draft: InquiryDraft) {
 }
 
 export function InquiryForm() {
+  const searchParams = useSearchParams();
+  const plannerParams = parseInquiryPlannerParams(searchParams);
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
   const [mailtoHref, setMailtoHref] = useState("");
+  const [draft, setDraft] = useState<InquiryDraft>(() => ({
+    ...plannerParams.selection,
+    technology: [...plannerParams.selection.technology],
+    name: "",
+    email: "",
+    message: "",
+    consent: false,
+    website: "",
+  }));
+
+  function updateDraft<Key extends keyof InquiryDraft>(key: Key, value: InquiryDraft[Key]) {
+    setDraft((current) => ({ ...current, [key]: value }));
+    if (state !== "idle") setState("idle");
+    if (message) setMessage("");
+    if (mailtoHref) setMailtoHref("");
+  }
+
+  function toggleTechnology(option: TechnologyOption) {
+    updateDraft(
+      "technology",
+      draft.technology.includes(option)
+        ? draft.technology.filter((item) => item !== option)
+        : [...draft.technology, option]
+    );
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setState("submitting");
     setMessage("");
     setMailtoHref("");
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const payload: InquiryDraft = {
-      occasion: String(data.get("occasion") ?? ""),
-      date: String(data.get("date") ?? ""),
-      duration: String(data.get("duration") ?? ""),
-      guests: String(data.get("guests") ?? ""),
-      technology: data.getAll("technology").map(String),
-      catering: String(data.get("catering") ?? ""),
-      courtyard: String(data.get("courtyard") ?? ""),
-      name: String(data.get("name") ?? ""),
-      email: String(data.get("email") ?? ""),
-      message: String(data.get("message") ?? ""),
-      consent: data.get("consent") === "on",
-      website: String(data.get("website") ?? ""),
-    };
 
     try {
       const response = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(draft),
       });
       const result = (await response.json()) as { message?: string };
       if (!response.ok) throw new Error(result.message ?? "Bitte prüfen Sie Ihre Angaben.");
@@ -92,7 +104,7 @@ export function InquiryForm() {
         result.message ??
           "Ihre Angaben sind vollständig. Öffnen Sie jetzt Ihr E-Mail-Programm, um die Anfrage abzusenden."
       );
-      setMailtoHref(createMailtoLink(payload));
+      setMailtoHref(createMailtoLink(draft));
     } catch (error) {
       setState("error");
       setMessage(
@@ -102,17 +114,65 @@ export function InquiryForm() {
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
+    <form className="inquiry-form" id="anfrageformular" onSubmit={handleSubmit} noValidate>
+      {plannerParams.fromEventPlanner ? (
+        <div className="form-transfer-note" role="status">
+          <strong>Ihre Planung wurde übernommen</strong>
+          <span>Prüfen und ergänzen Sie jetzt nur noch Ihre Kontaktangaben.</span>
+        </div>
+      ) : null}
+
       <div className="form-notice" role="note">
         <strong>Veranstaltungen ab Frühjahr 2027</strong>
         <span>
           Anfragen sind bereits möglich. Verfügbarkeit und Details bestätigen wir persönlich.
         </span>
       </div>
+
+      <aside className="inquiry-live-summary" aria-live="polite">
+        <div>
+          <span>Ihre Planung</span>
+          <h3>{draft.occasion || "Ihr Anlass"}</h3>
+        </div>
+        <dl>
+          <div>
+            <dt>Termin</dt>
+            <dd>{formatInquiryDate(draft.date)}</dd>
+          </div>
+          <div>
+            <dt>Dauer</dt>
+            <dd>{draft.duration || "Noch offen"}</dd>
+          </div>
+          <div>
+            <dt>Gäste</dt>
+            <dd>{draft.guests ? `${draft.guests} Personen` : "Noch offen"}</dd>
+          </div>
+          <div>
+            <dt>Verpflegung</dt>
+            <dd>{draft.catering || "Noch offen"}</dd>
+          </div>
+          <div>
+            <dt>Hofbereich</dt>
+            <dd>{draft.courtyard || "Noch offen"}</dd>
+          </div>
+          <div>
+            <dt>Technik</dt>
+            <dd>
+              {draft.technology.length ? draft.technology.join(", ") : "Noch kein Bedarf angegeben"}
+            </dd>
+          </div>
+        </dl>
+      </aside>
+
       <div className="form-grid">
         <label>
           <span>Anlass *</span>
-          <select name="occasion" required defaultValue="">
+          <select
+            name="occasion"
+            required
+            value={draft.occasion}
+            onChange={(event) => updateDraft("occasion", event.target.value as OccasionOption | "")}
+          >
             <option value="" disabled>
               Bitte auswählen
             </option>
@@ -123,11 +183,21 @@ export function InquiryForm() {
         </label>
         <label>
           <span>Wunschtermin</span>
-          <input name="date" type="date" />
+          <input
+            name="date"
+            type="date"
+            value={draft.date}
+            onChange={(event) => updateDraft("date", event.target.value)}
+          />
         </label>
         <label>
           <span>Gewünschte Dauer *</span>
-          <select name="duration" required defaultValue="">
+          <select
+            name="duration"
+            required
+            value={draft.duration}
+            onChange={(event) => updateDraft("duration", event.target.value as DurationOption | "")}
+          >
             <option value="" disabled>
               Bitte auswählen
             </option>
@@ -145,6 +215,8 @@ export function InquiryForm() {
             inputMode="numeric"
             required
             placeholder="z. B. 45"
+            value={draft.guests}
+            onChange={(event) => updateDraft("guests", event.target.value)}
           />
         </label>
         <fieldset className="form-field--wide form-options">
@@ -152,7 +224,13 @@ export function InquiryForm() {
           <div>
             {technologyOptions.map((option) => (
               <label className="form-choice" key={option}>
-                <input name="technology" type="checkbox" value={option} />
+                <input
+                  name="technology"
+                  type="checkbox"
+                  value={option}
+                  checked={draft.technology.includes(option)}
+                  onChange={() => toggleTechnology(option)}
+                />
                 <span>{option}</span>
               </label>
             ))}
@@ -161,7 +239,12 @@ export function InquiryForm() {
         </fieldset>
         <label>
           <span>Verpflegungswunsch *</span>
-          <select name="catering" required defaultValue="">
+          <select
+            name="catering"
+            required
+            value={draft.catering}
+            onChange={(event) => updateDraft("catering", event.target.value as CateringOption | "")}
+          >
             <option value="" disabled>
               Bitte auswählen
             </option>
@@ -172,7 +255,14 @@ export function InquiryForm() {
         </label>
         <label>
           <span>Hofbereich *</span>
-          <select name="courtyard" required defaultValue="">
+          <select
+            name="courtyard"
+            required
+            value={draft.courtyard}
+            onChange={(event) =>
+              updateDraft("courtyard", event.target.value as CourtyardOption | "")
+            }
+          >
             <option value="" disabled>
               Bitte auswählen
             </option>
@@ -189,6 +279,8 @@ export function InquiryForm() {
             required
             minLength={2}
             placeholder="Vor- und Nachname"
+            value={draft.name}
+            onChange={(event) => updateDraft("name", event.target.value)}
           />
         </label>
         <label className="form-field--wide">
@@ -199,6 +291,8 @@ export function InquiryForm() {
             autoComplete="email"
             required
             placeholder="name@beispiel.de"
+            value={draft.email}
+            onChange={(event) => updateDraft("email", event.target.value)}
           />
         </label>
         <label className="form-field--wide">
@@ -209,15 +303,29 @@ export function InquiryForm() {
             minLength={10}
             rows={6}
             placeholder="Anlass, gewünschter Rahmen und offene Fragen"
+            value={draft.message}
+            onChange={(event) => updateDraft("message", event.target.value)}
           />
         </label>
         <label className="honeypot" aria-hidden="true">
           <span>Website</span>
-          <input name="website" tabIndex={-1} autoComplete="off" />
+          <input
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={draft.website}
+            onChange={(event) => updateDraft("website", event.target.value)}
+          />
         </label>
       </div>
       <label className="consent-field">
-        <input type="checkbox" name="consent" required />
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          checked={draft.consent}
+          onChange={(event) => updateDraft("consent", event.target.checked)}
+        />
         <span>
           Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail übermittelt
           werden. Die Anfrage wird erst versendet, wenn ich sie in meinem E-Mail-Programm bestätige.

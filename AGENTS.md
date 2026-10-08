@@ -73,6 +73,15 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - The public page must retain `Vorläufige Auswahl` for the selection and `Beispielabbildung` on food images. These dishes, prices and visuals are not confirmed Kaffeehaus production facts and must not enter menu/product structured data before client approval.
 - Videos remain muted, inline and opt-in on both menu surfaces. They must not preload or autoplay before an explicit visitor action, and only one menu video may be active within each surface at a time.
 
+## Phase-one digital event planner — 2026-10-08
+
+- The homepage contains a three-step event planner for occasion/date, duration/guest count and catering/courtyard/technology wishes. It qualifies an inquiry; it is not a booking or availability calendar.
+- Shared option lists and the typed planning model live in `src/content/inquiry.ts`. Both URL creation and URL parsing must use the allowlisted values so the planner and inquiry form cannot drift silently.
+- `Anfrage übernehmen` transfers the selection to `/anfrage` through URL search parameters and the `#anfrageformular` anchor. The inquiry form initializes its controlled fields from those parameters and shows the same live planning summary.
+- Planner data is not sent, stored or reserved by this handoff. Public copy must continue to explain that the desired date and all conditions are reviewed and confirmed personally.
+- Real availability, a six-month reserved-date view, persistent drafts, CRM/database integration and automatic booking remain phase two and require confirmed operating rules.
+- The responsive contract keeps the summary beside the form above 1180 px, stacks it below at 1180 px and below, and changes the fields to one column at 760 px and below. The `#eventplaner` anchor must clear the sticky header, and the viewport matrix 320/390/768/1024/1180/1181/1366/1920 must remain free of page-level horizontal overflow.
+
 ## Documentation and quality
 
 After a completed stage, update `docs/PROGRESS.md`, non-trivial decisions, open questions and content provenance. Before handing over a completed implementation run formatting, `git diff --check`, typecheck, ESLint, unit/component tests, Playwright desktop/mobile, production build, metadata/robots/sitemap checks, axe and representative visual review.

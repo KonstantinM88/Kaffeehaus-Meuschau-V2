@@ -36,3 +36,29 @@ export const courtyardOptions = [
   "Nicht erforderlich",
   "Noch offen / wetterabhängig",
 ] as const;
+
+export type OccasionOption = (typeof occasionOptions)[number];
+export type DurationOption = (typeof durationOptions)[number];
+export type TechnologyOption = (typeof technologyOptions)[number];
+export type CateringOption = (typeof cateringOptions)[number];
+export type CourtyardOption = (typeof courtyardOptions)[number];
+
+export interface InquiryPlanningSelection {
+  occasion: OccasionOption | "";
+  date: string;
+  duration: DurationOption | "";
+  guests: string;
+  technology: TechnologyOption[];
+  catering: CateringOption | "";
+  courtyard: CourtyardOption | "";
+}
+
+export const emptyInquiryPlanningSelection: InquiryPlanningSelection = {
+  occasion: "",
+  date: "",
+  duration: "",
+  guests: "",
+  technology: [],
+  catering: "",
+  courtyard: "",
+};
