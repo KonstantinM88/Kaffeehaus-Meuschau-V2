@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,27 +15,27 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const paths = [
   {
-    number: "01",
     label: "Tagsüber",
     title: "Seminare & Schulungen",
     text: "Persönlich geplanter Rahmen für Schulungen, Workshops, Meetings und gemeinsames Arbeiten.",
     href: "/seminare-tagungen",
   },
   {
-    number: "02",
     label: "Abends",
     title: "Feiern & Events",
     text: "Familienfeste, persönliche Anlässe und kleinere Firmenveranstaltungen mit eigenem Charakter.",
     href: "/feiern-events",
   },
   {
-    number: "03",
     label: "Am Wochenende",
     title: "Kaffee & Genuss",
     text: "Am Wochenende ergänzt das Café die Location mit Frühstück, Brunch, Kaffee und Kuchen – für einen entspannten Start in den Tag und gemeinsame Zeit.",
     href: "/wochenendcafe",
   },
 ];
+
+// Steel factory-window panes over the hero photo; the index drives the staggered "lights on" sequence.
+const heroPanes = Array.from({ length: 12 }, (_, index) => index);
 
 const planningSteps = [
   {
@@ -68,24 +69,25 @@ export default async function HomePage() {
   return (
     <>
       <section className="home-hero">
-        <Image
-          src="/images/seminarraum-leinwand.webp"
-          alt="Visualisierte Ansicht des Seminar- und Veranstaltungsraums"
-          fill
-          loading="eager"
-          fetchPriority="high"
-          sizes="100vw"
-          className="home-hero__image"
-        />
-        <span className="visualization-label">Visualisierung</span>
-        <div className="home-hero__shade" />
-        <div className="home-hero__grid" aria-hidden="true" />
+        <div className="home-hero__window">
+          <Image
+            src="/images/seminarraum-leinwand.webp"
+            alt="Visualisierte Ansicht des Seminar- und Veranstaltungsraums"
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 900px) 100vw, 58vw"
+            className="home-hero__image"
+          />
+          <div className="home-hero__panes" aria-hidden="true">
+            {heroPanes.map((pane) => (
+              <span key={pane} style={{ "--pane": pane } as CSSProperties} />
+            ))}
+          </div>
+          <span className="visualization-label">Visualisierung</span>
+        </div>
         <div className="shell home-hero__content">
-          <p className="home-hero__location">
-            <span>Seminar- &amp; Eventlocation</span>
-            <span aria-hidden="true">·</span>
-            <span>Merseburg · Meuschau</span>
-          </p>
+          <p className="home-hero__location">Seminar- &amp; Eventlocation in Merseburg-Meuschau</p>
           <h1>
             <span>Raum für</span>
             <em>besondere Begegnungen.</em>
@@ -96,12 +98,14 @@ export default async function HomePage() {
           </p>
           <div className="home-hero__actions">
             <Link className="button button--accent" href="/anfrage">
-              Besichtigung anfragen <ArrowUpRight />
+              Besichtigung anfragen
             </Link>
             <Link className="text-link text-link--light" href="/raeume-ausstattung">
               Räume entdecken <ArrowUpRight />
             </Link>
           </div>
+        </div>
+        <div className="shell">
           <dl className="home-hero__facts" aria-label="Die wichtigsten Angaben">
             <div>
               <dt>Ausrichtung</dt>
@@ -125,7 +129,7 @@ export default async function HomePage() {
       <section className="intro-section section-pad">
         <div className="shell intro-section__grid">
           <div>
-            <span className="eyebrow">Ein Ort · drei Perspektiven</span>
+            <span className="eyebrow">Ein Ort, drei Tageszeiten</span>
             <h2>
               Mehr als ein Café.
               <br />
@@ -149,16 +153,8 @@ export default async function HomePage() {
       <section className="path-section section-pad section-pad--topless">
         <div className="shell path-grid">
           {paths.map((path) => (
-            <Link
-              className="path-card"
-              data-number={path.number}
-              href={path.href}
-              key={path.number}
-            >
-              <div>
-                <span className="path-card__number">{path.number}</span>
-                <span className="eyebrow">{path.label}</span>
-              </div>
+            <Link className="path-card" href={path.href} key={path.href}>
+              <span className="path-card__time">{path.label}</span>
               <h3>{path.title}</h3>
               <p>{path.text}</p>
               <span className="path-card__link">
@@ -212,7 +208,7 @@ export default async function HomePage() {
       <section className="audience-section section-pad">
         <div className="shell">
           <div className="section-heading">
-            <span className="eyebrow">Zwei Wege · ein Ort</span>
+            <span className="eyebrow">Zwei Wege, ein Ort</span>
             <h2>
               Für konzentrierte Tage.
               <br />

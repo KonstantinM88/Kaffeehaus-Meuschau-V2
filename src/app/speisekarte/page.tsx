@@ -15,17 +15,14 @@ export const metadata: Metadata = {
 
 const buffetFormats = [
   {
-    number: "01",
     title: "Kaffeepause",
     text: "Kaffee, kleine süße Begleiter und eine Pause, die sich passend in den Seminartag einfügt.",
   },
   {
-    number: "02",
     title: "Herzhafter Empfang",
     text: "Kleine Gerichte und unkomplizierte Häppchen für Ankommen, Austausch und kurze Pausen.",
   },
   {
-    number: "03",
     title: "Individuelles Buffet",
     text: "Umfang, Ablauf und Auswahl werden passend zu Anlass, Gästezahl und gewünschtem Rahmen geplant.",
   },
@@ -101,8 +98,7 @@ export default async function SpeisekartePage() {
           </div>
           <div className="buffet-grid">
             {buffetFormats.map((format) => (
-              <article key={format.number}>
-                <span>{format.number}</span>
+              <article key={format.title}>
                 <h3>{format.title}</h3>
                 <p>{format.text}</p>
               </article>

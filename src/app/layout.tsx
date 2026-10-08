@@ -1,9 +1,21 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WebsiteJsonLd } from "@/components/seo/structured-data";
 import { siteConfig } from "@/content/site";
 import "./globals.css";
+
+// Archivo (OFL-1.1) is self-hosted: no request to Google Fonts, one variable file for weight and width.
+const archivo = localFont({
+  src: "./fonts/archivo-variable-latin.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+  adjustFontFallback: "Arial",
+});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -41,11 +53,11 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { colorScheme: "light", themeColor: "#f3eee3" };
+export const viewport: Viewport = { colorScheme: "light", themeColor: "#1d2227" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de">
+    <html lang="de" className={archivo.variable}>
       <body>
         <WebsiteJsonLd />
         <a className="skip-link" href="#main">

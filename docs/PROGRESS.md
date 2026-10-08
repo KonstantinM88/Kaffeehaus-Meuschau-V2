@@ -201,3 +201,15 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - E2E главной закрепляет `object-position: 50% 100%` на desktop и `50% 50%` на mobile.
 
 Проверено локально под Node.js 24.21.0: Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build Next.js 16.4.0 и 19 успешных Playwright tests desktop/mobile при одном намеренном skip viewport matrix. Axe не обнаружил serious/critical нарушений. Во встроенном браузере при 1440×900 подтверждены видимые столы, стулья и пол, desktop `object-position: 50% 100%`, отсутствие horizontal overflow; при 390×844 сохранён mobile `50% 50%` без overflow. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-09 — LOFT-редизайн «Werkhalle»
+
+- `globals.css` переписан на новой системе токенов (бетон, сталь, медь), все классы, адаптивный контракт Eventplaner 1180/760 px и проверяемые E2E свойства сохранены.
+- Self-hosted Archivo variable (`src/app/fonts/`, лицензия OFL рядом) подключён через `next/font/local`; исправлен баг с `font: inherit` на `body`.
+- Hero главной: стальное окно 4×3 (mobile 3×2) с последовательным «включением света», факты вынесены в нижнюю шину; хедер и мобильное меню на стали, логотип через `mix-blend-mode: lighten`.
+- Сценарии — линия суток вместо псевдонумерации; галерейный тизер в стальной раме; финальный CTA на медной плашке; «27» как отлитая в бетоне цифра.
+- Удалены декоративные номера в мобильном меню, галерее, табах Wochenendcafé и форматах буфета; заменены надписи с middle dot на главной.
+- Поля планировщика и формы получили фиксированную высоту, чтобы date/select совпадали по высоте с новым шрифтом.
+- Fragment-переходы к секциям переведены в точный режим без smooth-анимации при активном `:target`: это сохраняет требуемый отступ Eventplaner под sticky-header после загрузки Archivo.
+
+Проверено локально под Node.js 24.21.0: Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build Next.js 16.4.0 с 20 маршрутами и 19 Playwright tests desktop/mobile при одном намеренном skip viewport matrix. Axe не обнаружил serious/critical нарушений; E2E подтвердил responsive-контракт и отсутствие horizontal overflow на покрытых маршрутах. Интерактивный визуальный обзор 1440/1024/390 px не выполнен, потому что встроенный Browser в текущей сессии недоступен. Deployment, commit, push и production publication не выполнялись.

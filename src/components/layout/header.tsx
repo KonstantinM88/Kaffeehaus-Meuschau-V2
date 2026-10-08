@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CloseIcon, MenuIcon } from "@/components/ui/icons";
+import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { mainNavigation } from "@/content/site";
 
 export function Header() {
@@ -51,8 +51,7 @@ export function Header() {
           ))}
         </nav>
         <Link className="button button--compact header-cta" href="/anfrage">
-          <span>Besichtigung anfragen</span>
-          <ArrowUpRight />
+          Besichtigung anfragen
         </Link>
         <button
           className="mobile-menu-button"
@@ -71,19 +70,18 @@ export function Header() {
         hidden={!open}
       >
         <nav className="shell mobile-nav" aria-label="Mobile Navigation">
-          {mainNavigation.map((item, index) => (
+          {mainNavigation.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
-              <span>0{index + 1}</span>
               {item.label}
             </Link>
           ))}
           <Link className="button" href="/anfrage" onClick={() => setOpen(false)}>
-            Besichtigung anfragen <ArrowUpRight />
+            Besichtigung anfragen
           </Link>
         </nav>
       </div>

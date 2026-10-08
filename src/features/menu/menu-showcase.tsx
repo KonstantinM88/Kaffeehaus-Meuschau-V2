@@ -12,7 +12,7 @@ export function MenuShowcase({ categories }: { categories: MenuCategory[] }) {
   return (
     <div className="menu-showcase">
       <div className="menu-showcase__tabs" role="tablist" aria-label="Angebotsbereiche">
-        {categories.map((category, index) => (
+        {categories.map((category) => (
           <button
             key={category.id}
             type="button"
@@ -20,7 +20,6 @@ export function MenuShowcase({ categories }: { categories: MenuCategory[] }) {
             aria-selected={active.id === category.id}
             onClick={() => setActiveId(category.id)}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
             {category.title}
           </button>
         ))}
