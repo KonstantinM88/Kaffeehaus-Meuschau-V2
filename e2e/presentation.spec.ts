@@ -285,7 +285,9 @@ test("venue visualizations use responsive WebP assets and visible disclosure", a
   }
 });
 
-test("inquiry collects the event requirements and prepares an e-mail", async ({ page }) => {
+test("inquiry submits directly through the local API without opening a mail client", async ({
+  page,
+}) => {
   await page.goto("/anfrage");
   await page.getByLabel("Anlass *").selectOption({ label: "Seminar / Schulung" });
   await page.getByLabel("Wunschtermin").fill("2027-05-12");
@@ -300,12 +302,11 @@ test("inquiry collects the event requirements and prepares an e-mail", async ({ 
   await page.getByLabel("E-Mail *").fill("max@example.test");
   await page.getByLabel(/Was dürfen wir/).fill("Wir planen eine interne Schulung im Frühjahr.");
   await page.getByLabel(/Ich stimme zu/).check();
-  await page.getByRole("button", { name: /Anfrage vorbereiten/ }).click();
-  await expect(page.getByRole("status")).toContainText("E-Mail-Programm", { timeout: 20_000 });
-  await expect(page.getByRole("link", { name: /E-Mail-Programm öffnen/ })).toHaveAttribute(
-    "href",
-    /^mailto:/
-  );
+  await page.getByRole("button", { name: /Anfrage absenden/ }).click();
+  await expect(page.getByRole("status")).toContainText("erfolgreich geprüft", {
+    timeout: 20_000,
+  });
+  await expect(page.getByRole("link", { name: /E-Mail-Programm öffnen/ })).toHaveCount(0);
 });
 
 test("representative pages have no serious accessibility violations", async ({ page }) => {

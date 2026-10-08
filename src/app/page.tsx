@@ -296,7 +296,7 @@ export default async function HomePage() {
                 Rahmenbedingungen zu Ihrem Vorhaben passen.
               </p>
               <Link className="text-link text-link--light" href="/anfrage">
-                Anfrage vorbereiten <ArrowUpRight />
+                Anfrage starten <ArrowUpRight />
               </Link>
             </div>
           </div>

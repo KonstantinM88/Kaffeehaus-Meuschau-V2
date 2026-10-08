@@ -26,7 +26,7 @@ export function Footer() {
             {siteConfig.email}
           </a>
           <Link href="/anfrage">
-            Anfrage vorbereiten <ArrowUpRight />
+            Anfrage starten <ArrowUpRight />
           </Link>
         </div>
       </div>

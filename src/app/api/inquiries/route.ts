@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
+import { deliverInquiry, InquiryDeliveryConfigurationError } from "@/lib/inquiry-delivery";
 import { inquirySchema } from "@/lib/inquiry-schema";
+
+export const runtime = "nodejs";
 
 const attempts = new Map<string, { count: number; resetAt: number }>();
 const LIMIT = 8;
@@ -45,9 +48,32 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
 
-  return NextResponse.json({
-    ok: true,
-    message:
-      "Ihre Angaben sind vollständig. Öffnen Sie jetzt Ihr E-Mail-Programm, um die Anfrage verbindlich abzusenden.",
-  });
+  try {
+    const delivery = await deliverInquiry(parsed.data);
+
+    if (delivery.status === "preview") {
+      return NextResponse.json({
+        ok: true,
+        delivery: delivery.status,
+        message:
+          "Ihre Angaben wurden erfolgreich geprüft. Die direkte Übermittlung wird vor dem öffentlichen Start freigeschaltet.",
+      });
+    }
+
+    return NextResponse.json({
+      ok: true,
+      delivery: delivery.status,
+      message:
+        "Vielen Dank. Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns persönlich bei Ihnen.",
+    });
+  } catch (error) {
+    const status = error instanceof InquiryDeliveryConfigurationError ? 503 : 502;
+    return NextResponse.json(
+      {
+        message:
+          "Die Anfrage konnte gerade nicht übermittelt werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt per E-Mail.",
+      },
+      { status }
+    );
+  }
 }

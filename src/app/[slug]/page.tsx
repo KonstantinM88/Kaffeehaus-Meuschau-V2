@@ -184,7 +184,7 @@ export default async function DynamicPage({ params }: PageProps) {
             <h1>{privacy ? "Datenschutz" : "Impressum"}</h1>
             <p>
               {privacy
-                ? "Beim Aufruf dieser Website werden keine Analyse- oder Marketing-Cookies gesetzt. Anfragen werden erst versendet, wenn Sie diese in Ihrem E-Mail-Programm bestätigen."
+                ? "Beim Aufruf dieser Website werden keine Analyse- oder Marketing-Cookies gesetzt. Beim Absenden einer Anfrage werden Ihre Angaben per E-Mail an das Kaffeehaus Meuschau übermittelt. Die Anwendung speichert die Anfrage derzeit nicht zusätzlich in einer eigenen Kundendatenbank."
                 : "Die vollständigen Angaben zum verantwortlichen Betreiber werden vor dem öffentlichen Betriebsstart ergänzt."}
             </p>
             <div className="legal-placeholder">

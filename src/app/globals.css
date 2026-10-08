@@ -2269,6 +2269,7 @@ a {
 }
 .inquiry-form {
   border: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-height) + 24px);
   padding: clamp(28px, 5vw, 58px);
   background: rgba(255, 255, 255, 0.36);
 }
@@ -2349,14 +2350,14 @@ a {
 }
 .inquiry-live-summary dt {
   color: rgba(255, 255, 255, 0.48);
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .inquiry-live-summary dd {
   margin: 7px 0 0;
   overflow-wrap: anywhere;
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   line-height: 1.4;
 }
 .inquiry-form--loading {
@@ -2367,9 +2368,11 @@ a {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
+  align-items: start;
 }
 .form-grid label {
   display: grid;
+  align-content: start;
   gap: 9px;
 }
 .form-grid label > span {
@@ -3134,7 +3137,8 @@ a {
     grid-template-columns: 1fr;
   }
   .inquiry-live-summary dl {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
   }
   .inquiry-live-summary dl > div,
   .inquiry-live-summary dl > div:nth-child(3n),
@@ -3181,6 +3185,9 @@ a {
   .event-planner-summary dl > div {
     grid-template-columns: 82px minmax(0, 1fr);
     gap: 10px;
+  }
+  .inquiry-live-summary dl {
+    grid-template-columns: 1fr;
   }
 }
 

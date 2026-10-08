@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "@/components/ui/icons";
 import {
@@ -29,36 +30,11 @@ interface InquiryDraft extends InquiryPlanningSelection {
   website: string;
 }
 
-function createMailtoLink(draft: InquiryDraft) {
-  const subject = `Veranstaltungsanfrage: ${draft.occasion}`;
-  const body = [
-    "Guten Tag,",
-    "",
-    "ich interessiere mich für eine Veranstaltung im Kaffeehaus Meuschau.",
-    "",
-    `Anlass: ${draft.occasion}`,
-    `Wunschtermin: ${draft.date || "noch offen"}`,
-    `Dauer: ${draft.duration}`,
-    `Personenzahl: ${draft.guests}`,
-    `Technik: ${draft.technology.length ? draft.technology.join(", ") : "kein Bedarf angegeben"}`,
-    `Verpflegung: ${draft.catering}`,
-    `Hofbereich: ${draft.courtyard}`,
-    "",
-    `Nachricht: ${draft.message}`,
-    "",
-    `Name: ${draft.name}`,
-    `E-Mail: ${draft.email}`,
-  ].join("\r\n");
-
-  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export function InquiryForm() {
   const searchParams = useSearchParams();
   const plannerParams = parseInquiryPlannerParams(searchParams);
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
-  const [mailtoHref, setMailtoHref] = useState("");
   const [draft, setDraft] = useState<InquiryDraft>(() => ({
     ...plannerParams.selection,
     technology: [...plannerParams.selection.technology],
@@ -73,7 +49,6 @@ export function InquiryForm() {
     setDraft((current) => ({ ...current, [key]: value }));
     if (state !== "idle") setState("idle");
     if (message) setMessage("");
-    if (mailtoHref) setMailtoHref("");
   }
 
   function toggleTechnology(option: TechnologyOption) {
@@ -89,7 +64,6 @@ export function InquiryForm() {
     event.preventDefault();
     setState("submitting");
     setMessage("");
-    setMailtoHref("");
 
     try {
       const response = await fetch("/api/inquiries", {
@@ -102,9 +76,8 @@ export function InquiryForm() {
       setState("success");
       setMessage(
         result.message ??
-          "Ihre Angaben sind vollständig. Öffnen Sie jetzt Ihr E-Mail-Programm, um die Anfrage abzusenden."
+          "Vielen Dank. Ihre Anfrage wurde erfolgreich übermittelt. Wir melden uns persönlich bei Ihnen."
       );
-      setMailtoHref(createMailtoLink(draft));
     } catch (error) {
       setState("error");
       setMessage(
@@ -328,12 +301,13 @@ export function InquiryForm() {
         />
         <span>
           Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage per E-Mail übermittelt
-          werden. Die Anfrage wird erst versendet, wenn ich sie in meinem E-Mail-Programm bestätige.
+          werden. Weitere Informationen finden Sie in unserer{" "}
+          <Link href="/datenschutz">Datenschutzerklärung</Link>.
         </span>
       </label>
       <div className="form-actions">
         <button className="button" type="submit" disabled={state === "submitting"}>
-          {state === "submitting" ? "Angaben werden geprüft …" : "Anfrage vorbereiten"}
+          {state === "submitting" ? "Anfrage wird übermittelt …" : "Anfrage absenden"}
           <ArrowUpRight />
         </button>
         <a href={`mailto:${siteConfig.email}`}>Oder direkt per E-Mail schreiben</a>
@@ -341,11 +315,6 @@ export function InquiryForm() {
       {message ? (
         <div className={`form-status form-status--${state}`} role="status" tabIndex={-1}>
           <p>{message}</p>
-          {state === "success" && mailtoHref ? (
-            <a className="button button--accent" href={mailtoHref}>
-              E-Mail-Programm öffnen <ArrowUpRight />
-            </a>
-          ) : null}
         </div>
       ) : null}
     </form>

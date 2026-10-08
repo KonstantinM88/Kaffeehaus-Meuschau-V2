@@ -6,9 +6,9 @@ These instructions apply to the complete repository. The public site is German (
 
 ## Current phase
 
-Build a presentation-ready demo for Kaffeehaus Meuschau. The demo uses local typed content and client-supplied photographs. It must not connect to a database, CRM, e-mail delivery, analytics account or production infrastructure.
+Build a presentation-ready demo for Kaffeehaus Meuschau. The demo uses local typed content and client-supplied photographs. It must not connect to a database, CRM, analytics account or production infrastructure. The inquiry API includes an explicitly authorized SMTP adapter, but local/demo configuration must remain in non-sending `preview` mode until the user supplies real mailbox credentials and requests activation.
 
-Do not deploy, publish, push, configure DNS, connect Neon, enable analytics or send real inquiries without a separate explicit user request.
+Do not deploy, publish, push, configure DNS, connect Neon, enable analytics or send real inquiries without a separate explicit user request. Never place real SMTP credentials in tracked files.
 
 ## Required reading before implementation
 
@@ -45,7 +45,7 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - Keep boundaries: `app` composes routes; `features` owns business capabilities; `components` owns neutral UI/layout; `content` owns demo data; `lib` owns shared infrastructure.
 - Prefer CSS and browser APIs over new UI or animation dependencies.
 - Demo indexing stays disabled until a separate production-readiness decision.
-- The inquiry flow may validate data through the local API and prepare a `mailto:` draft, but the application must not send or store the inquiry. Public copy must state accurately that transmission happens only after the user confirms it in their own e-mail client.
+- The inquiry flow validates data through the local API and delegates delivery to `src/lib/inquiry-delivery.ts`. `preview` validates without sending; `smtp` sends through the configured mailbox. The UI may claim successful transmission only after SMTP accepts the message. The application does not persist inquiries in a database.
 
 ## Implemented presentation state — 2026-10-06
 
@@ -53,10 +53,10 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - The homepage includes the three-step planning path `Eckdaten senden → Rahmen abstimmen → Räume kennenlernen` and a four-item FAQ preview. Only FAQ entries with status `confirmed` may appear in that preview.
 - Public copy was aligned across the homepage, editorial routes, Wochenendcafé, FAQ, inquiry page, footer, manifest, legal placeholders and not-found page. Unknown prices, hours, equipment, catering rules, accessibility and parking details remain unconfirmed and are phrased as individual coordination rather than established facts.
 - The inquiry form collects occasion, optional preferred date, duration, guest count, technology needs, catering preference, courtyard preference, name, e-mail, message and consent. Shared option lists live in `src/content/inquiry.ts`; the Zod schema must reject values outside those lists.
-- `POST /api/inquiries` performs same-origin, payload-size, rate-limit, honeypot and schema checks only. After successful validation the browser creates a prefilled e-mail to `info@kaffeehaus-meuschau.de`; there is no database persistence or server-side mail delivery.
+- `POST /api/inquiries` performs same-origin, payload-size, rate-limit, honeypot and schema checks before invoking the delivery adapter. Demo configuration uses `preview`, so no message leaves the application until real credentials are supplied and `INQUIRY_DELIVERY_MODE=smtp` is set.
 - Responsive styles cover the planning steps, FAQ preview and expanded inquiry form. End-to-end coverage checks these homepage blocks, transparent menu wording, the qualified inquiry-to-mailto flow, noindex behavior and representative axe scans on desktop and mobile.
 - Content provenance for the product-ready public voice is recorded as `S-06` in `docs/CONTENT_SOURCE_REGISTER.md`; decisions D-010 through D-012 document the homepage conversion path, public voice and mailto inquiry boundary.
-- Demo indexing remains disabled. Removing public demo wording does not authorize deployment, production publication, analytics, DNS, a database, a CRM or server-side e-mail delivery.
+- Demo indexing remains disabled. Removing public demo wording does not authorize deployment, production publication, analytics, DNS, a database, a CRM or activation of real SMTP delivery.
 
 ## Enhanced venue imagery — 2026-10-08
 

@@ -173,3 +173,23 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Добавлен E2E responsive matrix для 320, 390, 768, 1024, 1180, 1181, 1366 и 1920 px. Она проверяет anchor-offset, отсутствие page-level horizontal overflow, правильное положение сводки и симметрию первых двух полей.
 
 Проверено локально под Node.js 24.19.0: Prettier, `git diff --check`, TypeScript, ESLint, 11 unit/component tests, production build и 19 успешных Playwright tests на desktop/mobile; один дублирующий mobile-запуск viewport matrix намеренно пропущен. Axe не обнаружил serious/critical нарушений. Во встроенном браузере визуально проверены 320×800, 768×900, 1366×768 и 1920×1000. Lighthouse mobile: Performance 92, Accessibility 100, Best Practices 100, SEO 69, FCP 1,2 s, LCP 3,1 s, CLS 0; SEO ожидаемо снижен обязательным `noindex`. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — direct inquiry delivery foundation
+
+- Основная форма больше не создаёт `mailto:`-черновик: она отправляет проверенные данные непосредственно в `POST /api/inquiries` и показывает успешную передачу только после положительного результата delivery-adapter.
+- Добавлен server-only Nodemailer 10.0.16 и отдельный `src/lib/inquiry-delivery.ts`. Hostinger SMTP настроен через environment (`smtp.hostinger.com`, TLS 465 по умолчанию); адрес посетителя используется в `Reply-To`, HTML экранируется, персональные данные не логируются.
+- Безопасный режим `INQUIRY_DELIVERY_MODE=preview` валидирует полный запрос без SMTP-соединения. `.env.local` заполнен demo placeholders и исключён из Git; `.env.example` документирует все необходимые значения. Реальный режим включается только после замены параметров и установки `INQUIRY_DELIVERY_MODE=smtp`.
+- Сохранены ограничения origin, payload size, rate limit, honeypot и Zod. БД, CRM, persistent drafts и автоматическое бронирование не добавлялись.
+- Обновлены consent/privacy copy, CTA и E2E: посетителю больше не предлагается обязательный переход в почтовую программу; обычный e-mail остаётся альтернативным каналом связи.
+
+Проверено локально под Node.js 24.21.0: production build, TypeScript, ESLint, 13 unit/component tests, 19 успешных Playwright tests desktop/mobile и один намеренный skip viewport matrix. Axe не обнаружил serious/critical нарушений. Тестовый POST вернул `delivery: preview`; SMTP-соединение и реальная отправка не выполнялись. Во встроенном браузере проверены desktop 1440×1000, mobile 390×844 и итоговый status после формы. Lighthouse mobile для `/anfrage`: Performance 86, Accessibility 100, Best Practices 100, SEO 69, FCP 0,9 s, LCP 2,9 s, CLS 0; SEO ожидаемо снижен обязательным `noindex`. `npm audit --omit=dev`: 0 vulnerabilities. Deployment, commit, push и production publication не выполнялись.
+
+## 2026-10-08 — stable Next.js 16.4 update
+
+- Next.js и `eslint-config-next` обновлены синхронно с 16.3.8 до стабильной 16.4.0; React / React DOM сохранены на актуальной 19.3.0.
+- Playwright обновлён с 1.63.0 до 1.64.0, установлен соответствующий Chromium 156 для локального E2E.
+- Cache Components, Partial Prefetching и experimental-флаги 16.4 не включались: это отдельная архитектурная миграция, а не безопасное dependency-only обновление существующего приложения.
+- TypeScript 7, ESLint 10, jsdom 30 и `@testing-library/jest-dom` 7 оставлены вне этого этапа как major-миграции без найденной production-необходимости.
+- Production dependency audit чистый. Полный audit по-прежнему показывает 5 high только в ESLint dev-цепочке из-за `braces 3.0.3`; исправленного релиза нет, а `npm audit fix --force` предлагает несовместимый откат `eslint-config-next` до 14.2.35 и не применялся.
+
+Проверено локально под Node.js 24.21.0: Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build Next.js 16.4.0 с 20 маршрутами и 19 успешных Playwright tests desktop/mobile при одном намеренном skip viewport matrix. Axe не обнаружил serious/critical нарушений. Во встроенном браузере проверены главная на desktop и `/anfrage` при 390×844: интерфейс загружается, форма доступна и горизонтального overflow нет. Deployment, commit, push и production publication не выполнялись.
