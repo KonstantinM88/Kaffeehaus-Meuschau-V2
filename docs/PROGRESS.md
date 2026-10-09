@@ -222,3 +222,12 @@ Planned milestone: German responsive presentation demo using the six approved ve
 - Все эффекты — CSS scroll-driven animations без JS; отключаются при `prefers-reduced-motion` и в браузерах без поддержки.
 
 Проверено локально под Node.js 24.21.0: чистый `npm ci`, Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build Next.js 16.4.0 с 20 маршрутами и 19 Playwright tests desktop/mobile при одном намеренном skip viewport matrix. Axe не обнаружил serious/critical нарушений; E2E подтвердил отсутствие horizontal overflow на покрытых маршрутах. Все публичные маршруты и служебные endpoints отвечают 200, Rundgang строится из всех шести `galleryImages` и сохраняет disclosure-надписи, а CSS содержит `prefers-reduced-motion`/`@supports` guards. Интерактивный покадровый обзор прокрутки 1440×900 и 390×844, reduced-motion и Firefox fallback не выполнен, потому что встроенный Browser в текущей сессии недоступен. Deployment, push и production publication не выполнялись.
+
+## 2026-10-09 — исправление «шага сквозь окно» для ноутбуков и телефонов
+
+- Удержание и раскрытие окна hero включаются с высоты окна 500 px (раньше 700 px); hero-типографика и отступы масштабируются по `svh`.
+- Запасной вариант для очень низких окон больше не смещает переплёт относительно фото.
+- Мобильный сценарий до 900 px: закреплённое окно раскрывается на весь экран, текст hero проходит поверх зала; Rundgang закреплён и на телефоне.
+- Целевые размеры визуальной проверки: 1920×1080, 1440×900, 1350×600, 1280×620, 1024×700 и 390×844.
+
+Проверено локально: Prettier, `git diff --check`, TypeScript, ESLint, 13 unit/component tests, production build и 19 Playwright tests desktop/mobile при одном намеренном skip; axe не обнаружил serious/critical нарушений. Интерактивный визуальный обзор целевых размеров, прокрутки и reduced-motion не выполнен, потому что расширение Browser и native host в текущей среде недоступны; по явному решению пользователя работа продолжена без этого sign-off.

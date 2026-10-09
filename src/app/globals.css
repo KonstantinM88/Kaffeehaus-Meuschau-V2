@@ -423,7 +423,7 @@ a {
 /* The stage is the visible first screen. The photo layer covers the whole stage and is cut to the
    window rectangle with clip-path, so the window can later open to the full room. */
 .home-hero__stage {
-  --rail: 104px;
+  --rail: clamp(78px, 12svh, 104px);
   --win-top: clamp(28px, 3.4vw, 48px);
   --win-side: calc((100% - var(--shell)) / 2);
   --win-left: calc((100% - var(--shell)) / 2 + var(--shell) * 0.5);
@@ -494,13 +494,13 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-block: clamp(56px, 7vh, 96px);
+  padding-block: clamp(24px, 5svh, 96px);
 }
 .home-hero__content > * {
   max-width: calc(var(--shell) * 0.5 - 56px);
 }
 .home-hero__location {
-  margin: 0 0 28px;
+  margin: 0 0 clamp(12px, 3svh, 28px);
   color: var(--kupfer);
   font-size: 1rem;
   font-weight: 600;
@@ -509,7 +509,7 @@ a {
 }
 .home-hero h1 {
   margin: 0;
-  font-size: clamp(2.5rem, 4.55vw, 4.4rem);
+  font-size: clamp(2.3rem, min(4.55vw, 8.6svh), 4.4rem);
   font-weight: 640;
   letter-spacing: -0.035em;
   line-height: 0.95;
@@ -520,7 +520,7 @@ a {
   font-style: normal;
 }
 .home-hero__lead {
-  margin: 32px 0 0;
+  margin: clamp(14px, 3.4svh, 32px) 0 0;
   color: var(--on-dark-muted);
   font-size: clamp(1.02rem, 1.2vw, 1.15rem);
   line-height: 1.65;
@@ -530,7 +530,7 @@ a {
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 30px;
-  margin-top: 38px;
+  margin-top: clamp(18px, 4svh, 38px);
 }
 .home-hero__facts {
   display: grid;
@@ -542,7 +542,7 @@ a {
 }
 .home-hero__facts > div {
   min-width: 0;
-  padding: 18px 24px;
+  padding: clamp(10px, 2svh, 18px) 24px;
   border-left: 1px solid var(--line-dark);
 }
 .home-hero__facts > div:first-child {
@@ -3265,9 +3265,9 @@ a {
     }
 
     /* --- Hero: stepping through the window into the hall ---
-       Desktop: the first screen holds still for a short stretch while the steel frame swings
-       out of view and the window opens onto the whole room. */
-    @media (min-width: 901px) and (min-height: 700px) {
+       Desktop/laptop: the first screen holds still for a short stretch while the steel frame
+       swings out of view and the window opens onto the whole room. */
+    @media (min-width: 901px) and (min-height: 500px) {
       .home-hero {
         height: calc(100svh - var(--header-height) + 90svh);
       }
@@ -3317,8 +3317,8 @@ a {
         clip-path: inset(0 -100vmax);
       }
     }
-    /* Smaller screens: no hold, the window simply opens up as the hero leaves. */
-    @media (max-width: 900px), (max-height: 699px) {
+    /* Very short desktop windows: no hold, the frame fades as the hero leaves. */
+    @media (min-width: 901px) and (max-height: 499px) {
       .home-hero {
         view-timeline: --hero block;
       }
@@ -3328,9 +3328,78 @@ a {
         animation-range: exit 0% exit 100%;
       }
       .home-hero__panes {
-        animation: motion-frame-open linear both;
+        animation: motion-fade-out linear both;
         animation-timeline: --hero;
-        animation-range: exit 0% exit 85%;
+        animation-range: exit 0% exit 70%;
+      }
+    }
+    /* Phones and tablets: the window stays pinned under the header while the copy rises over it;
+       on the way the frame swings out and the window opens to a full-screen view of the hall. */
+    @media (max-width: 900px) {
+      .home-hero__stage {
+        --m-gap: calc((100% - var(--shell)) / 2);
+        --m-win: min(100vw - 32px, 52svh);
+        overflow: clip;
+      }
+      .home-hero__window {
+        position: sticky;
+        top: var(--header-height);
+        width: 100%;
+        height: calc(100svh - var(--header-height));
+        margin: 0;
+        aspect-ratio: auto;
+        clip-path: inset(16px var(--m-gap) calc(100% - 16px - var(--m-win)) var(--m-gap));
+        animation: motion-window-open linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 1svh 34svh;
+      }
+      .home-hero__window::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(29, 34, 39, 0.35) 0%,
+          rgba(29, 34, 39, 0.82) 45%,
+          rgba(29, 34, 39, 0.9) 100%
+        );
+        content: "";
+        opacity: 0;
+        animation: motion-shade-in linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 8svh 40svh;
+      }
+      .home-hero__image {
+        animation: motion-hero-zoom linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0svh 80svh;
+      }
+      .home-hero__panes {
+        top: 16px;
+        right: var(--m-gap);
+        bottom: auto;
+        left: var(--m-gap);
+        height: var(--m-win);
+        transform-origin: 50% 50%;
+        animation: motion-frame-open linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 1svh 26svh;
+      }
+      .home-hero__window .visualization-label {
+        top: 28px;
+        right: calc(var(--m-gap) + 12px);
+        bottom: auto;
+      }
+      .home-hero__content {
+        margin-top: calc(var(--m-win) + 16px - (100svh - var(--header-height)));
+        padding-top: 30px;
+      }
+      .home-hero__content {
+        text-shadow: 0 1px 18px rgba(29, 34, 39, 0.55);
+      }
+      .home-hero__stage > .shell:last-child {
+        background: var(--stahl);
+        box-shadow: 0 0 0 100vmax var(--stahl);
+        clip-path: inset(0 -100vmax);
       }
     }
 
@@ -3364,7 +3433,7 @@ a {
     .inquiry-section__intro h2 {
       animation: motion-stencil linear both;
       animation-timeline: view();
-      animation-range: entry 10% cover 32%;
+      animation-range: entry 0% entry 100%;
     }
 
     /* --- The day line draws itself; markers light up as it passes --- */
@@ -3475,61 +3544,70 @@ a {
     }
 
     /* --- Rundgang: vertical scroll becomes a walk through the rooms --- */
-    @media (min-width: 761px) {
+    .gallery-tour {
+      height: 340svh;
+      view-timeline: --tour block;
+    }
+    .gallery-tour__viewport {
+      position: sticky;
+      top: var(--header-height);
+      display: flex;
+      height: calc(100svh - var(--header-height));
+      flex-direction: column;
+      justify-content: center;
+      gap: 26px;
+      overflow: clip;
+      container-type: inline-size;
+      scroll-snap-type: none;
+    }
+    .gallery-tour__track {
+      padding-inline: calc((100cqw - var(--shell)) / 2);
+      animation: motion-tour-x linear both;
+      animation-timeline: --tour;
+      animation-range: contain 4% contain 96%;
+    }
+    .gallery-tour figure {
+      width: auto;
+      height: min(64svh, 620px);
+    }
+    .gallery-tour__frame img {
+      scale: 1.18;
+      animation: motion-tour-depth linear both;
+      animation-timeline: --tour;
+      animation-range: contain 0% contain 100%;
+    }
+    .gallery-tour__progress {
+      display: block;
+      width: var(--shell);
+      height: 2px;
+      margin-inline: auto;
+      background: var(--line);
+    }
+    .gallery-tour__progress span {
+      display: block;
+      height: 100%;
+      background: var(--kupfer-tief);
+      transform-origin: left center;
+      animation: motion-grow-x linear both;
+      animation-timeline: --tour;
+      animation-range: contain 4% contain 96%;
+    }
+
+    /* Phones: the same walk, with panes sized to the narrow screen. */
+    @media (max-width: 760px) {
       .gallery-tour {
-        height: 340svh;
-        view-timeline: --tour block;
+        height: 300svh;
       }
       .gallery-tour__viewport {
-        position: sticky;
-        top: var(--header-height);
-        display: flex;
-        height: calc(100svh - var(--header-height));
-        flex-direction: column;
-        justify-content: center;
-        gap: 26px;
-        overflow: clip;
-        container-type: inline-size;
-        scroll-snap-type: none;
-      }
-      .gallery-tour__track {
-        padding-inline: calc((100cqw - var(--shell)) / 2);
-        animation: motion-tour-x linear both;
-        animation-timeline: --tour;
-        animation-range: contain 4% contain 96%;
+        gap: 20px;
       }
       .gallery-tour figure {
-        width: auto;
-        height: min(64svh, 620px);
+        height: min(62svh, calc((100vw - 48px) * 1.25));
+        aspect-ratio: 4 / 5;
       }
-      .gallery-tour__frame img {
-        scale: 1.18;
-        animation: motion-tour-depth linear both;
-        animation-timeline: --tour;
-        animation-range: contain 0% contain 100%;
-      }
-      .gallery-tour__progress {
-        display: block;
-        width: var(--shell);
-        height: 2px;
-        margin-inline: auto;
-        background: var(--line);
-      }
-      .gallery-tour__progress span {
-        display: block;
-        height: 100%;
-        background: var(--kupfer-tief);
-        transform-origin: left center;
-        animation: motion-grow-x linear both;
-        animation-timeline: --tour;
-        animation-range: contain 4% contain 96%;
-      }
-    }
-    /* Phones keep the swipe strip; panes ease into focus as they reach the centre. */
-    @media (max-width: 760px) {
-      .gallery-tour figure {
-        animation: motion-pane-focus linear both;
-        animation-timeline: view(inline);
+      .gallery-tour figcaption {
+        padding: 36px 14px 12px;
+        font-size: 0.875rem;
       }
     }
 
@@ -3609,6 +3687,16 @@ a {
 @keyframes motion-window-open {
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes motion-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes motion-shade-in {
+  to {
+    opacity: 1;
   }
 }
 @keyframes motion-shade-lift {
@@ -3707,21 +3795,6 @@ a {
   }
   to {
     translate: 6% 0;
-  }
-}
-@keyframes motion-pane-focus {
-  entry 0% {
-    scale: 0.9;
-    opacity: 0.55;
-  }
-  entry 100%,
-  exit 0% {
-    scale: 1;
-    opacity: 1;
-  }
-  exit 100% {
-    scale: 0.9;
-    opacity: 0.55;
   }
 }
 @keyframes motion-pour {
