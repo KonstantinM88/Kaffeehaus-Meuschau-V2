@@ -138,7 +138,6 @@ a {
 .menu-section,
 .inquiry-live-summary,
 .site-footer,
-.gallery-teaser__grid,
 .path-card:first-child {
   --focus: var(--kupfer-hell);
 }
@@ -418,24 +417,29 @@ a {
 /* ---------- Home hero: the steel window ---------- */
 
 .home-hero {
+  background: var(--stahl);
+  color: var(--on-dark);
+}
+/* The stage is the visible first screen. The photo layer covers the whole stage and is cut to the
+   window rectangle with clip-path, so the window can later open to the full room. */
+.home-hero__stage {
   --rail: 104px;
+  --win-top: clamp(28px, 3.4vw, 48px);
+  --win-side: calc((100% - var(--shell)) / 2);
+  --win-left: calc((100% - var(--shell)) / 2 + var(--shell) * 0.5);
   position: relative;
   display: grid;
   min-height: calc(100svh - var(--header-height));
   grid-template-rows: 1fr auto;
   overflow: hidden;
-  background: var(--stahl);
-  color: var(--on-dark);
   isolation: isolate;
 }
 .home-hero__window {
   position: absolute;
-  top: clamp(28px, 3.4vw, 48px);
-  right: calc((100% - var(--shell)) / 2);
-  bottom: var(--rail);
-  left: calc((100% - var(--shell)) / 2 + var(--shell) * 0.5);
+  inset: 0;
   overflow: hidden;
   background: var(--stahl-frame);
+  clip-path: inset(var(--win-top) var(--win-side) var(--rail) var(--win-left));
 }
 .home-hero__image {
   object-fit: cover;
@@ -444,7 +448,10 @@ a {
 .home-hero__panes {
   position: absolute;
   z-index: 1;
-  inset: 0;
+  top: var(--win-top);
+  right: var(--win-side);
+  bottom: var(--rail);
+  left: var(--win-left);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -474,8 +481,12 @@ a {
 }
 .home-hero__window .visualization-label {
   top: auto;
-  right: 18px;
-  bottom: 18px;
+  right: calc(var(--win-side) + 14px);
+  bottom: calc(var(--rail) + 14px);
+}
+.home-hero__stage > .shell:last-child {
+  position: relative;
+  z-index: 2;
 }
 .home-hero__content {
   position: relative;
@@ -1397,52 +1408,68 @@ a {
   line-height: 1.55;
 }
 
-/* ---------- Gallery teaser: the window motif, second and last time ---------- */
+/* ---------- Gallery teaser: Rundgang ----------
+ * Base = native swipe strip of framed panes (also the fallback without scroll-driven animations).
+ * The pinned horizontal walk lives in the Motion section. */
 
-.gallery-teaser__grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr 0.9fr;
-  grid-template-rows: 270px 270px;
-  gap: var(--mullion);
-  border-radius: var(--radius);
-  background: var(--stahl-frame);
-  padding: var(--mullion);
+.gallery-tour__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: calc((100% - var(--shell)) / 2);
+  scrollbar-width: none;
 }
-.gallery-teaser figure {
+.gallery-tour__viewport::-webkit-scrollbar {
+  display: none;
+}
+.gallery-tour__track {
+  display: flex;
+  width: max-content;
+  padding-inline: calc((100vw - var(--shell)) / 2);
+}
+.gallery-tour figure {
   position: relative;
+  flex: none;
+  width: min(82vw, 600px);
   margin: 0;
-  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: var(--mullion) solid var(--stahl-frame);
   background: var(--stahl);
+  scroll-snap-align: start;
 }
-.gallery-teaser figure.is-large {
-  grid-row: 1 / 3;
+.gallery-tour figure + figure {
+  margin-left: calc(var(--mullion) * -1);
 }
-.gallery-teaser figure:last-child {
-  grid-column: 2 / 4;
+.gallery-tour__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
-.gallery-teaser img {
+.gallery-tour__frame img {
   object-fit: cover;
-  transition: transform 0.8s ease;
 }
 @media (min-width: 761px) {
   .gallery-teaser figure.is-courtyard img {
     object-position: center bottom;
   }
 }
-.gallery-teaser figure:hover img {
-  transform: scale(1.03);
-}
-.gallery-teaser figcaption {
+.gallery-tour figcaption {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 40px 18px 14px;
-  background: linear-gradient(transparent, rgba(29, 34, 39, 0.86));
+  padding: 48px 20px 16px;
+  background: linear-gradient(transparent, rgba(29, 34, 39, 0.88));
   color: var(--on-dark);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 500;
   line-height: 1.4;
+}
+.gallery-tour__progress {
+  display: none;
+}
+.gallery-tour__viewport:focus-visible {
+  outline-offset: -3px;
 }
 
 /* Visualisation disclosure: always visible, small steel chip */
@@ -2699,8 +2726,11 @@ a {
 
 /* Hero: window moves above the copy */
 @media (max-width: 900px) {
-  .home-hero {
-    --rail: auto;
+  .home-hero__stage {
+    --rail: 0px;
+    --win-top: 0px;
+    --win-side: 0px;
+    --win-left: 0px;
     min-height: 0;
     grid-template-rows: auto auto auto;
   }
@@ -2710,6 +2740,7 @@ a {
     width: var(--shell);
     margin: 20px auto 0;
     aspect-ratio: 4 / 3;
+    clip-path: none;
   }
   .home-hero__panes {
     grid-template-columns: repeat(3, 1fr);
@@ -2966,17 +2997,6 @@ a {
     grid-template-columns: 92px minmax(0, 1fr);
     padding: 13px 0;
   }
-  .gallery-teaser__grid {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-  }
-  .gallery-teaser figure,
-  .gallery-teaser figure.is-large,
-  .gallery-teaser figure:last-child {
-    grid-row: auto;
-    grid-column: auto;
-    min-height: 280px;
-  }
   .home-faq__grid {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -3212,5 +3232,511 @@ a {
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================================================================
+ * Scroll motion — "Ein Gang durch die Halle" (2026-10-09)
+ *
+ * Every effect is scrubbed by scroll position (CSS scroll-driven animations), so it runs
+ * on the compositor, plays backwards when the visitor scrolls back and needs no JavaScript.
+ * The story: step through the steel window, follow the day line, walk through the rooms,
+ * watch the opening year fill with copper. Without support (or with reduced motion) the
+ * page stays exactly as designed above.
+ * Only transform-family properties, opacity and clip-path animate; layout never moves, so the
+ * event planner geometry contract is untouched.
+ * ===================================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* --- Reading progress: a copper line under the header --- */
+    .site-header::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      background: var(--kupfer);
+      content: "";
+      transform-origin: left center;
+      scale: 0 1;
+      animation: motion-grow-x linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* --- Hero: stepping through the window into the hall ---
+       Desktop: the first screen holds still for a short stretch while the steel frame swings
+       out of view and the window opens onto the whole room. */
+    @media (min-width: 901px) and (min-height: 700px) {
+      .home-hero {
+        height: calc(100svh - var(--header-height) + 90svh);
+      }
+      .home-hero__stage {
+        position: sticky;
+        top: var(--header-height);
+        height: calc(100svh - var(--header-height));
+      }
+      .home-hero__window {
+        animation: motion-window-open linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 6svh 72svh;
+      }
+      .home-hero__window::after {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(29, 34, 39, 0.9) 0%,
+          rgba(29, 34, 39, 0.55) 42%,
+          rgba(29, 34, 39, 0) 70%
+        );
+        content: "";
+        animation: motion-shade-lift linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 30svh 90svh;
+      }
+      .home-hero__image {
+        animation: motion-hero-zoom linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0svh 90svh;
+      }
+      .home-hero__panes {
+        transform-origin: 50% 50%;
+        animation: motion-frame-open linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 4svh 58svh;
+      }
+      .home-hero__content {
+        animation: motion-drift-up linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 2svh 48svh;
+      }
+      .home-hero__stage > .shell:last-child {
+        background: var(--stahl);
+        box-shadow: 0 0 0 100vmax var(--stahl);
+        clip-path: inset(0 -100vmax);
+      }
+    }
+    /* Smaller screens: no hold, the window simply opens up as the hero leaves. */
+    @media (max-width: 900px), (max-height: 699px) {
+      .home-hero {
+        view-timeline: --hero block;
+      }
+      .home-hero__image {
+        animation: motion-hero-zoom linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 100%;
+      }
+      .home-hero__panes {
+        animation: motion-frame-open linear both;
+        animation-timeline: --hero;
+        animation-range: exit 0% exit 85%;
+      }
+    }
+
+    /* --- Inner page heroes: the room recedes as you scroll on --- */
+    .page-hero {
+      view-timeline: --page-hero block;
+    }
+    .page-hero__image {
+      animation: motion-hero-zoom linear both;
+      animation-timeline: --page-hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .page-hero__content {
+      animation: motion-drift-up linear both;
+      animation-timeline: --page-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    /* --- Headlines appear like a stencil being sprayed, left to right --- */
+    .intro-section h2,
+    .section-heading h2,
+    .home-menu-preview__heading h2,
+    .home-faq h2,
+    .opening-section h2,
+    .contact-band h2,
+    .feature-story h2,
+    .editorial-section__copy h2,
+    .cafe-menu-section__heading h2,
+    .buffet-section__heading h2,
+    .faq-layout h2,
+    .inquiry-section__intro h2 {
+      animation: motion-stencil linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 32%;
+    }
+
+    /* --- The day line draws itself; markers light up as it passes --- */
+    .path-grid {
+      view-timeline: --day block;
+    }
+    .path-grid::after {
+      position: absolute;
+      top: -2px;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--kupfer);
+      content: "";
+      transform-origin: left center;
+      animation: motion-grow-x linear both;
+      animation-timeline: --day;
+      animation-range: cover 16% cover 46%;
+    }
+    .path-card:not(:first-child)::before {
+      animation: motion-marker linear both;
+      animation-timeline: --day;
+    }
+    .path-card:nth-child(2)::before {
+      animation-range: cover 27% cover 29%;
+    }
+    .path-card:nth-child(3)::before {
+      animation-range: cover 37% cover 39%;
+    }
+    .path-card h3 {
+      animation: motion-rise linear both;
+      animation-timeline: --day;
+      animation-range: cover 14% cover 40%;
+    }
+    .path-card:nth-child(2) h3 {
+      animation-range: cover 20% cover 44%;
+    }
+    .path-card:nth-child(3) h3 {
+      animation-range: cover 26% cover 48%;
+    }
+
+    /* --- Photos open like an aperture, then drift with depth --- */
+    .feature-story__media img,
+    .audience-card--image img,
+    .editorial-section__media img,
+    .gallery-card__image img {
+      scale: 1.14;
+      animation:
+        motion-aperture linear both,
+        motion-parallax-y linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        entry 0% cover 42%,
+        cover 0% cover 100%;
+    }
+    .menu-page-hero__media {
+      animation: motion-float linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* --- Menu cards slide up in a short cascade --- */
+    .home-menu-preview__card {
+      animation: motion-rise-card linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .home-menu-preview__card:nth-child(2) {
+      animation-range: entry 10% entry 95%;
+    }
+    .home-menu-preview__card:nth-child(3) {
+      animation-range: entry 20% cover 30%;
+    }
+
+    /* --- Planning: each step fills with copper in order --- */
+    .planning-grid li:first-child {
+      border-top-color: var(--line-dark);
+    }
+    .planning-grid li::after {
+      position: absolute;
+      top: -2px;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--kupfer);
+      content: "";
+      transform-origin: left center;
+      animation: motion-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 32%;
+    }
+    .planning-grid li:nth-child(2)::after {
+      animation-range: cover 26% cover 40%;
+    }
+    .planning-grid li:nth-child(3)::after {
+      animation-range: cover 34% cover 48%;
+    }
+    .planning-grid li > span {
+      animation: motion-light-number linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 32%;
+    }
+    .planning-grid li:nth-child(2) > span {
+      animation-range: cover 26% cover 40%;
+    }
+    .planning-grid li:nth-child(3) > span {
+      animation-range: cover 34% cover 48%;
+    }
+
+    /* --- Rundgang: vertical scroll becomes a walk through the rooms --- */
+    @media (min-width: 761px) {
+      .gallery-tour {
+        height: 340svh;
+        view-timeline: --tour block;
+      }
+      .gallery-tour__viewport {
+        position: sticky;
+        top: var(--header-height);
+        display: flex;
+        height: calc(100svh - var(--header-height));
+        flex-direction: column;
+        justify-content: center;
+        gap: 26px;
+        overflow: clip;
+        container-type: inline-size;
+        scroll-snap-type: none;
+      }
+      .gallery-tour__track {
+        padding-inline: calc((100cqw - var(--shell)) / 2);
+        animation: motion-tour-x linear both;
+        animation-timeline: --tour;
+        animation-range: contain 4% contain 96%;
+      }
+      .gallery-tour figure {
+        width: auto;
+        height: min(64svh, 620px);
+      }
+      .gallery-tour__frame img {
+        scale: 1.18;
+        animation: motion-tour-depth linear both;
+        animation-timeline: --tour;
+        animation-range: contain 0% contain 100%;
+      }
+      .gallery-tour__progress {
+        display: block;
+        width: var(--shell);
+        height: 2px;
+        margin-inline: auto;
+        background: var(--line);
+      }
+      .gallery-tour__progress span {
+        display: block;
+        height: 100%;
+        background: var(--kupfer-tief);
+        transform-origin: left center;
+        animation: motion-grow-x linear both;
+        animation-timeline: --tour;
+        animation-range: contain 4% contain 96%;
+      }
+    }
+    /* Phones keep the swipe strip; panes ease into focus as they reach the centre. */
+    @media (max-width: 760px) {
+      .gallery-tour figure {
+        animation: motion-pane-focus linear both;
+        animation-timeline: view(inline);
+      }
+    }
+
+    /* --- The opening year fills with copper from the bottom --- */
+    .opening-section__year {
+      background: linear-gradient(to top, var(--kupfer) 50%, var(--beton-deep) 50%) 0 0 / 100% 200%
+        no-repeat;
+      color: transparent;
+      text-shadow: none;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: motion-pour linear both;
+      animation-timeline: view();
+      animation-range: entry 35% cover 58%;
+    }
+
+    /* --- Closing call to action: the copper sheet unrolls --- */
+    .contact-band {
+      animation: motion-unroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+
+    @media (max-width: 760px) {
+      /* The day line runs vertically on phones. */
+      .path-grid::after {
+        top: 0;
+        right: auto;
+        bottom: 0;
+        left: -2px;
+        width: 2px;
+        height: auto;
+        transform-origin: center top;
+        animation-name: motion-grow-y;
+        animation-range: cover 18% cover 72%;
+      }
+      .path-card:not(:first-child)::before,
+      .path-card h3,
+      .path-card:nth-child(n) h3 {
+        animation-timeline: view();
+        animation-range: entry 70% cover 40%;
+      }
+      .path-card:not(:first-child)::before {
+        animation-range: cover 38% cover 42%;
+      }
+      .planning-grid li::after,
+      .planning-grid li > span,
+      .planning-grid li:nth-child(n)::after,
+      .planning-grid li:nth-child(n) > span {
+        animation-range: entry 80% cover 42%;
+      }
+    }
+  }
+}
+
+@keyframes motion-grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes motion-grow-y {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes motion-hero-zoom {
+  to {
+    scale: 1.14;
+  }
+}
+@keyframes motion-window-open {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes motion-shade-lift {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes motion-frame-open {
+  to {
+    opacity: 0;
+    scale: 1.45;
+  }
+}
+@keyframes motion-drift-up {
+  to {
+    opacity: 0;
+    translate: 0 -12vh;
+  }
+}
+@keyframes motion-stencil {
+  from {
+    clip-path: inset(-0.2em 100% -0.2em 0);
+    translate: -0.35em 0;
+  }
+  to {
+    clip-path: inset(-0.2em -0.2em -0.2em 0);
+    translate: 0 0;
+  }
+}
+@keyframes motion-marker {
+  to {
+    border-color: var(--kupfer);
+    background-color: var(--kupfer);
+    scale: 1.25;
+  }
+}
+@keyframes motion-rise {
+  from {
+    translate: 0 28px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes motion-rise-card {
+  from {
+    translate: 0 72px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes motion-aperture {
+  from {
+    clip-path: inset(17% 17% 17% 17%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes motion-parallax-y {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+@keyframes motion-float {
+  from {
+    translate: 0 6%;
+  }
+  to {
+    translate: 0 -6%;
+  }
+}
+@keyframes motion-light-number {
+  from {
+    color: var(--on-dark-muted);
+  }
+  to {
+    color: var(--kupfer);
+  }
+}
+@keyframes motion-tour-x {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: calc(-100% + 100cqw) 0;
+  }
+}
+@keyframes motion-tour-depth {
+  from {
+    translate: -6% 0;
+  }
+  to {
+    translate: 6% 0;
+  }
+}
+@keyframes motion-pane-focus {
+  entry 0% {
+    scale: 0.9;
+    opacity: 0.55;
+  }
+  entry 100%,
+  exit 0% {
+    scale: 1;
+    opacity: 1;
+  }
+  exit 100% {
+    scale: 0.9;
+    opacity: 0.55;
+  }
+}
+@keyframes motion-pour {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 100%;
+  }
+}
+@keyframes motion-unroll {
+  from {
+    clip-path: inset(0 9% 0 9%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }

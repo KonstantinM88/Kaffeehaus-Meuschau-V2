@@ -69,60 +69,64 @@ export default async function HomePage() {
   return (
     <>
       <section className="home-hero">
-        <div className="home-hero__window">
-          <Image
-            src="/images/seminarraum-leinwand.webp"
-            alt="Visualisierte Ansicht des Seminar- und Veranstaltungsraums"
-            fill
-            loading="eager"
-            fetchPriority="high"
-            sizes="(max-width: 900px) 100vw, 58vw"
-            className="home-hero__image"
-          />
-          <div className="home-hero__panes" aria-hidden="true">
-            {heroPanes.map((pane) => (
-              <span key={pane} style={{ "--pane": pane } as CSSProperties} />
-            ))}
+        <div className="home-hero__stage">
+          <div className="home-hero__window">
+            <Image
+              src="/images/seminarraum-leinwand.webp"
+              alt="Visualisierte Ansicht des Seminar- und Veranstaltungsraums"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="100vw"
+              className="home-hero__image"
+            />
+            <div className="home-hero__panes" aria-hidden="true">
+              {heroPanes.map((pane) => (
+                <span key={pane} style={{ "--pane": pane } as CSSProperties} />
+              ))}
+            </div>
+            <span className="visualization-label">Visualisierung</span>
           </div>
-          <span className="visualization-label">Visualisierung</span>
-        </div>
-        <div className="shell home-hero__content">
-          <p className="home-hero__location">Seminar- &amp; Eventlocation in Merseburg-Meuschau</p>
-          <h1>
-            <span>Raum für</span>
-            <em>besondere Begegnungen.</em>
-          </h1>
-          <p className="home-hero__lead">
-            Eine eigenständige Location für Unternehmen, Vereine, Bildungsträger, Familien und
-            private Gastgeber – persönlich geplant für den jeweiligen Anlass.
-          </p>
-          <div className="home-hero__actions">
-            <Link className="button button--accent" href="/anfrage">
-              Besichtigung anfragen
-            </Link>
-            <Link className="text-link text-link--light" href="/raeume-ausstattung">
-              Räume entdecken <ArrowUpRight />
-            </Link>
+          <div className="shell home-hero__content">
+            <p className="home-hero__location">
+              Seminar- &amp; Eventlocation in Merseburg-Meuschau
+            </p>
+            <h1>
+              <span>Raum für</span>
+              <em>besondere Begegnungen.</em>
+            </h1>
+            <p className="home-hero__lead">
+              Eine eigenständige Location für Unternehmen, Vereine, Bildungsträger, Familien und
+              private Gastgeber – persönlich geplant für den jeweiligen Anlass.
+            </p>
+            <div className="home-hero__actions">
+              <Link className="button button--accent" href="/anfrage">
+                Besichtigung anfragen
+              </Link>
+              <Link className="text-link text-link--light" href="/raeume-ausstattung">
+                Räume entdecken <ArrowUpRight />
+              </Link>
+            </div>
           </div>
-        </div>
-        <div className="shell">
-          <dl className="home-hero__facts" aria-label="Die wichtigsten Angaben">
-            <div>
-              <dt>Ausrichtung</dt>
-              <dd>Seminare &amp; Events</dd>
-            </div>
-            <div>
-              <dt>Kapazität</dt>
-              <dd>
-                <strong>60–75 Personen</strong>
-                <span> + Hofbereich</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Veranstaltungen ab</dt>
-              <dd>{siteConfig.plannedOpening}</dd>
-            </div>
-          </dl>
+          <div className="shell">
+            <dl className="home-hero__facts" aria-label="Die wichtigsten Angaben">
+              <div>
+                <dt>Ausrichtung</dt>
+                <dd>Seminare &amp; Events</dd>
+              </div>
+              <div>
+                <dt>Kapazität</dt>
+                <dd>
+                  <strong>60–75 Personen</strong>
+                  <span> + Hofbereich</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Veranstaltungen ab</dt>
+                <dd>{siteConfig.plannedOpening}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </section>
 
@@ -330,22 +334,38 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="gallery-teaser__grid">
-            {galleryImages.slice(2, 6).map((image, index) => (
-              <figure
-                key={image.src}
-                className={`${index === 0 ? "is-large " : ""}${image.src === "/images/hofbereich.webp" ? "is-courtyard" : ""}`.trim()}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="(max-width: 760px) 100vw, 40vw"
-                />
-                <span className="visualization-label">Visualisierung</span>
-                <figcaption>{image.caption}</figcaption>
-              </figure>
-            ))}
+        </div>
+        {/* Rundgang: pinned horizontal walk through all rooms where scroll-driven animations are
+            supported; elsewhere a native swipe strip. */}
+        <div className="gallery-tour">
+          <div
+            className="gallery-tour__viewport"
+            role="region"
+            aria-label="Rundgang durch die visualisierten Räume"
+            tabIndex={0}
+          >
+            <div className="gallery-tour__track">
+              {galleryImages.map((image) => (
+                <figure
+                  key={image.src}
+                  className={image.src === "/images/hofbereich.webp" ? "is-courtyard" : undefined}
+                >
+                  <div className="gallery-tour__frame">
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      sizes="(max-width: 760px) 82vw, 60vw"
+                    />
+                  </div>
+                  <span className="visualization-label">Visualisierung</span>
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="gallery-tour__progress" aria-hidden="true">
+              <span />
+            </div>
           </div>
         </div>
       </section>
@@ -379,7 +399,9 @@ export default async function HomePage() {
 
       <section className="opening-section section-pad">
         <div className="shell opening-section__inner">
-          <span className="opening-section__year">27</span>
+          <span className="opening-section__year" aria-hidden="true">
+            27
+          </span>
           <div>
             <span className="eyebrow">Jetzt anfragen</span>
             <h2>
