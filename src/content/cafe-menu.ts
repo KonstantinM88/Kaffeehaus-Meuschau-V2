@@ -1,5 +1,44 @@
 import type { CafeMenu } from "@/content/types";
 
+export const menuPageSlug = "speisekarte";
+
+export const menuPageCopy = {
+  title: "Eine kleine Karte.",
+  accent: "Viel Zeit zum Genießen.",
+  eyebrow: "Wochenendcafé · Frühjahr 2027",
+  lead: "Frühstück, Brunch und ausgewählte herzhafte Gerichte begleiten entspannte Wochenenden im Kaffeehaus Meuschau. Für Seminare und Feiern entsteht zusätzlich ein individuell planbares Verpflegungsangebot.",
+  description:
+    "Vorläufige Wochenendkarte des Kaffeehaus Meuschau mit Frühstück, Brunch, kleinen Gerichten sowie Angeboten für Seminare und Feiern.",
+  heroAlt: "Beispielabbildung eines herzhaften Frühstücks",
+  heroCaption: "Herzhafter Auftakt für das Wochenende",
+  heroNote: "Die Karte wird bis zum Betriebsstart weiterentwickelt und saisonal ergänzt.",
+  introEyebrow: "Kleine Wochenendkarte",
+  introTitle: "Herzhaft, unkompliziert und gemeinsam genossen.",
+  introText:
+    "Die erste Auswahl verbindet Frühstücksklassiker mit warmen Kleinigkeiten. Kaffee, Kuchen und wechselnde süße Angebote ergänzen die Karte tagesaktuell.",
+  buffetEyebrow: "Für Seminare & Feiern",
+  buffetTitle: "Verpflegung, die zum Anlass passt.",
+  buffetText:
+    "Neben der Wochenendkarte planen wir Pausenverpflegung und Buffets passend zu Ihrem Veranstaltungsformat. Die konkrete Auswahl entsteht im persönlichen Gespräch.",
+  buffetFormats: [
+    {
+      title: "Kaffeepause",
+      text: "Kaffee, kleine süße Begleiter und eine Pause, die sich passend in den Seminartag einfügt.",
+    },
+    {
+      title: "Herzhafter Empfang",
+      text: "Kleine Gerichte und unkomplizierte Häppchen für Ankommen, Austausch und kurze Pausen.",
+    },
+    {
+      title: "Individuelles Buffet",
+      text: "Umfang, Ablauf und Auswahl werden passend zu Anlass, Gästezahl und gewünschtem Rahmen geplant.",
+    },
+  ],
+  ctaTitle: "Welche Verpflegung passt zu Ihrem Anlass?",
+  ctaText:
+    "Teilen Sie uns Gästezahl, Tagesablauf und Wünsche mit. Wir besprechen die passende Lösung persönlich mit Ihnen.",
+};
+
 export const cafeMenu: CafeMenu = {
   categories: [
     {

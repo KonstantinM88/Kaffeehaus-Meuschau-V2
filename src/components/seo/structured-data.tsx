@@ -41,7 +41,8 @@ export function createWebsiteStructuredData(siteUrl: string) {
 
 export function createBreadcrumbStructuredData(
   currentPage: { name: string; path: string },
-  siteUrl: string
+  siteUrl: string,
+  parents: { name: string; path: string }[] = []
 ) {
   const normalizedSiteUrl = normalizeSiteUrl(siteUrl);
 
@@ -55,12 +56,12 @@ export function createBreadcrumbStructuredData(
         name: "Startseite",
         item: `${normalizedSiteUrl}/`,
       },
-      {
+      ...[...parents, currentPage].map((page, index) => ({
         "@type": "ListItem",
-        position: 2,
-        name: currentPage.name,
-        item: absoluteUrl(currentPage.path, normalizedSiteUrl),
-      },
+        position: index + 2,
+        name: page.name,
+        item: absoluteUrl(page.path, normalizedSiteUrl),
+      })),
     ],
   };
 }
@@ -77,12 +78,59 @@ export function WebsiteJsonLd() {
   return <JsonLd id="website-structured-data" data={createWebsiteStructuredData(siteUrl)} />;
 }
 
-export function BreadcrumbJsonLd({ name, path }: { name: string; path: string }) {
+export function BreadcrumbJsonLd({
+  name,
+  path,
+  parents,
+}: {
+  name: string;
+  path: string;
+  parents?: { name: string; path: string }[];
+}) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl;
   return (
     <JsonLd
       id="breadcrumb-structured-data"
-      data={createBreadcrumbStructuredData({ name, path }, siteUrl)}
+      data={createBreadcrumbStructuredData({ name, path }, siteUrl, parents)}
+    />
+  );
+}
+
+export function NewsArticleJsonLd({
+  title,
+  path,
+  publishedAt,
+  updatedAt,
+  image,
+}: {
+  title: string;
+  path: string;
+  publishedAt: string;
+  updatedAt: string;
+  image?: { src: string; alt: string; label?: string } | null;
+}) {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl;
+  return (
+    <JsonLd
+      id="news-article-structured-data"
+      data={{
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        headline: title,
+        mainEntityOfPage: absoluteUrl(path, siteUrl),
+        datePublished: publishedAt,
+        dateModified: updatedAt,
+        inLanguage: "de-DE",
+        author: { "@type": "Organization", name: siteConfig.name, url: siteUrl },
+        publisher: { "@type": "Organization", name: siteConfig.name, url: siteUrl },
+        image: image
+          ? {
+              "@type": "ImageObject",
+              url: absoluteUrl(image.src, siteUrl),
+              caption: image.label ? `${image.label}. ${image.alt}` : image.alt,
+            }
+          : undefined,
+      }}
     />
   );
 }

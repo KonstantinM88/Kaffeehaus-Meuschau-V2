@@ -1,0 +1,278 @@
+.archive {
+  padding-block: clamp(36px, 5vw, 80px) clamp(56px, 8vw, 112px);
+}
+
+.archive h1 {
+  margin: 0;
+  font-size: clamp(2.65rem, 5.2vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.articleHeader h1 {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(2.45rem, 5.3vw, 5.35rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.archiveHeader p,
+.articleHeader p {
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+}
+
+.archiveHeader p {
+  margin: 12px 0 0;
+}
+
+.archiveHeader a {
+  margin-top: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.8vw, 38px);
+  margin-top: clamp(26px, 3.5vw, 46px);
+}
+
+.card {
+  display: grid;
+  min-width: 0;
+  overflow: clip;
+  border: 1px solid var(--line);
+  background: var(--estrich-bright);
+}
+
+.card a {
+  display: grid;
+  color: inherit;
+}
+
+.card a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+.featured {
+  grid-column: 1 / -1;
+  color: var(--on-dark);
+  background: var(--stahl);
+  border-color: var(--line-dark);
+}
+
+.cover {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--stahl);
+}
+
+.cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.coverLabel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 9px;
+  color: var(--on-dark);
+  background: var(--stahl);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cardCopy {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(20px, 3.8vw, 48px);
+}
+
+.featured .cardCopy {
+  gap: clamp(14px, 1.5vw, 22px);
+  padding: clamp(24px, 4vw, 58px);
+}
+
+.cardCopy :is(h2, p) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cardCopy h2 {
+  font-size: clamp(1.4rem, 2.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.featured .cardCopy h2 {
+  max-width: 23ch;
+  font-size: clamp(1.85rem, 3.2vw, 3.1rem);
+  letter-spacing: -0.035em;
+}
+
+.cardCopy p {
+  max-width: 65ch;
+  color: var(--muted);
+}
+
+.featured .cardCopy p {
+  color: var(--on-dark-muted);
+}
+
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  justify-self: start;
+  margin-top: 6px;
+  color: var(--kupfer-tief);
+  font-weight: 600;
+}
+
+.featured .cardAction {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--kupfer);
+  color: var(--kupfer);
+}
+
+.cardAction svg {
+  width: 16px;
+}
+
+.card a:hover .cardAction {
+  text-decoration: underline;
+}
+
+.featured a:hover .cardAction {
+  color: var(--stahl);
+  background: var(--kupfer);
+  text-decoration: none;
+}
+
+.date {
+  color: var(--kupfer-tief);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.featured .date {
+  color: var(--kupfer);
+}
+
+.article {
+  max-width: 1060px;
+  padding-block: clamp(36px, 6vw, 84px);
+}
+
+.editable {
+  position: relative;
+  padding-top: 64px;
+}
+
+.editableHeading {
+  display: grid;
+  gap: inherit;
+}
+
+.articleHeader {
+  display: grid;
+  gap: 13px;
+  margin-bottom: clamp(26px, 4vw, 50px);
+}
+
+.articleHeader a {
+  justify-self: start;
+  margin-bottom: 10px;
+}
+
+.articleHeader p {
+  margin: 0;
+}
+
+.body {
+  max-width: 72ch;
+  margin: clamp(26px, 5vw, 64px) auto 0;
+  font-size: clamp(1rem, 1.55vw, 1.17rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.body h2 {
+  margin-top: 1.8em;
+  font-size: clamp(1.42rem, 2.7vw, 2.3rem);
+  line-height: 1.16;
+}
+
+.body ul {
+  padding-inline-start: 1.4em;
+  list-style: disc;
+}
+
+.body li + li {
+  margin-top: 0.65em;
+}
+
+.body p a,
+.body li a {
+  text-decoration: underline;
+}
+
+.body pre {
+  overflow-x: auto;
+}
+
+.body > a:last-child {
+  margin-top: 16px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 34px;
+}
+
+@media (min-width: 901px) {
+  .featured a:has(.cover) {
+    grid-template-areas: "copy cover";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    min-height: clamp(360px, 33vw, 445px);
+  }
+
+  .featured a:has(.cover) .cardCopy {
+    grid-area: copy;
+  }
+
+  .featured .cover {
+    grid-area: cover;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .previewWithPanel {
+    margin-inline-end: 416px;
+  }
+}

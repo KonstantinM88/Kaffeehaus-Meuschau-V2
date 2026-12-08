@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { adminTranslator } from "@/cms/admin-copy";
 import { ContactBand } from "@/components/ui/contact-band";
 import { PageHero } from "@/components/ui/page-hero";
 import { ArrowUpRight } from "@/components/ui/icons";
@@ -8,22 +9,19 @@ import { BreadcrumbJsonLd } from "@/components/seo/structured-data";
 import { EditorialPage } from "@/features/editorial-page";
 import { GalleryGrid } from "@/features/gallery-grid";
 import { MenuShowcase } from "@/features/menu/menu-showcase";
+import { editorialPageRepository } from "@/lib/editorial-page-repository";
+import { getEditorialSession } from "@/lib/editorial-session";
 import { localContentRepository } from "@/lib/local-content-repository";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-const specialSlugs = ["wochenendcafe", "galerie", "faq", "impressum", "datenschutz"];
-
-export async function generateStaticParams() {
-  const pages = await localContentRepository.getPages();
-  return [...pages.map((page) => ({ slug: page.slug })), ...specialSlugs.map((slug) => ({ slug }))];
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const page = await localContentRepository.getPage(slug);
+  const page = await editorialPageRepository.getPage(slug);
   const specials: Record<string, { title: string; description: string }> = {
     wochenendcafe: {
       title: "Wochenendcafé",
@@ -55,8 +53,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DynamicPage({ params }: PageProps) {
   const { slug } = await params;
-  const editorial = await localContentRepository.getPage(slug);
-  if (editorial) return <EditorialPage page={editorial} />;
+  const editorial = await editorialPageRepository.getPage(slug);
+  if (editorial) {
+    const session = await getEditorialSession();
+    return (
+      <>
+        {session ? (
+          <div className="editor-entry shell">
+            <Link className="text-link" href={`/redaktion/${slug}`} lang={session.language}>
+              {adminTranslator(session.language)("Seite bearbeiten")}
+            </Link>
+          </div>
+        ) : null}
+        <EditorialPage page={editorial} />
+      </>
+    );
+  }
 
   if (slug === "galerie") {
     const images = await localContentRepository.getGallery();

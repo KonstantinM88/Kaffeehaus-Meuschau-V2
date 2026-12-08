@@ -380,5 +380,16 @@
     "sha256": "A8A4BFDF7F6CD667F785328C96754448281D96E29D7E5356F62EEDBA4CEDF183",
     "rightsStatus": "user-project-approved",
     "representationStatus": "illustrative-menu-media"
+  },
+  {
+    "path": "/images/news/eroeffnung-maerz-2027.webp",
+    "source": "built-in-imagegen-2026-12-08",
+    "originalPath": "exec-5460ad60-ea1a-4d8e-bc44-ca6f2d02c2f1.png",
+    "width": 1600,
+    "height": 900,
+    "bytes": 173774,
+    "sha256": "5A43FEF2BE444F0D0479113AB4D4B765E65359DFD5467C5C91CD00ADC15DD000",
+    "rightsStatus": "user-project-approved",
+    "representationStatus": "ai-generated-visualization"
   }
 ]

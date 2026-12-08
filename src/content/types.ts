@@ -5,12 +5,18 @@ export interface NavigationItem {
   label: string;
 }
 
+export interface ResponsiveImage {
+  src: string;
+  srcSet: string;
+}
+
 export interface EditorialSection {
   eyebrow?: string;
   title: string;
   body: string[];
   bullets?: string[];
   image?: string;
+  responsiveImage?: ResponsiveImage;
   imageAlt?: string;
   status?: ContentStatus;
 }
@@ -22,6 +28,7 @@ export interface EditorialPage {
   lead: string;
   description: string;
   heroImage: string;
+  responsiveHeroImage?: ResponsiveImage;
   heroAlt: string;
   facts?: Array<{ label: string; value: string }>;
   sections: EditorialSection[];

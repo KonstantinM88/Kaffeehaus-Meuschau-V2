@@ -6,9 +6,9 @@ These instructions apply to the complete repository. The public site is German (
 
 ## Current phase
 
-Build a presentation-ready demo for Kaffeehaus Meuschau. The demo uses local typed content and client-supplied photographs. It must not connect to a database, CRM, analytics account or production infrastructure. The inquiry API includes an explicitly authorized SMTP adapter, but local/demo configuration must remain in non-sending `preview` mode until the user supplies real mailbox credentials and requests activation.
+Build a presentation-ready demo for Kaffeehaus Meuschau using client-supplied photographs and typed content. The user authorized Payload and the dedicated Neon demo database on 07.12.2026 for editorial pages and admin accounts. Keep other demo content local. The inquiry API includes an explicitly authorized SMTP adapter, but local/demo configuration must remain in non-sending `preview` mode until the user supplies real mailbox credentials and requests activation.
 
-Do not deploy, publish, push, configure DNS, connect Neon, enable analytics or send real inquiries without a separate explicit user request. Never place real SMTP credentials in tracked files.
+Deployments, Git pushes, DNS changes, additional infrastructure, analytics and real inquiry delivery require separate explicit user requests. Keep database credentials, admin credentials and secrets out of Git.
 
 ## Required reading before implementation
 
@@ -45,6 +45,7 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 - Keep boundaries: `app` composes routes; `features` owns business capabilities; `components` owns neutral UI/layout; `content` owns demo data; `lib` owns shared infrastructure.
 - Prefer CSS and browser APIs over new UI or animation dependencies.
 - Demo indexing stays disabled until a separate production-readiness decision.
+- Payload manages editorial pages through the typed repository. Public routes read published documents only. Apply schema migrations to the dedicated Neon database with its direct URL. The authenticated visual editor updates the existing page template and uses Payload drafts. Image uploads are converted to WebP and stored in the dedicated Hostinger directory configured by `PAYLOAD_MEDIA_DIR`. Keep visualization disclosures visible. Use the existing database for relationships and access checks. The demo uses local disk storage.
 - The inquiry flow validates data through the local API and delegates delivery to `src/lib/inquiry-delivery.ts`. `preview` validates without sending; `smtp` sends through the configured mailbox. The UI may claim successful transmission only after SMTP accepts the message. The application does not persist inquiries in a database.
 
 ## Implemented presentation state — 2026-10-06
@@ -67,7 +68,7 @@ Then inspect Git status and any more deeply nested `AGENTS.md`.
 
 ## Provisional café menu — 2026-10-08
 
-- `/speisekarte` is a dedicated light editorial menu route. It reads typed local data through `ContentRepository.getCafeMenu()` and does not connect to a database or the Neue Liebe runtime.
+- `/speisekarte` is a dedicated light editorial menu route. It reads the published Payload page from the demo database through the editorial repository. The typed local menu supplies the initial import and serves as fallback when no published menu is available. The homepage preview reads the existing typed local selection.
 - The homepage contains a compact three-item menu preview before the planning section. It must keep the venue-first hierarchy, link to `/speisekarte` and retain the same provisional/media disclosures as the full menu.
 - Six provisional dishes, their reference prices and 18 WebP/WebM assets were copied from the user-owned `D:\projects\neue-liebe-v2\neue-liebe-v2` project by explicit user request. Exact provenance and hashes are recorded in `content/assets-manifest.json`.
 - The public page must retain `Vorläufige Auswahl` for the selection and `Beispielabbildung` on food images. These dishes, prices and visuals are not confirmed Kaffeehaus production facts and must not enter menu/product structured data before client approval.

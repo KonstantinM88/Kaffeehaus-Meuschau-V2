@@ -19,10 +19,11 @@ export const mainNavigation: NavigationItem[] = [
   { href: "/wochenendcafe", label: "Café" },
   { href: "/speisekarte", label: "Menü" },
   { href: "/galerie", label: "Galerie" },
+  { href: "/preise-pakete", label: "Preise & Pakete" },
+  { href: "/news", label: "Aktuelles" },
 ];
 
 export const footerNavigation: NavigationItem[] = [
   ...mainNavigation,
-  { href: "/preise-pakete", label: "Preise & Pakete" },
   { href: "/faq", label: "FAQ" },
 ];

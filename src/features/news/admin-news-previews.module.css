@@ -1,0 +1,47 @@
+.markdown,
+.cover {
+  margin-bottom: 24px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+  background: var(--theme-elevation-50);
+}
+
+.markdown summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.markdown .markdownBody {
+  max-width: 72ch;
+  margin: 16px 0 0;
+  color: var(--theme-text);
+}
+
+.markdownBody > :first-child {
+  margin-top: 0;
+}
+
+.markdownBody > :last-child {
+  margin-bottom: 0;
+}
+
+.cover {
+  max-width: 730px;
+}
+
+.cover figure {
+  --on-dark: #f9f6f0;
+  --stahl: #1d2227;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: max(410px, 70dvh);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+  background: #f9f6f0;
+}

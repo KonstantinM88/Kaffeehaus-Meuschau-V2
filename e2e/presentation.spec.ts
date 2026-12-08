@@ -199,6 +199,29 @@ test("provisional café menu filters dishes and plays media on demand", async ({
   expect(overflow).toBe(false);
 });
 
+test("featured news keeps its cover separate from the article text", async ({ page }) => {
+  await page.goto("/news");
+  const card = page.locator("main article").first();
+  const cover = card.locator("figure");
+  test.skip((await cover.count()) === 0, "Requires a published news article with a cover.");
+  await expect(cover.getByRole("img")).toBeVisible();
+
+  const layout = await card.evaluate((element) => {
+    const coverBounds = element.querySelector("figure")!.getBoundingClientRect();
+    const copyBounds = element.querySelector("h2")!.parentElement!.getBoundingClientRect();
+    const horizontalOverlap =
+      Math.min(coverBounds.right, copyBounds.right) - Math.max(coverBounds.left, copyBounds.left);
+    const verticalOverlap =
+      Math.min(coverBounds.bottom, copyBounds.bottom) - Math.max(coverBounds.top, copyBounds.top);
+    return { horizontalOverlap, verticalOverlap };
+  });
+
+  expect(layout.horizontalOverlap <= 1 || layout.verticalOverlap <= 1).toBe(true);
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL(/\/news\/[a-z\d-]+$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
 test("responsive KM branding and device icons are available", async ({ page, request }) => {
   await page.goto("/seminare-tagungen");
   const headerLogo = page.locator(".header-brand img");

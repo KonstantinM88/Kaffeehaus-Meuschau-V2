@@ -10,6 +10,11 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  function currentLocation(href: string): "page" | "location" | undefined {
+    if (pathname === href) return "page";
+    if (pathname.startsWith(`${href}/`)) return "location";
+  }
+
   useEffect(() => {
     if (!open) return;
     const handleKey = (event: KeyboardEvent) => {
@@ -41,11 +46,7 @@ export function Header() {
         </Link>
         <nav className="desktop-nav" aria-label="Hauptnavigation">
           {mainNavigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
-            >
+            <Link key={item.href} href={item.href} aria-current={currentLocation(item.href)}>
               {item.label}
             </Link>
           ))}
@@ -74,7 +75,7 @@ export function Header() {
             <Link
               key={item.href}
               href={item.href}
-              aria-current={pathname === item.href ? "page" : undefined}
+              aria-current={currentLocation(item.href)}
               onClick={() => setOpen(false)}
             >
               {item.label}

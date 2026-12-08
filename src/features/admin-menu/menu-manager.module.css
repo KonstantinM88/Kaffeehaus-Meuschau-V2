@@ -1,0 +1,195 @@
+.manager {
+  width: min(100%, 1320px);
+  margin-inline: auto;
+  padding: clamp(16px, 3vw, 36px);
+  color: var(--theme-text);
+}
+
+.manager h1,
+.manager h2,
+.manager p {
+  margin: 0;
+}
+
+.manager :is(button, input, select, textarea) {
+  font: inherit;
+}
+
+.manager :is(button, .actions a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 6px 12px;
+  color: var(--theme-text);
+  background: var(--theme-input-bg);
+  border: 1px solid var(--theme-elevation-350);
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.manager :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.manager button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.manager .primary {
+  color: var(--theme-elevation-0);
+  background: var(--theme-elevation-900);
+  border-color: var(--theme-elevation-900);
+}
+
+.manager .remove {
+  color: var(--theme-error-750);
+}
+
+.heading,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.heading {
+  justify-content: space-between;
+}
+
+.workspace {
+  display: grid;
+  grid-template-areas: "overview form";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr);
+  gap: 16px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.overview {
+  grid-area: overview;
+  display: grid;
+  gap: 16px;
+}
+
+.panel {
+  display: grid;
+  gap: 14px;
+  padding: clamp(12px, 2vw, 20px);
+  background: var(--theme-elevation-0);
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 6px;
+}
+
+.workspace > .panel {
+  grid-area: form;
+}
+
+.categoryList,
+.dishList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoryList li,
+.dishList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 9px;
+  border-block-start: 1px solid var(--theme-elevation-100);
+}
+
+.categoryList li {
+  justify-content: space-between;
+}
+
+.dishInfo {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dishInfo span {
+  color: var(--theme-elevation-750);
+}
+
+.thumb {
+  inline-size: clamp(48px, 6vw, 72px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.previewImage {
+  width: 100%;
+  max-height: 310px;
+  object-fit: contain;
+  background: var(--theme-elevation-75);
+  border-radius: 4px;
+}
+
+.form fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 12px;
+  border: 0;
+}
+
+.form label,
+.filter {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.manager :is(input, select, textarea) {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 9px;
+  color: var(--theme-text);
+  background: var(--theme-input-bg);
+  border: 1px solid var(--theme-elevation-350);
+  border-radius: 4px;
+}
+
+.twoFields {
+  display: grid;
+  grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.manager :is(.notice, .error) {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid currentColor;
+}
+
+.notice {
+  color: var(--theme-success-750);
+}
+
+.error {
+  color: var(--theme-error-750);
+}
+
+@media (max-width: 850px) {
+  .workspace {
+    grid-template-areas: "form" "overview";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace > aside {
+    display: none;
+  }
+}
