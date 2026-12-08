@@ -25,6 +25,8 @@ Copy the connection strings from **Connect** in the Neon dashboard into the igno
 
 For Hostinger, set `NEXT_PUBLIC_SITE_URL=https://saaleweb-demo.de` at build time. Add the pooled `DATABASE_URL` and a deployment-specific `PAYLOAD_SECRET` through the application's environment settings. Supply `DATABASE_URL_DIRECT` in the environment where migrations run. Set `INQUIRY_DELIVERY_MODE=preview` for the demo.
 
+Select `npm run build` as the build command in Hostinger. The script runs Next.js with Webpack because the Hostinger build server could only load the SWC WebAssembly bindings.
+
 To generate a secret, run `node -p "require('node:crypto').randomBytes(32).toString('hex')"` in a private terminal and copy the result directly to the intended environment.
 
 Run the schema migration and import the existing editorial pages, `/speisekarte`, and the first news article. The import skips documents that already exist in Payload, including drafts.
